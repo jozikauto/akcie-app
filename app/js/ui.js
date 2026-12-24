@@ -1,6 +1,7 @@
 // Building blocks of the screens. Text only ever enters the page as text, never as HTML.
 import { shopName } from './data.js';
 import { brandAndSize, conditions, dayStatus, price, unitPrice, validity } from './format.js';
+import { hasOffer } from './list.js';
 import { link } from './router.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -29,6 +30,9 @@ const ICONS = {
   up: 'M12 19.5v-15M5.5 11l6.5-6.5l6.5 6.5',
   same: 'M5 9.5h14M5 14.5h14',
   more: 'M5.5 9l6.5 6.5l6.5-6.5',
+  top: 'M12 19.5V8M6 13l6-6l6 6M5 4h14',
+  tag: 'M4 4.5h7.5l8.5 8.5l-7 7L4.5 11.5zM8.3 8.4v.1',
+  spark: 'M12 3.5l2.3 6.2l6.2 2.3l-6.2 2.3L12 20.5l-2.3-6.2L3.5 12l6.2-2.3z',
   heart: 'M12 19.5C6 15.5 3.5 12.5 3.5 9.3A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 8.5 1.5c0 3.2-2.5 6.2-8.5 10.2',
   shop: 'M4.5 10.5V19.5h15v-9M3.5 9.5L5.5 4.5h13l2 5zM10 19.5v-5h4v5',
   text: 'M3.5 18.5L9 5.5l5.5 13M5.3 14.5h7.4M15.5 18.5l2.7-7l2.8 7M16.3 16.3h3.8',
@@ -92,31 +96,63 @@ export const fact = (iconName, text, strong) =>
 /** The line under the name: brand and size as the shop gives them. */
 export const nameDetail = (offer) => brandAndSize(offer).join(', ');
 
-/** Content of one offer, shared by all rows. */
-export function offerBody(offer, { today, cards, showOld = false }) {
-  const status = dayStatus(offer, today);
-  const detail = nameDetail(offer);
-  return [
-    h('span', { class: 'row-text' },
-      shopLabel(offer.shop),
-      h('span', { class: 'row-name' }, offer.name),
-      detail && h('span', null, detail),
-      offer.unitPrice
-        ? h('span', { class: 'row-unit' }, unitPrice(offer.unitPrice))
-        : null),
-    h('span', { class: 'plate' }, price(offer.price)),
-    h('span', { class: 'row-facts' },
-      showOld && offer.originalPrice
-        ? h('span', null, `Pôvodná cena ${price(offer.originalPrice)}`) : null,
-      status === 'current'
-        ? h('span', null, validity(offer, today))
-        : fact(status === 'future' ? 'calendar' : 'warning', validity(offer, today), true),
-      conditions(offer, cards, shopName(offer.shop)).map((c) => fact(c.icon, c.text, c.missing))),
-  ];
+/** The product as printed in the leaflet. Without a picture: the sign of its kind of food. */
+export function picture(offer, kind = 'thumb') {
+  const box = h('span', { class: `photo ${kind}` });
+  const sign = () => {
+    box.classList.add('empty');
+    box.replaceChildren(icon(offer.group in ICONS ? offer.group : 'ostatne'));
+  };
+  if (!offer.picture) sign();
+  else {
+    const full = kind === 'full';
+    box.append(h('img', {
+      src: offer.picture[kind], alt: full ? `Obrázok z letáka: ${offer.name}` : '',
+      width: full ? offer.picture.w : 240, height: full ? offer.picture.h : 240,
+      loading: full ? null : 'lazy', decoding: 'async', onerror: sign,
+    }));
+  }
+  return box;
 }
 
-export const offerRow = (offer, options) =>
-  h('li', null, h('a', { class: 'row', href: link('ponuka', offer.id) }, offerBody(offer, options)));
+export const plate = (value, kind = '') => h('span', { class: `plate ${kind}` }, price(value));
+
+/** Puts the offer in the shopping list; afterwards it says so and stays. */
+export function addButton(offer, { list, add }, kind = 'main') {
+  const inList = () => h('span', { class: 'in-list', tabindex: '-1' }, icon('check'), h('span', null, 'V zozname'));
+  if (hasOffer(list, offer.id)) return inList();
+  const press = button('Pridať', 'plus', () => {
+    add(offer);
+    const done = inList();
+    done.classList.add('fresh');
+    press.replaceWith(done);
+    done.focus({ preventScroll: true });
+  }, { class: `add ${kind}`, 'aria-label': `Pridať do zoznamu: ${offer.name}` });
+  return press;
+}
+
+export function offerRow(offer, options) {
+  const { today, cards, showOld = false } = options;
+  const status = dayStatus(offer, today);
+  const detail = nameDetail(offer);
+  return h('li', { class: 'card' },
+    h('div', { class: 'card-top' },
+      picture(offer),
+      h('div', { class: 'card-text' },
+        h('p', { class: 'labels' }, shopLabel(offer.shop),
+          status === 'current' && offer.validFrom === today && h('span', { class: 'new' }, 'Nové dnes')),
+        h('h3', null, h('a', { class: 'cover', href: link('ponuka', offer.id) }, offer.name)),
+        detail && h('p', null, detail),
+        offer.unitPrice && h('p', { class: 'unit' }, unitPrice(offer.unitPrice)))),
+    h('div', { class: 'card-facts' },
+      showOld && offer.originalPrice
+        ? h('p', null, `Pôvodná cena ${price(offer.originalPrice)}`) : null,
+      status === 'current'
+        ? h('p', null, validity(offer, today))
+        : fact(status === 'future' ? 'calendar' : 'warning', validity(offer, today), true),
+      conditions(offer, cards, shopName(offer.shop)).map((c) => fact(c.icon, c.text, c.missing))),
+    h('div', { class: 'card-buy' }, addButton(offer, options, 'quiet'), plate(offer.price)));
+}
 
 export const offerRows = (offers, options) =>
   h('ul', { class: 'rows' }, offers.map((offer) => offerRow(offer, options)));

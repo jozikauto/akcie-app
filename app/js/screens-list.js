@@ -1,9 +1,9 @@
 // Shopping list.
 import { shopName } from './data.js';
 import { conditions, dayStatus, itemsCount, price, unitPrice, validity } from './format.js';
-import { OWN_LENGTH, addOwn, groupByShop, removeItems, restoreItems, setDone } from './list.js';
+import { OWN_LENGTH, addOwn, groupByShop, listSaving, removeItems, restoreItems, setDone } from './list.js';
 import { link } from './router.js';
-import { button, choice, fact, h, icon, linkButton, nameDetail, shopLabel } from './ui.js';
+import { button, choice, fact, h, icon, linkButton, nameDetail, picture, shopLabel } from './ui.js';
 
 const itemName = (item) => item.own ?? item.offer.name;
 
@@ -49,7 +49,7 @@ export function shoppingList(ctx) {
       },
     });
     const line = h('li', { class: item.done ? 'item done' : 'item' },
-      tick,
+      h('div', { class: 'item-top' }, tick, offer && picture(offer)),
       offer && h('div', { class: 'item-price' },
         offer.unitPrice && h('span', null, unitPrice(offer.unitPrice)),
         h('span', { class: 'plate' }, price(offer.price))),
@@ -62,11 +62,18 @@ export function shoppingList(ctx) {
     return line;
   }
 
+  const top = h('div', null);
   const bulk = h('div', null);
   function summary() {
     const done = ctx.list.filter((item) => item.done);
     const left = ctx.list.length - done.length;
     status.textContent = ctx.list.length === 0 ? '' : left === 0 ? 'Všetko je kúpené.' : `Ešte kúpiť: ${itemsCount(left)}.`;
+    const less = listSaving(ctx.list, ctx.today);
+    top.replaceChildren(...(ctx.list.length === 0 ? [] : [h('div', { class: left === 0 ? 'total all' : 'total' },
+      icon(left === 0 ? 'check' : 'list'),
+      h('div', null,
+        h('p', { class: 'lead' }, left === 0 ? 'Výborne, všetko je kúpené' : `Ešte kúpiť: ${itemsCount(left)}`),
+        less >= 0.01 && h('p', null, `Ušetríte ${price(less)} oproti pôvodným cenám. Počítame jeden kus z každej položky.`)))]));
     bulk.replaceChildren(...(done.length > 0
       ? [button('Odstrániť všetko kúpené', 'trash', () => remove(done.map((item) => item.key)), { class: 'quiet wide' })]
       : []));
@@ -118,7 +125,7 @@ export function shoppingList(ctx) {
   return {
     title: 'Môj nákupný zoznam',
     content: [
-      status, box, bulk, form,
+      status, top, box, bulk, form,
       ctx.data && linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'quiet wide' }),
     ],
   };

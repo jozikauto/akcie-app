@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addOffer, addOwn, groupByShop, hasOffer, loadList, normaliseList, removeItems, restoreItems, saveList, setDone }
+import { addOffer, addOwn, groupByShop, hasOffer, listSaving, loadList, normaliseList, removeItems, restoreItems, saveList, setDone }
   from '../../app/js/list.js';
 import { createStorage } from '../../app/js/storage.js';
 import { TODAY, fakeStorage, offer, sample } from './helpers.mjs';
@@ -59,4 +59,14 @@ test('damaged list keeps what is still readable', () => {
   assert.deepEqual(loadList(storage), []);
   saveList(storage, [good]);
   assert.deepEqual(loadList(storage), [good]);
+});
+
+test('saving counts only valid offers with an old price', () => {
+  const items = [
+    ...addOffer([], offer({ id: 'a', price: 1, originalPrice: 1.5, validTo: TODAY })),
+    ...addOffer([], offer({ id: 'b', price: 1, originalPrice: 3, validTo: '2000-01-01' })),
+    ...addOffer([], offer({ id: 'c', price: 1, originalPrice: null })),
+    ...addOwn([], 'soľ', TODAY),
+  ];
+  assert.equal(listSaving(items, TODAY), 0.5);
 });

@@ -77,8 +77,8 @@ const sizeChoices = (ctx) => h('div', null,
     onchange: () => ctx.changeSettings({ textSize: size.id }),
   }))),
   h('p', null, 'Ukážka, ako bude vyzerať ponuka:'),
-  h('div', { class: 'rows preview' }, h('div', { class: 'row' },
-    h('span', { class: 'row-text' }, h('span', { class: 'row-name' }, 'Maslo'), h('span', null, '250 g')),
+  h('div', { class: 'card preview' }, h('div', { class: 'card-buy' },
+    h('div', { class: 'card-text' }, h('p', { class: 'row-name' }, 'Maslo'), h('p', null, '250 g')),
     h('span', { class: 'plate' }, price(1.05)))));
 
 const STEPS = [
@@ -167,7 +167,6 @@ export function changePage(ctx) {
   const cards = h('div', null, cardChoices(ctx));
   return {
     title: 'Zmeniť nastavenia',
-    bottomNav: true,
     content: [
       h('p', null, 'Každá zmena sa uloží hneď. Zostane iba v tomto telefóne.'),
       section('Meno', nameField(ctx)),

@@ -89,3 +89,14 @@ export function bestToday(offers, settings, today) {
     return true;
   });
 }
+
+/** What he pays less than the shop's own old price, or 0. */
+export const saving = (offer) => (offer.originalPrice ? offer.originalPrice - offer.price : 0);
+
+/** One offer to open the day with: another one each day, his favourite foods first. */
+export function tipOfDay(offers, settings, today) {
+  const good = bestToday(offers, settings, today).filter((offer) => saving(offer) > 0 && !hasConditions(offer));
+  const liked = good.filter((offer) => offer.foods.some((food) => settings.foods.includes(food)));
+  const pool = (liked.length > 0 ? liked : good).slice(0, 7);
+  return pool.length > 0 ? pool[Math.floor(Date.parse(today) / 86400000) % pool.length] : null;
+}

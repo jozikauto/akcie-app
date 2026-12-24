@@ -1,7 +1,7 @@
 // Start, page changes, loading of prices and the parts common to all pages.
 import { parseData } from './data.js';
 import { isStale, momentText, testOptions, todayInBratislava } from './dates.js';
-import { safeLink } from './format.js';
+import { itemsCount, safeLink } from './format.js';
 import { loadList, saveList } from './list.js';
 import { link, parseRoute } from './router.js';
 import { best, category, favourites, home, notFound, offerPage, searching } from './screens-offers.js';
@@ -10,7 +10,7 @@ import { changePage, settingsPage, setup } from './screens-settings.js';
 import { changeSettings, loadSettings } from './settings.js';
 import { stopSpeaking } from './speech.js';
 import { createStorage } from './storage.js';
-import { button, h, linkButton, notice } from './ui.js';
+import { button, h, icon, linkButton, notice } from './ui.js';
 
 const APP_NAME = 'Akcie na potraviny';
 const REFRESH_AFTER = 30 * 60 * 1000;
@@ -85,6 +85,7 @@ const context = (route) => ({
   },
   changeList(change) {
     state.list = saveList(storage, change(loadList(storage)));
+    showTabs();
     showNotices();
   },
   finishSetup() {
@@ -154,22 +155,58 @@ function footer() {
       ? h('a', { href: url.href, target: '_blank', rel: 'noopener noreferrer' }, name) : name));
 }
 
-const pageLinks = (label, withHome) => h('nav', { class: 'page-links', 'aria-label': label },
-  button('Späť', 'back', goBack),
-  withHome && linkButton('Domov', 'home', link('domov')));
+// ---------- the bar at the bottom: always there, always the same three places ----------
+const TABS = [['domov', 'Domov', 'home'], ['hladat', 'Hľadať', 'search'], ['zoznam', 'Zoznam', 'list']];
+const count = h('span', { class: 'count' });
+const tabs = h('nav', { class: 'tabs', 'aria-label': 'Hlavná ponuka' }, TABS.map(([page, label, sign]) =>
+  h('a', { href: link(page), 'data-page': page }, h('span', { class: 'tab-icon' }, icon(sign), page === 'zoznam' && count),
+    h('span', null, label))));
+const toTop = button('Hore', 'top', () => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  root.querySelector('h1').focus({ preventScroll: true });
+}, { class: 'to-top main', hidden: true });
+
+function showTabs(page) {
+  const left = state.list.filter((item) => !item.done).length;
+  const before = count.textContent;
+  count.textContent = left > 0 ? String(left) : '';
+  count.hidden = left === 0;
+  if (left > Number(before) && root.contains(tabs)) {
+    count.classList.remove('grew');
+    void count.offsetWidth; // restarts the short growth
+    count.classList.add('grew');
+  }
+  tabs.lastChild.setAttribute('aria-label', left > 0 ? `Zoznam, ešte kúpiť: ${itemsCount(left)}` : 'Zoznam');
+  if (!page) return;
+  for (const tab of tabs.children) {
+    if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+}
+const showToTop = () => { toTop.hidden = window.scrollY < window.innerHeight * 1.5; };
 
 function draw(screen) {
   const heading = screen.heading ?? screen.title;
   const nav = screen.nav ?? true;
   document.title = screen.title ? `${screen.title} – ${APP_NAME}` : APP_NAME;
+  const home = Boolean(screen.heading) && state.settings.done;
+  const { page } = parseRoute(window.location.hash);
+  const withTabs = page !== 'uvod' && state.settings.done;
+  root.classList.toggle('with-tabs', withTabs);
   root.replaceChildren(
-    h('header', { class: 'band' }, h('h1', { tabindex: '-1' }, heading)),
-    nav ? pageLinks('Pohyb v aplikácii', nav !== 'back') : '',
+    h('header', { class: home ? 'band home' : 'band' },
+      nav && button('Späť', 'back', goBack, { class: 'back' }),
+      h('h1', { tabindex: '-1' }, heading),
+      screen.greeting && h('p', null, screen.greeting),
+      home && state.data && h('a', { class: 'search-link', href: link('hladat') }, icon('search'), h('span', null, 'Hľadať potraviny'))),
     notices,
-    h('main', { class: 'page' }, screen.content.flat(Infinity).filter(Boolean),
-      nav && screen.bottomNav && pageLinks('Pohyb v aplikácii, dole', true)),
+    h('main', { class: 'page' }, screen.content.flat(Infinity).filter(Boolean)),
     footer(),
+    ...(withTabs ? [toTop, tabs] : []),
   );
+  showTabs(page);
+  showToTop();
 }
 
 function arrive(isNew) {
@@ -316,7 +353,10 @@ window.addEventListener('online', async () => {
 });
 window.addEventListener('offline', showNotices);
 window.addEventListener('pagehide', stopSpeaking);
-window.addEventListener('scroll', () => { if (visit) visit.scroll = window.scrollY; }, { passive: true });
+window.addEventListener('scroll', () => {
+  if (visit) visit.scroll = window.scrollY;
+  showToTop();
+}, { passive: true });
 window.addEventListener('hashchange', changePlace);
 window.addEventListener('storage', (event) => {
   if (event.key !== null && !event.key.startsWith('akcie.')) return;

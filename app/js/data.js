@@ -31,6 +31,14 @@ function cleanHistory(entry) {
   };
 }
 
+const PICTURE = /^data\/pictures\/[A-Za-z0-9_-]{1,120}\.webp$/;
+
+function cleanPicture(picture) {
+  if (!picture || !PICTURE.test(picture.full) || !PICTURE.test(picture.thumb)) return null;
+  const size = (value) => (Number.isInteger(value) && value > 0 && value <= 2000 ? value : null);
+  return { full: picture.full, thumb: picture.thumb, w: size(picture.w), h: size(picture.h) };
+}
+
 /** Returns a safe copy of one offer, or null when something essential is missing. */
 export function cleanOffer(raw) {
   if (!raw || !text(raw.id) || !text(raw.name) || !SHOP_IDS.includes(raw.shop)) return null;
@@ -60,6 +68,7 @@ export function cleanOffer(raw) {
     },
     history: cleanHistory(raw.history),
     leafletUrl: safeLink(raw.leafletUrl)?.href ?? null,
+    picture: cleanPicture(raw.picture),
   };
 }
 

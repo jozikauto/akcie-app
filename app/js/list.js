@@ -78,3 +78,7 @@ export function groupByShop(items) {
   groups.push({ shop: null, items: items.filter((item) => !item.offer) });
   return groups.filter((group) => group.items.length > 0);
 }
+
+/** Saving against the shops' own old prices, one piece of every item that is still valid. */
+export const listSaving = (items, today) => items.reduce((sum, { offer }) =>
+  sum + (offer?.originalPrice && offer.validTo >= today ? offer.originalPrice - offer.price : 0), 0);

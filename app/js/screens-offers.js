@@ -1,29 +1,53 @@
 // Home, category, best offers, favourites, search and one offer.
 import { SHOPS, shopName } from './data.js';
 import {
-  COOP_NOTE, conditions, dayStatus, foundText, history, itemsCount, price, safeLink, unitPrice, validity,
+  COOP_NOTE, conditions, dayStatus, foundText, history, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { addOffer, hasOffer } from './list.js';
-import { bestFavourites, bestToday, discount, rankByUnit } from './rank.js';
+import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay } from './rank.js';
 import { link } from './router.js';
 import { namedFood, search } from './search.js';
 import { offerSentences } from './speech-text.js';
 import { speechButton } from './speech.js';
 import {
-  button, choice, fact, h, icon, linkButton, longRows, nameDetail, offerRows, section, shopLabel,
+  addButton, button, choice, fact, h, icon, linkButton, longRows, nameDetail, offerRows, picture, plate, section, shopLabel,
 } from './ui.js';
 
-const HOME_ROWS = 5;
-const rowOptions = (ctx) => ({ today: ctx.today, cards: ctx.settings.cards });
+const HOME_ROWS = 4;
+const rowOptions = (ctx) => ({
+  today: ctx.today,
+  cards: ctx.settings.cards,
+  list: ctx.list,
+  add: (offer) => ctx.changeList((items) => addOffer(items, offer)),
+});
 
-function listState(list) {
-  const left = list.filter((item) => !item.done).length;
-  if (list.length === 0) return 'Zoznam je prázdny';
-  return left === 0 ? 'Všetko je kúpené' : `Ešte kúpiť: ${itemsCount(left)}`;
+/** The first thing he sees: one good offer, another one every day. */
+function tip(ctx) {
+  const offer = tipOfDay(ctx.data.offers, ctx.settings, ctx.today);
+  if (!offer) return null;
+  const detail = nameDetail(offer);
+  return h('section', { class: 'tip' },
+    h('h2', null, icon('spark'), h('span', null, 'Tip na dnes')),
+    h('div', { class: 'card big' },
+      picture(offer, 'full'),
+      h('p', { class: 'labels' }, shopLabel(offer.shop),
+        h('span', { class: 'cut' }, `Zľava ${Math.round(discount(offer) * 100)}\u00a0%`)),
+      h('h3', null, h('a', { class: 'cover', href: link('ponuka', offer.id) }, offer.name)),
+      h('p', null, [detail, offer.unitPrice && unitPrice(offer.unitPrice)].filter(Boolean).join(', ')),
+      h('p', { class: 'saving' }, `O ${price(saving(offer))} lacnejšie ako pôvodne`),
+      h('p', { class: 'card-facts' }, validity(offer, ctx.today)),
+      h('div', { class: 'card-buy' }, addButton(offer, rowOptions(ctx)), plate(offer.price, 'large'))));
 }
 
-const listLink = (ctx) => h('a', { class: 'button quiet wide', href: link('zoznam') },
-  icon('list'), h('span', null, 'Môj nákupný zoznam', h('span', { class: 'button-note' }, listState(ctx.list))));
+/** Kinds of food as pictures; the picture is today's best discount of that kind. */
+function groupTiles(ctx) {
+  const { data, settings, today } = ctx;
+  const best = bestToday(data.offers, settings, today).filter((offer) => offer.picture);
+  return h('nav', { class: 'tiles', 'aria-label': 'Druhy potravín' }, data.groups.map((group) =>
+    h('a', { class: 'tile', href: link('kategoria', group.id) },
+      picture(best.find((offer) => offer.group === group.id) ?? { group: group.id }),
+      h('span', { class: 'tile-name' }, icon(group.id), h('span', null, group.name)))));
+}
 
 function missingFoods(ctx, ids) {
   const names = ids.map((id) => ctx.data.foodById.get(id)?.name).filter(Boolean);
@@ -56,21 +80,18 @@ export function home(ctx) {
     title: null,
     heading: settings.name ? `Dobrý deň, ${settings.name}` : 'Dobrý deň',
     nav: false,
+    greeting: best.length > 0
+      ? `Dnes je vo vašich obchodoch v akcii ${data.offers.filter((o) => isForHim(o, settings, today)).length}\u00a0ponúk.` : null,
     content: [
-      h('div', { class: 'stack' },
-        linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'main wide' }),
-        listLink(ctx)),
+      tip(ctx),
       section('Moje obľúbené', favouriteBlock(ctx)),
+      section('Druhy potravín', groupTiles(ctx)),
       section('Najlepšie akcie dnes',
         best.length > 0
           ? offerRows(best.slice(0, HOME_ROWS), { ...rowOptions(ctx), showOld: true })
           : h('p', null, 'Dnes sme vo vašich obchodoch nenašli žiadnu zľavu z pôvodnej ceny.'),
         best.length > HOME_ROWS
-          && linkButton('Ďalšie najlepšie akcie', 'more', link('najlepsie'), { class: 'quiet wide' })),
-      section('Druhy potravín',
-        h('nav', { class: 'stack', 'aria-label': 'Druhy potravín' },
-          data.groups.map((group) =>
-            linkButton(group.name, group.id, link('kategoria', group.id), { class: 'quiet wide' })))),
+          && linkButton('Ďalšie najlepšie akcie', 'next', link('najlepsie'), { class: 'quiet wide' })),
       h('div', { class: 'last-link' }, linkButton('Nastavenia', 'settings', link('nastavenia'), { class: 'plain' })),
     ],
   };
@@ -80,7 +101,6 @@ export function favourites(ctx) {
   const { rows, without } = bestFavourites(ctx.data.offers, ctx.settings, ctx.today);
   return {
     title: 'Všetky obľúbené',
-    bottomNav: rows.length > 3,
     content: [
       h('p', null, rows.length > 0
         ? 'Ku každej potravine ukazujeme najvýhodnejšiu ponuku z vašich obchodov.'
@@ -96,7 +116,6 @@ export function best(ctx) {
   const offers = bestToday(ctx.data.offers, ctx.settings, ctx.today);
   return {
     title: 'Najlepšie akcie dnes',
-    bottomNav: true,
     content: [
       h('p', null, offers.length > 0
         ? 'Najväčšie zľavy z pôvodnej ceny vo vašich obchodoch. Z každej potraviny jedna ponuka.'
@@ -158,7 +177,6 @@ export function category(ctx) {
   show();
   return {
     title: group.name,
-    bottomNav: mine.length > 3,
     content: mine.length === 0
       ? [h('p', null, 'V tejto skupine teraz nie je vo vašich obchodoch žiadna ponuka. Skúste inú skupinu potravín.')]
       : [
@@ -177,8 +195,8 @@ export function searching(ctx) {
   function show() {
     const query = memory.query ?? '';
     if (!query.trim()) {
-      status.textContent = 'Napíšte názov potraviny, napríklad maslo.';
-      results.replaceChildren();
+      status.textContent = 'Napíšte názov potraviny alebo stlačte jednu z týchto:';
+      results.replaceChildren(suggestions());
       return;
     }
     if (memory.shops.length === 0) {
@@ -197,6 +215,18 @@ export function searching(ctx) {
       ? `${foundText(total)}.`
       : 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.';
     results.replaceChildren(...blocks, ...others.blocks);
+  }
+  /** His favourite foods, or the most usual ones, so the page is never empty. */
+  function suggestions() {
+    const ids = settings.foods.length > 0 ? settings.foods : ['maslo', 'chlieb', 'mlieko', 'vajcia', 'kava', 'jablka'];
+    return h('div', { class: 'suggest' }, ids.map((id) => data.foodById.get(id)).filter(Boolean).slice(0, 8).map((food) =>
+      button(food.name, food.group, () => {
+        input.value = food.name;
+        memory.query = food.name;
+        restart();
+        window.scrollTo(0, 0);
+        status.focus({ preventScroll: true });
+      })));
   }
   function restart() {
     for (const [key] of RANKINGS) {
@@ -248,7 +278,7 @@ export function searching(ctx) {
       },
     }))));
   show();
-  return { title: 'Hľadať', bottomNav: true, content: [form, filter, status, results] };
+  return { title: 'Hľadať', content: [form, filter, status, results] };
 }
 
 function addBlock(offer, ctx) {
@@ -288,6 +318,7 @@ export function offerPage(ctx) {
   return {
     title: offer.name,
     content: [
+      offer.picture && picture(offer, 'full'),
       h('p', { class: 'offer-head' }, shopLabel(offer.shop), detail && h('span', null, detail)),
       h('p', { class: 'plate huge' },
         h('span', { class: 'sr' }, 'Cena '), price(offer.price)),
@@ -297,6 +328,7 @@ export function offerPage(ctx) {
           : h('li', null, fact('info', 'Cenu za kilogram, liter ani kus nevieme')),
         offer.originalPrice && h('li', null,
           `Pôvodná cena ${price(offer.originalPrice)}${cut > 0 ? `, zľava ${cut}\u00a0%` : ''}`),
+        saving(offer) > 0 && h('li', null, h('span', { class: 'saving' }, `O ${price(saving(offer))} lacnejšie ako pôvodne`)),
         h('li', null, fact(status === 'expired' ? 'warning' : 'calendar', validity(offer, today), status !== 'current')),
         conditions(offer, settings.cards, shop).map((c) => h('li', null, fact(c.icon, c.text, true))),
         past && h('li', null, fact(past.icon, [h('strong', null, past.title), h('br'), past.detail])),

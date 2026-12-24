@@ -6,7 +6,7 @@
 // fingerprint fits, and it takes over after the app was closed, never while it is being used.
 const FILES = {
   // <files>
-  'css/app.css': 'sha256-E013EQcYzqbcKGVwX9dJs4bU3bz4Xylpe3gkkMpP2ww=',
+  'css/app.css': 'sha256-px4W0QAM7SGnq7Ct3TKFBMpjH8iDA0F7AW4AiBI8aA4=',
   'fonts/CHANGES.txt': 'sha256-uEc0tyNkp7hW9+tlRbIiJYtgFKBhf7c0vC1DKbwD+SE=',
   'fonts/atkinson-next-latin-ext.woff2': 'sha256-fa4MbGavGuyC4JYYausfDm+jargGHtZUIvK32vTdk/M=',
   'fonts/atkinson-next-latin.woff2': 'sha256-mHIdlyPuBJi4iZOrdZVYwpMXEDftZe49/lzY00P+zEc=',
@@ -15,22 +15,22 @@ const FILES = {
   'icons/maskable-192.png': 'sha256-uC5jRg6vs1IqY4LMAKrTnoc7kP41d4MMgm9DBhjISOo=',
   'icons/maskable-512.png': 'sha256-JId+nBtNhpbbw+4SX2A0EugB3AMd7m/8tQmFjY4ZJHk=',
   'index.html': 'sha256-4SKx6lhwfGhIs3Zp2hbS/kSuQ1C4TBCZ6gTqbMJzZM4=',
-  'js/data.js': 'sha256-rBoX6Eo+ZEhtSGEJylpbMSRc3gZFi1qqMRFsg1Zt9I0=',
+  'js/data.js': 'sha256-HGEu8f8zJGnCkbtOmNBphwbPMqbklzWUVLIjwFLFy0c=',
   'js/dates.js': 'sha256-OLh3zX/YAdI2uhkux892bgoLGefwSAWcbJsoY+qEqhY=',
   'js/format.js': 'sha256-ObRt5f8sJpGxiH/W4OHcJFZze5jO/Tac0exCKLZUkFA=',
-  'js/list.js': 'sha256-y/IRt3OqMq4SKO8/m2WCwGjgFn/1YXyetZo+uJjk7g0=',
-  'js/main.js': 'sha256-Bj44JGWWDJjv46pH9/JP/Q+MI/++Igbih3r3u8amzow=',
-  'js/rank.js': 'sha256-N4y6oodeJzS3DHxRho/XIJKpnf16M4fM6Po0aIVDP28=',
+  'js/list.js': 'sha256-4Sx0lhdqnMN5DJHOi+suCsq4ZPeRNcQ07HczshylzAk=',
+  'js/main.js': 'sha256-RyrtdcK6r8gPuUoj/INqXyJnYizdVt/vwOT55hgc2iQ=',
+  'js/rank.js': 'sha256-7pAfllLnZngTBEZhcohjBPfTiZbOl28HhKHdJiPZDx0=',
   'js/router.js': 'sha256-FcKuTkt1Nr5Bu0lQro/Xis25GwvTPEjtbDbDiv3ncSw=',
-  'js/screens-list.js': 'sha256-dqL3AyAz/6RvnbdN99haI+UadisjnT4MbIHn5iwhJU8=',
-  'js/screens-offers.js': 'sha256-rl652SngBUy8qPmJ/tohAUiUQhzroPRU6g++nxcd6og=',
-  'js/screens-settings.js': 'sha256-c+eA5FGfl56xluO0ljkcQBgJLw3fjs1o9hO6LClHnZk=',
+  'js/screens-list.js': 'sha256-LXON1hmo/NsNKP3tGJjsqj41dkulP1OaJmfdeX7h1hk=',
+  'js/screens-offers.js': 'sha256-PppTedHVvo7Iwoc9YiXZt+HjCziI/fQzLwqM1jne6Lo=',
+  'js/screens-settings.js': 'sha256-5Pcq9Y4Qvb9gy3hgscRoF1qhDXQqay2vEDEUn8g+AAE=',
   'js/search.js': 'sha256-FAyDuf/95a6OmjVOHO84q1Iw9OpjzfEUkYx9zwI9OvU=',
   'js/settings.js': 'sha256-nloHZ+OdFyByHe5N+/vZQ3A8cukOFBnMKI/d0zlyZXk=',
   'js/speech-text.js': 'sha256-dRRHP0HPwlUukJPSM2UYy0dFlgQAOSJYYhKj7SyyEmw=',
   'js/speech.js': 'sha256-KaYxrPYvrU2id92YOf/x0JzWeIg4VMMRGa/CybULFxs=',
   'js/storage.js': 'sha256-kuJC3NbORbG/UPhps6umqMw09UgXbYIoxpY7HJ686D4=',
-  'js/ui.js': 'sha256-oDSrHavwk1NSw63Wee+asY+14IJaoZdJgLFICNWG3sE=',
+  'js/ui.js': 'sha256-E9vnou7jTQzo2yKP2RsJbUvZQaNTq6kZCHmi2a/IB4M=',
   'manifest.webmanifest': 'sha256-8mbtQ0ln56GkfM8glwHTpzfHX/ne2szTCRkxcj1O+LU=',
   // </files>
 };
@@ -39,6 +39,9 @@ const SCOPE = self.registration.scope;
 const SHELL_PREFIX = `akcie-app:${SCOPE}:`;
 const SHELL = SHELL_PREFIX + versionOf(FILES);
 const DATA = `akcie-ceny:${SCOPE}`;
+const PICTURES = `akcie-obrazky:${SCOPE}`;
+const PICTURES_URL = new URL('data/pictures/', SCOPE).href;
+const PICTURES_KEPT = 800; // the oldest ones go first
 const DATA_URL = new URL('data/offers.json', SCOPE).href;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 const SHELL_URLS = new Set(Object.keys(FILES).map((path) => new URL(path, SCOPE).href));
@@ -116,6 +119,24 @@ async function prices(event) {
   return (await savedPrices()) ?? network.catch(() => Response.error());
 }
 
+/** A picture never changes under the same name, so a saved one is used without asking again. */
+async function picture(event, url) {
+  const cache = await caches.open(PICTURES);
+  const saved = await cache.match(url);
+  if (saved) return saved;
+  const response = await fetch(url);
+  if (response.ok && response.headers.get('content-type')?.startsWith('image/')) {
+    event.waitUntil(keepPicture(cache, url, response.clone()).catch(() => {}));
+  }
+  return response;
+}
+
+async function keepPicture(cache, url, response) {
+  await cache.put(url, response);
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - PICTURES_KEPT)).map((key) => cache.delete(key)));
+}
+
 async function shell(request, url) {
   const cache = await caches.open(SHELL);
   return (await cache.match(url)) ?? fetch(request);
@@ -129,5 +150,6 @@ self.addEventListener('fetch', (event) => {
   url.hash = '';
   if (url.href === DATA_URL) event.respondWith(prices(event));
   else if (url.href === SCOPE || url.href === INDEX_URL) event.respondWith(shell(request, INDEX_URL));
+  else if (url.href.startsWith(PICTURES_URL)) event.respondWith(picture(event, url.href));
   else if (SHELL_URLS.has(url.href)) event.respondWith(shell(request, url.href));
 });
