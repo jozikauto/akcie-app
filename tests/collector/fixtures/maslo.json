@@ -1,0 +1,208 @@
+{
+ "success": true,
+ "category": {
+  "slug": "maslo",
+  "name": "Maslo",
+  "url": "https://kdejeakcia.sk/kde-je-maslo-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Maslo 82 %",
+   "brand": null,
+   "description": "200 g (=1 kg 4,45)",
+   "unit": null,
+   "price": 0.89,
+   "originalPrice": 1.89,
+   "discountPct": 53,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-22~71.7,25.2,26.1,22.9"
+  },
+  {
+   "name": "bape",
+   "brand": null,
+   "description": "Maslo 82 % · 200 g (=1 kg 4,45)",
+   "unit": "200 g",
+   "price": 0.89,
+   "originalPrice": 1.89,
+   "discountPct": 53,
+   "unitPrice": {
+    "price": 4.45,
+    "per": "kg"
+   },
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-53~18.2,34.8,78.3,58.6"
+  },
+  {
+   "name": "Maslo",
+   "brand": "Pilos",
+   "description": "250 g, (1 kg = 4,20)",
+   "unit": "250 g",
+   "price": 1.05,
+   "originalPrice": 1.39,
+   "discountPct": 24,
+   "unitPrice": {
+    "price": 4.2,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-2~1.6,20.5,27.8,17"
+  },
+  {
+   "name": "Maslo tradičné",
+   "brand": null,
+   "description": "Tradičná kvalita · 1 kg = 5,40 €",
+   "unit": "250 g",
+   "price": 1.35,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.4,
+    "per": "kg"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-1~55.5,53.6,40.6,20"
+  },
+  {
+   "name": "Rajo maslo",
+   "brand": null,
+   "description": "250 g · (1 kg = 6,36)",
+   "unit": "250 g",
+   "price": 1.59,
+   "originalPrice": 1.99,
+   "discountPct": 20,
+   "unitPrice": {
+    "price": 6.36,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-26~49.8,19,50.2,30.6"
+  },
+  {
+   "name": "Rajo",
+   "brand": "Rajo",
+   "description": "Tradičné maslo 82 %, 250 g · cena za 1 ks pri kúpe od 2 ks · Do vypredania zásob",
+   "unit": "250 g",
+   "price": 1.59,
+   "originalPrice": 2.49,
+   "discountPct": 36,
+   "unitPrice": {
+    "price": 6.36,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-24~2.4,59.9,32.2,20.6"
+  },
+  {
+   "name": "Dublin Dairy Írske maslo",
+   "brand": null,
+   "description": "1 kg = 8,450 €",
+   "unit": "200 g",
+   "price": 1.69,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 8.45,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-13~40.9,48.4,27.6,20"
+  },
+  {
+   "name": "Chute Slovenska maslo 84 %",
+   "brand": null,
+   "description": "1 kg = 7,560 €",
+   "unit": "250 g",
+   "price": 1.89,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 7.56,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-13~69,54.1,27.6,22.8"
+  },
+  {
+   "name": "maslo 83 %",
+   "brand": "Free from",
+   "description": "delaktózované",
+   "unit": "200 g",
+   "price": 2.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 10.95,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-14~35.8,73.2,45.3,21.9"
+  },
+  {
+   "name": "Koliba tradičné maslo",
+   "brand": "Koliba",
+   "description": "100 g\nBežná cena: 1,19 (1 kg = 11,90) S Clubcard: 1 kg = 7,90",
+   "unit": "100 g",
+   "price": 0.79,
+   "originalPrice": 1.19,
+   "discountPct": 34,
+   "unitPrice": {
+    "price": 7.9,
+    "per": "kg"
+   },
+   "shop": "tesco",
+   "shopName": "Tesco",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/tesco-letak-od-16-12-2026__1797239509795-3r4iyxh3s#strana-22~62.7,15.1,35.8,15.4"
+  }
+ ],
+ "stats": {
+  "totalOffers": 10,
+  "minPrice": 0.79,
+  "maxPrice": 3.99,
+  "shops": [
+   "Tesco",
+   "Biedronka",
+   "Kaufland",
+   "Klas",
+   "Lidl",
+   "Libex",
+   "Metro",
+   "Koruna",
+   "COOP Jednota",
+   "Milk-Agro",
+   "Billa",
+   "CBA"
+  ]
+ },
+ "generatedAt": "2026-12-24T17:56:44.699Z"
+}

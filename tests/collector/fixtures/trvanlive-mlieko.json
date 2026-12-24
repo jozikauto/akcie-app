@@ -1,0 +1,77 @@
+{
+ "success": true,
+ "category": {
+  "slug": "trvanlive-mlieko",
+  "name": "Trvanlivé mlieko",
+  "url": "https://kdejeakcia.sk/kde-je-trvanlive-mlieko-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Trvanlivé mlieko",
+   "brand": "Mlekovita",
+   "description": "3,5 % tuku",
+   "unit": "1 l",
+   "price": 0.79,
+   "originalPrice": 0.85,
+   "discountPct": 7,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "l"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-2~59.9,20.5,26.6,17"
+  },
+  {
+   "name": "Tami mlieko 3,5 %",
+   "brand": "Tami",
+   "description": "trvanlivé, 1 l · cena za 1 ks pri kúpe od 4 ks · predchádzajúca cena: 1,29 €",
+   "unit": "1 l",
+   "price": 0.79,
+   "originalPrice": 1.29,
+   "discountPct": 39,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-9~65.4,1.7,32.1,46.9"
+  },
+  {
+   "name": "TOMU VER",
+   "brand": null,
+   "description": "Bezlaktózové mlieko plnotučné trvanlivé 3,5% 1 l",
+   "unit": null,
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-19~4.3,19.3,31.8,29.6"
+  }
+ ],
+ "stats": {
+  "totalOffers": 3,
+  "minPrice": 0.79,
+  "maxPrice": 1.29,
+  "shops": [
+   "Lidl",
+   "Klas",
+   "Billa",
+   "Metro",
+   "Libex",
+   "Koruna",
+   "COOP Jednota"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:12:20.154Z"
+}

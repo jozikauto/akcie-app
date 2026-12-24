@@ -1,0 +1,191 @@
+{
+ "success": true,
+ "category": {
+  "slug": "mineralna-voda",
+  "name": "Minerálna voda",
+  "url": "https://kdejeakcia.sk/kde-je-mineralna-voda-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Budiš Minerálna voda",
+   "brand": null,
+   "description": "1,5 l, jemne sýtená · + záloh za obal 0,15 € (1 l = 0,26), (LP: 1 l = 0,23)",
+   "unit": null,
+   "price": 0.35,
+   "originalPrice": 0.64,
+   "discountPct": 45,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-45~64.1,5.7,35.5,27.9"
+  },
+  {
+   "name": "Budiš",
+   "brand": null,
+   "description": "minerálna voda · viac druhov · 1,5 l · cena za 1 ks pri kúpe od 2 ks · + záloh za fľašu 0,15 €",
+   "unit": "1,5 l",
+   "price": 0.39,
+   "originalPrice": 0.67,
+   "discountPct": 42,
+   "unitPrice": {
+    "price": 0.26,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-18~33.9,1.7,32.3,23.8"
+  },
+  {
+   "name": "Sulinka Minerálna voda",
+   "brand": null,
+   "description": "1,25 l · + záloh za obal 0,15 € (1 l = 0,36)",
+   "unit": null,
+   "price": 0.45,
+   "originalPrice": 0.75,
+   "discountPct": 40,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-45~34.9,5.7,33.7,27.9"
+  },
+  {
+   "name": "Lucka",
+   "brand": null,
+   "description": "dojčenská voda · rôzne druhy · 1,5 l · cena za 1 ks pri kúpe od 2 ks · + záloh za fľašu 0,15 €",
+   "unit": "1,5 l",
+   "price": 0.49,
+   "originalPrice": 0.79,
+   "discountPct": 38,
+   "unitPrice": {
+    "price": 0.33,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-18~65.4,1.7,32.2,23.8"
+  },
+  {
+   "name": "Magnesia",
+   "brand": "Magnesia",
+   "description": "minerálna voda rôzne druhy, 1,5 l · cena za 1 ks pri kúpe od 2 ks · + záloh za fľašu 0,15 €",
+   "unit": "1,5 l",
+   "price": 0.49,
+   "originalPrice": 0.88,
+   "discountPct": 44,
+   "unitPrice": {
+    "price": 0.33,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-24~33.9,59.9,32,20.6"
+  },
+  {
+   "name": "Hamšík",
+   "brand": "Hamšík",
+   "description": "prírodná minerálna voda",
+   "unit": "1,5 l",
+   "price": 0.65,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.43,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-19~36.4,43.3,23.4,25.8"
+  },
+  {
+   "name": "Magnesia GO",
+   "brand": null,
+   "description": "prírodná minerálna voda",
+   "unit": "0,75 l",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.05,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-41~10.5,27.8,23.9,21.5"
+  },
+  {
+   "name": "Mattoni Esence",
+   "brand": "Mattoni",
+   "description": "ochutená minerálna voda · viac druhov · 0,75 l · 1 l = 1,053 € · + záloh za fľašu 0,15 €",
+   "unit": "0,75 l",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.05,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-11-11",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261111-20261224__1794575896336-ukydtc564#strana-43~0.7,48.6,49.1,46.9"
+  },
+  {
+   "name": "Rajec",
+   "brand": null,
+   "description": "ochutená minerálna voda · viac druhov · 1,5 l · cena za 1 ks pri kúpe od 2 ks · + záloh za fľašu 0,15 €",
+   "unit": "1,5 l",
+   "price": 0.85,
+   "originalPrice": 1.39,
+   "discountPct": 39,
+   "unitPrice": {
+    "price": 0.57,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-18~33.9,24.9,32.3,23.7"
+  }
+ ],
+ "stats": {
+  "totalOffers": 9,
+  "minPrice": 0.29,
+  "maxPrice": 14.99,
+  "shops": [
+   "COOP Jednota",
+   "Biedronka",
+   "Libex",
+   "Lidl",
+   "Kaufland",
+   "Billa",
+   "CBA",
+   "Fresh",
+   "Klas",
+   "Koruna",
+   "Milk-Agro",
+   "Metro",
+   "Tesco",
+   "Terno",
+   "Kraj",
+   "BENU lekáreň"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:11:25.082Z"
+}

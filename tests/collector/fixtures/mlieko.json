@@ -1,0 +1,186 @@
+{
+ "success": true,
+ "category": {
+  "slug": "mlieko",
+  "name": "Mlieko",
+  "url": "https://kdejeakcia.sk/kde-je-mlieko-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Mlieko nízkotučné 0,5%",
+   "brand": null,
+   "description": null,
+   "unit": "1 l",
+   "price": 0.59,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.59,
+    "per": "l"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-8~25,28.7,25,22.9"
+  },
+  {
+   "name": "Trvanlivé mlieko",
+   "brand": "Mlekovita",
+   "description": "3,5 % tuku",
+   "unit": "1 l",
+   "price": 0.79,
+   "originalPrice": 0.85,
+   "discountPct": 7,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "l"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-2~59.9,20.5,26.6,17"
+  },
+  {
+   "name": "Tami mlieko 3,5 %",
+   "brand": "Tami",
+   "description": "trvanlivé, 1 l · cena za 1 ks pri kúpe od 4 ks · predchádzajúca cena: 1,29 €",
+   "unit": "1 l",
+   "price": 0.79,
+   "originalPrice": 1.29,
+   "discountPct": 39,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-9~65.4,1.7,32.1,46.9"
+  },
+  {
+   "name": "Tradičná kvalita Mlieko plnotučné",
+   "brand": null,
+   "description": "3,5% | 1 l",
+   "unit": null,
+   "price": 0.89,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-21",
+   "validTo": "2027-01-04",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-21-12-2026__1797622949645-ntjk0eu1z#strana-20~36.2,26.8,30.3,25.4"
+  },
+  {
+   "name": "Farmárske mlieko 3,6 %",
+   "brand": "Bohemilk",
+   "description": "čerstvé",
+   "unit": "1 l",
+   "price": 0.89,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.89,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-14~4.6,63.9,28.9,31.1"
+  },
+  {
+   "name": "Tatranské mlieko",
+   "brand": null,
+   "description": "čerstvé 3,6%",
+   "unit": "1 l",
+   "price": 0.99,
+   "originalPrice": 1.49,
+   "discountPct": 34,
+   "unitPrice": {
+    "price": 0.99,
+    "per": "l"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-13~58.7,33.4,41.3,61.5"
+  },
+  {
+   "name": "Mlieko čerstvé",
+   "brand": "coop",
+   "description": "Tradičná kvalita · plnotučné 3,6% 1 l",
+   "unit": "1 l",
+   "price": 0.99,
+   "originalPrice": 1.09,
+   "discountPct": 9,
+   "unitPrice": {
+    "price": 0.99,
+    "per": "l"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-4~1.7,4.5,30,27.7"
+  },
+  {
+   "name": "Tami Tatranské Bio mlieko 3,6 %",
+   "brand": "Tami",
+   "description": "čerstvé, 1 l",
+   "unit": "1 l",
+   "price": 1.19,
+   "originalPrice": 1.49,
+   "discountPct": 20,
+   "unitPrice": {
+    "price": 1.19,
+    "per": "l"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-9~2.5,71.4,32.1,23.6"
+  },
+  {
+   "name": "TOMU VER",
+   "brand": null,
+   "description": "Bezlaktózové mlieko plnotučné trvanlivé 3,5% 1 l",
+   "unit": null,
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-19~4.3,19.3,31.8,29.6"
+  }
+ ],
+ "stats": {
+  "totalOffers": 9,
+  "minPrice": 0.59,
+  "maxPrice": 4.5,
+  "shops": [
+   "COOP Jednota",
+   "Lidl",
+   "Klas",
+   "Tesco",
+   "Billa",
+   "Metro",
+   "Fresh",
+   "Milk-Agro",
+   "Libex",
+   "Koruna",
+   "Kraj"
+  ]
+ },
+ "generatedAt": "2026-12-24T17:56:46.027Z"
+}

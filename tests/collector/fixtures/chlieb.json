@@ -1,0 +1,188 @@
+{
+ "success": true,
+ "category": {
+  "slug": "chlieb",
+  "name": "Chlieb",
+  "url": "https://kdejeakcia.sk/kde-je-chlieb-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Drevorubačský chlieb",
+   "brand": null,
+   "description": "405 g (=1 kg KC: 1,95 / A: 2,20)",
+   "unit": null,
+   "price": 0.79,
+   "originalPrice": 1.25,
+   "discountPct": 37,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-82~65.5,17.4,32.2,27"
+  },
+  {
+   "name": "Zemiakový chlieb",
+   "brand": null,
+   "description": "480 g (=1 kg KC: 1,71 / A: 1,85) *",
+   "unit": "480 g",
+   "price": 0.82,
+   "originalPrice": 0.99,
+   "discountPct": 17,
+   "unitPrice": {
+    "price": 1.71,
+    "per": "kg"
+   },
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-11~3.1,25.4,30.6,27.9"
+  },
+  {
+   "name": "Toastový chlieb",
+   "brand": null,
+   "description": "rôzne druhy 500 g (=1 kg 1,90)",
+   "unit": "500 g",
+   "price": 0.95,
+   "originalPrice": 1.09,
+   "discountPct": 13,
+   "unitPrice": {
+    "price": 1.9,
+    "per": "kg"
+   },
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-11~3.1,52.7,30.6,41.9"
+  },
+  {
+   "name": "FRESH",
+   "brand": null,
+   "description": "Konzumný chlieb 450g",
+   "unit": "450 g",
+   "price": 0.99,
+   "originalPrice": 1.39,
+   "discountPct": 29,
+   "unitPrice": {
+    "price": 2.2,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-21~27.6,24.9,66.5,71.9"
+  },
+  {
+   "name": "Toastový chlieb",
+   "brand": null,
+   "description": "500g",
+   "unit": "500 g",
+   "price": 1.09,
+   "originalPrice": 1.39,
+   "discountPct": 22,
+   "unitPrice": {
+    "price": 2.18,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-24",
+   "validTo": "2026-12-30",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-24-12-2026__1797964725017-iaquo4h8u#strana-2~0,62.9,48.4,19.2"
+  },
+  {
+   "name": "Toastový chlieb",
+   "brand": null,
+   "description": null,
+   "unit": "500 g",
+   "price": 1.09,
+   "originalPrice": 1.39,
+   "discountPct": 22,
+   "unitPrice": {
+    "price": 2.18,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-24",
+   "validTo": "2026-12-30",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-24-12-2026__1797964725017-iaquo4h8u#strana-4~20.9,21.6,77.9,30.7"
+  },
+  {
+   "name": "FRESH Toastový chlieb",
+   "brand": "FRESH",
+   "description": "Pšeničný, Celozrnný 500g",
+   "unit": "500 g",
+   "price": 1.39,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 2.78,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-7~60.9,6.7,33,49.5"
+  },
+  {
+   "name": "FRESH Toastový chlieb",
+   "brand": "FRESH",
+   "description": "Maslový 500g",
+   "unit": "500 g",
+   "price": 1.49,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 2.98,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-7~21.9,61.6,50.8,32.9"
+  },
+  {
+   "name": "Kváskový zemiakový chlieb",
+   "brand": null,
+   "description": "500 g (=1 kg 3,18)",
+   "unit": null,
+   "price": 1.59,
+   "originalPrice": 1.99,
+   "discountPct": 20,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-31~34.9,3.5,31.2,29.2"
+  }
+ ],
+ "stats": {
+  "totalOffers": 9,
+  "minPrice": 0.79,
+  "maxPrice": 4.99,
+  "shops": [
+   "Lidl",
+   "Kaufland",
+   "Metro",
+   "Libex",
+   "Fresh",
+   "Klas",
+   "Milk-Agro",
+   "Biedronka",
+   "CBA",
+   "Koruna",
+   "Billa",
+   "Terno",
+   "Tesco"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:10:21.284Z"
+}

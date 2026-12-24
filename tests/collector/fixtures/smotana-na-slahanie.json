@@ -1,0 +1,145 @@
+{
+ "success": true,
+ "category": {
+  "slug": "smotana-na-slahanie",
+  "name": "Smotana na šľahanie",
+  "url": "https://kdejeakcia.sk/kde-je-smotana-na-slahanie-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Tradičná kvalita",
+   "brand": null,
+   "description": "Smotana na šľahanie 33% 180 ml · 1 l = 4,39 €",
+   "unit": "180 ml",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 4.39,
+    "per": "l"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-21",
+   "validTo": "2027-01-04",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-21-12-2026__1797622949645-ntjk0eu1z#strana-1~0.5,18.3,31.1,23.5"
+  },
+  {
+   "name": "Smotana na šľahanie 33 %",
+   "brand": null,
+   "description": "180 ml (=1 l KC: 4,89 / A: 5,50) *",
+   "unit": null,
+   "price": 0.88,
+   "originalPrice": 1.59,
+   "discountPct": 45,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-1~44.6,58.3,16.4,36"
+  },
+  {
+   "name": "Smotana na šľahanie 33 %",
+   "brand": null,
+   "description": "180 ml (=1 l KC: 4,89 / A: 5,50) *",
+   "unit": null,
+   "price": 0.99,
+   "originalPrice": 1.59,
+   "discountPct": 38,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-1~44.6,58.3,16.4,36"
+  },
+  {
+   "name": "TOMU VER",
+   "brand": null,
+   "description": "Bezlaktózová smotana na šľahanie 30% 200 ml · 1 l= 5,95 €",
+   "unit": null,
+   "price": 1.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-19~32.3,42.8,32.7,25.4"
+  },
+  {
+   "name": "De Luxe Smotana na šľahanie 40%",
+   "brand": null,
+   "description": "200 g · 1 kg = 6,95 €",
+   "unit": null,
+   "price": 1.39,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-21",
+   "validTo": "2027-01-04",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-21-12-2026__1797622949645-ntjk0eu1z#strana-20~0,2.7,33.8,48.2"
+  },
+  {
+   "name": "Smotana čerstvá na šľahanie 33%",
+   "brand": "rajo",
+   "description": "250 ml · 1 l = 5,56 €",
+   "unit": null,
+   "price": 1.39,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-7~68.4,68.6,30.3,29.6"
+  },
+  {
+   "name": "Kapucín sprejová šľahačka",
+   "brand": "Kapucín",
+   "description": null,
+   "unit": "250 g",
+   "price": 1.89,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 7.56,
+    "per": "kg"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-21",
+   "validTo": "2027-01-04",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-21-12-2026__1797622949645-ntjk0eu1z#strana-21~8.7,24,27.4,35.4"
+  }
+ ],
+ "stats": {
+  "totalOffers": 7,
+  "minPrice": 0.79,
+  "maxPrice": 4.49,
+  "shops": [
+   "COOP Jednota",
+   "Kaufland",
+   "CBA",
+   "Libex",
+   "Lidl",
+   "Milk-Agro",
+   "Tesco",
+   "Fresh",
+   "Kraj",
+   "Terno",
+   "Billa",
+   "Klas",
+   "Koruna",
+   "Biedronka",
+   "Metro"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:12:10.074Z"
+}

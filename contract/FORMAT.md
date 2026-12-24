@@ -14,7 +14,7 @@ Only the lead changes this file. The collector writes it, the app and the check 
 ## Command line
 `python -m collector run` from the project root: restore the database if needed, fetch, store, export, dump.
 `python -m collector export`: rebuild `offers.json` from the database without network.
-Exit codes: `0` new data saved. `2` update refused, last good data kept, `offers.json` unchanged. `1` unexpected error, `offers.json` unchanged.
+Exit codes: `0` new data saved. `2` update refused, last good data kept, `offers.json` unchanged. `history.sql` still records the refused run. `1` unexpected error, `offers.json` unchanged.
 Optional environment: `GEMINI_API_KEY`, `GROQ_API_KEY` (also read from `.env`).
 
 ## offers.json

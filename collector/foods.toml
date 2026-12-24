@@ -1,0 +1,1141 @@
+# Foods the app follows. `id` is a slug from the kdejeakcia.sk sitemap; the collector asks once per id.
+#
+# All patterns are regular expressions on lower-case text WITHOUT accents. A word start (\b) is added in front.
+#   match  must begin inside the product name. If no food at all is found in the name, the start of the
+#          description is used instead ("Rajo" + "Tradičné maslo 82 %").
+#   need   must also occur somewhere in the name or description.
+#   not    must not occur. "@plod" and "@maso" are the shared lists below.
+#   word   optional: what a good name should say. When it is missing, the words of the description are added.
+#   min/max  believable euros for one kg or litre; outside of it the offer is hidden as "price-outlier".
+# Order matters: a specific food stands before the general one, because the first food gives the group.
+
+[shared]
+plod = 'dzus|stava\b|sirup|napoj|jogurt|dzem|lekvar|kompot|nalev|susen|cokolad|krem\b|kolac|donut|cesto\b|caj\b|puding|nektar|rez\b|mrazom|mrazen|pyre|cukrik|zmrzlin|oblatk|omack|liker|vino\b|tort|napln|prichut|sterilizov|sladkokysl|pretlak|tvaroh|skyr|pevny podiel|chips|lupienk|snack|pecen|krekr|bake rolls|pasta|pesto|natierk'
+maso = 'uden|pastet|natierk|polievk|sous vide|krmiv|konzerv|pevny podiel|nugg|nuget|strips|cordon|obal\w*van|salat|hame|narez|sunka|parky|klobas|pecien|vyvar|jerky|omack|pastrami|chlebic|misa\b'
+# Never food, whatever the page says. Checked first.
+nonfood = 'parkside|zoofari|silvercrest|crivit|livergy|esmara|bestron|sampon|zubn|podlozk|\bdeka\b|kontaktny gril|\bhra\b|balzam|spachtl|\bbrit\b|krmiv|pre (ps|mack)|kosicky na|mydl|kozmet|ponozk|podkolienk|pancuch|pancusk|tricko|pyzam|nohavic|papuc|rukavic|osviezovac|\bpraci|avivaz|sviecky|vonna|dekorac|kvetinac|sprchov|na vlasy|plienk|utierk|servitk|toaletn|\bpanvica|hrniec|kavovar|vitamin c\b|tablet'
+# Gift sets and party trays: food, but not everyday shopping, and their price per kilo misleads.
+gift = 'darcek|kolekcia|nadielka|s hrnceko|s kanvic|s miskou|so salkou|kazeta|oblozen\w+ (misa|chlebic|mis)|misa exclusiv|syrova oblozena|megapack'
+
+[[food]]
+id = 'jablka'
+name = 'Jablká'
+group = 'ovocie-zelenina'
+match = 'jablk[ao]\b'
+not = '@plod|ocot|krizal'
+min = 0.2
+max = 6.0
+
+[[food]]
+id = 'banany'
+name = 'Banány'
+group = 'ovocie-zelenina'
+match = 'banany?\b'
+not = '@plod'
+min = 0.3
+max = 5.0
+
+[[food]]
+id = 'pomarance'
+name = 'Pomaranče'
+group = 'ovocie-zelenina'
+match = 'pomaranc[ea]?\b'
+not = '@plod'
+min = 0.3
+max = 6.0
+
+[[food]]
+id = 'mandarinky'
+name = 'Mandarínky'
+group = 'ovocie-zelenina'
+match = 'mandarink|klementink'
+not = '@plod'
+min = 0.3
+max = 7.0
+
+[[food]]
+id = 'citrony'
+name = 'Citróny'
+group = 'ovocie-zelenina'
+match = 'citrony?\b'
+not = '@plod'
+min = 0.4
+max = 8.0
+
+[[food]]
+id = 'hrozno'
+name = 'Hrozno'
+group = 'ovocie-zelenina'
+match = 'hrozno\b|stolove hrozno'
+not = '@plod'
+min = 0.8
+max = 15.0
+
+[[food]]
+id = 'hrusky'
+name = 'Hrušky'
+group = 'ovocie-zelenina'
+match = 'hrusk[ya]\b'
+not = '@plod'
+min = 0.4
+max = 8.0
+
+[[food]]
+id = 'slivky'
+name = 'Slivky'
+group = 'ovocie-zelenina'
+match = 'slivk[ya]\b'
+not = '@plod'
+min = 0.4
+max = 8.0
+
+[[food]]
+id = 'jahody'
+name = 'Jahody'
+group = 'ovocie-zelenina'
+match = 'jahody\b'
+not = '@plod'
+min = 1.0
+max = 25.0
+
+[[food]]
+id = 'broskyne'
+name = 'Broskyne'
+group = 'ovocie-zelenina'
+match = 'broskyne\b|nektarink'
+not = '@plod'
+min = 0.4
+max = 9.0
+
+[[food]]
+id = 'melon'
+name = 'Melón'
+group = 'ovocie-zelenina'
+match = 'melon\b|dyna cervena'
+not = '@plod'
+min = 0.2
+max = 6.0
+
+[[food]]
+id = 'kiwi'
+name = 'Kiwi'
+group = 'ovocie-zelenina'
+match = 'kiwi\b|kivi\b'
+not = '@plod'
+min = 0.5
+max = 12.0
+
+[[food]]
+id = 'zemiaky'
+name = 'Zemiaky'
+group = 'ovocie-zelenina'
+match = 'zemiaky\b|zemiaky'
+not = '@plod|hranol|pecene'
+min = 0.2
+max = 4.0
+
+[[food]]
+id = 'mrkva'
+name = 'Mrkva'
+group = 'ovocie-zelenina'
+match = 'mrkva\b|karotka'
+not = '@plod|hrasok|baby food'
+min = 0.2
+max = 5.0
+
+[[food]]
+id = 'cibula'
+name = 'Cibuľa'
+group = 'ovocie-zelenina'
+match = 'cibul[ak]a?\b'
+not = '@plod|prazen'
+min = 0.2
+max = 9.0
+
+[[food]]
+id = 'cesnak'
+name = 'Cesnak'
+group = 'ovocie-zelenina'
+match = 'cesnak\b'
+not = '@plod|granul|susen'
+min = 2.0
+max = 25.0
+
+[[food]]
+id = 'paprika'
+name = 'Paprika'
+group = 'ovocie-zelenina'
+match = 'paprik[ay]\b'
+not = '@plod|mlet|koreni|pochutk|tixy'
+min = 0.8
+max = 16.0
+
+[[food]]
+id = 'paradajky'
+name = 'Paradajky'
+group = 'ovocie-zelenina'
+match = '(cherry |kokteilove |strapcove )?(paradajk[ya]|rajciak[ya]?)\b'
+not = '@plod|spracovan|krajan|lupan|rizoto|konzerv|pasirov'
+min = 0.6
+max = 18.0
+
+[[food]]
+id = 'uhorka'
+name = 'Uhorka'
+group = 'ovocie-zelenina'
+match = 'uhork[ay]\b'
+not = '@plod|nakladac|kvasen'
+min = 0.6
+max = 9.0
+
+[[food]]
+id = 'kysla-kapusta'
+name = 'Kyslá kapusta'
+group = 'ovocie-zelenina'
+word = 'kvasen|kysl'
+match = 'kapusta\b'
+need = 'kvasen|kysla'
+not = 'salat|polievk'
+min = 0.4
+max = 8.0
+
+[[food]]
+id = 'kapusta'
+name = 'Kapusta'
+group = 'ovocie-zelenina'
+match = 'kapusta\b'
+not = '@plod|kvasen|kysla|polievk|salat'
+min = 0.2
+max = 5.0
+
+[[food]]
+id = 'karfiol'
+name = 'Karfiol'
+group = 'ovocie-zelenina'
+match = 'karfiol\b'
+not = '@plod'
+min = 0.4
+max = 9.0
+
+[[food]]
+id = 'brokolica'
+name = 'Brokolica'
+group = 'ovocie-zelenina'
+match = 'brokolica\b'
+not = '@plod'
+min = 0.6
+max = 12.0
+
+[[food]]
+id = 'salat'
+name = 'Šalát'
+group = 'ovocie-zelenina'
+match = 'salat\b|rukola|polnicek'
+need = 'ladov|hlavkov|rimsk|korienk|rukol|listov|polnic|farebny mix'
+not = '@plod|vlassk|parizsk|zemiak|tuniak|tresk|krab|majonez'
+min = 0.5
+max = 25.0
+
+[[food]]
+id = 'sampinony'
+name = 'Šampiňóny'
+group = 'ovocie-zelenina'
+match = 'sampinon'
+not = '@plod|krajan|hame|polievk'
+min = 1.5
+max = 14.0
+
+[[food]]
+id = 'zeler'
+name = 'Zeler'
+group = 'ovocie-zelenina'
+match = 'zeler\b'
+not = '@plod|ananas|efko'
+min = 0.4
+max = 7.0
+
+[[food]]
+id = 'mrazena-zelenina'
+name = 'Mrazená zelenina'
+group = 'ovocie-zelenina'
+word = '\w*mrazen'
+match = 'mrazen\w+ zelenin|zeleninova zmes|hrasok'
+need = '\w*mrazen|zmes'
+not = 'torta|omack'
+min = 0.6
+max = 10.0
+
+[[food]]
+id = 'kuracie-prsia'
+name = 'Kuracie prsia'
+group = 'maso-udeniny'
+match = 'kurac\w+ (\w+ )?(prsia|prsn\w+|rezn\w+|filet)'
+not = '@maso'
+min = 2.0
+max = 18.0
+
+[[food]]
+id = 'kuracie-stehna'
+name = 'Kuracie stehná'
+group = 'maso-udeniny'
+match = 'kurac\w+ (\w+ ){0,3}(stehn|stvrt)'
+not = '@maso|\bkurca'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'kuracie-kridla'
+name = 'Kuracie krídla'
+group = 'maso-udeniny'
+match = 'kurac\w+ (\w+ )?kridl'
+not = '@maso|marinov'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'kura'
+name = 'Kura'
+group = 'maso-udeniny'
+match = 'kurca\b|kura\b|kurac\w+ diely'
+not = '@maso'
+min = 1.0
+max = 9.0
+
+[[food]]
+id = 'morcacie-maso'
+name = 'Morčacie mäso'
+group = 'maso-udeniny'
+match = 'morcac\w+ (\w+ ){0,3}(prsia|stehn\w+|maso|rezn\w+|kridl\w+|krk\w*)|(baby )?morka\b'
+not = '@maso'
+min = 2.0
+max = 20.0
+
+[[food]]
+id = 'bravcove-plece'
+name = 'Bravčové plece'
+group = 'maso-udeniny'
+match = 'bravcov\w+ plece'
+not = '@maso'
+min = 1.5
+max = 10.0
+
+[[food]]
+id = 'bravcove-stehno'
+name = 'Bravčové stehno'
+group = 'maso-udeniny'
+match = 'bravcov\w+ stehno'
+not = '@maso'
+min = 1.5
+max = 10.0
+
+[[food]]
+id = 'bravcove-kare'
+name = 'Bravčové karé'
+group = 'maso-udeniny'
+match = 'bravcov\w+ kare'
+not = '@maso'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'krkovicka'
+name = 'Krkovička'
+group = 'maso-udeniny'
+match = '(bravcov\w+ )?krkovi[cck]\w*'
+not = '@maso|moravsk'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'bravcovy-bocik'
+name = 'Bravčový bôčik'
+group = 'maso-udeniny'
+match = 'bravcov\w+ (bok|bocik)|bocik\b'
+not = '@maso|mozaika'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'hovadzie-maso'
+name = 'Hovädzie mäso'
+group = 'maso-udeniny'
+match = '(irska |steak )?hovadz\w+'
+not = '@maso|mlet'
+min = 4.0
+max = 50.0
+
+[[food]]
+id = 'mlete-maso'
+name = 'Mleté mäso'
+group = 'maso-udeniny'
+match = '((bravcov|hovadz|kurac)\w+ )?mlete (\w+ )?maso'
+not = '@maso'
+min = 2.0
+max = 18.0
+
+[[food]]
+id = 'udene-maso'
+name = 'Údené mäso'
+group = 'maso-udeniny'
+match = '(kare\b|karee|krkovic\w*|plece\b|kolen\w+|bok\b|bocik\b|rebr\w+|maso\b|lahodka z kare)'
+need = '\buden|lahodka z kare'
+not = 'ryb|losos|\bsyr|sunk|salam|kurac|kacac'
+min = 2.0
+max = 22.0
+
+[[food]]
+id = 'sunka'
+name = 'Šunka'
+group = 'maso-udeniny'
+match = 'sunk[ay]\b'
+not = 'chlebic|bageta|pizza|natierk|nozom|jamon|salam|misa'
+min = 3.0
+max = 35.0
+
+[[food]]
+id = 'salama'
+name = 'Saláma'
+group = 'maso-udeniny'
+match = 'salam[ay]\b'
+not = 'chlebic|bageta|pizza|natierk|misa|snack'
+min = 2.5
+max = 35.0
+
+[[food]]
+id = 'klobasa'
+name = 'Klobása'
+group = 'maso-udeniny'
+match = 'klobas(a|y|ka|ky)\b'
+not = 'chlebic|natierk|misa|pizza'
+min = 2.5
+max = 30.0
+
+[[food]]
+id = 'parky'
+name = 'Párky'
+group = 'maso-udeniny'
+match = 'park(y|ov)\b'
+not = 'hot dog|v ceste|pizza|misa'
+min = 2.0
+max = 22.0
+
+[[food]]
+id = 'slanina'
+name = 'Slanina'
+group = 'maso-udeniny'
+match = 'slanin[ay]\b|bacon\b'
+not = 'bake|lupienk|salat|chips|natierk'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'pasteta'
+name = 'Paštéta'
+group = 'maso-udeniny'
+match = 'pastet|majka\b|majska|svacinka|hame natierk|(hame )?masova natierk|moravanka|bocikova natierk|bravcove maso na paprike'
+not = 'tuniak|ryb|lososov|tresci|tofu|makrel'
+min = 2.0
+max = 25.0
+
+[[food]]
+id = 'kapor'
+name = 'Kapor'
+group = 'maso-udeniny'
+match = 'kapor\b'
+not = 'polievk|salat|krmiv'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'losos'
+name = 'Losos'
+group = 'maso-udeniny'
+match = '(losos|lososa|lososove)\b'
+not = 'natierk|salat|\bcest[oe]\b|prsty|cestovin|polievk'
+min = 6.0
+max = 60.0
+
+[[food]]
+id = 'treska-v-majoneze'
+name = 'Treska v majonéze'
+group = 'ostatne'
+match = 'treska\b'
+need = 'majonez|koktejl|preto|140 ?g'
+not = 'filety|filet'
+min = 4.0
+max = 20.0
+
+[[food]]
+id = 'treska'
+name = 'Treska'
+group = 'maso-udeniny'
+match = 'tresk[ay]\b'
+not = 'salat|koktejl|majonez|140 ?g|preto|prsty|obal\w*van'
+min = 4.0
+max = 30.0
+
+[[food]]
+id = 'tuniak'
+name = 'Tuniak'
+group = 'maso-udeniny'
+match = '(tuniak|tuniakov|tunaik)\w*'
+not = 'natierk|pastet|salat|krmiv|pizza'
+min = 4.0
+max = 50.0
+
+[[food]]
+id = 'sardinky'
+name = 'Sardinky'
+group = 'maso-udeniny'
+match = 'sardink|sardink'
+not = 'natierk'
+min = 4.0
+max = 25.0
+
+[[food]]
+id = 'rybie-prsty'
+name = 'Rybie prsty'
+group = 'maso-udeniny'
+match = 'rybie prsty'
+min = 2.0
+max = 16.0
+
+[[food]]
+id = 'trvanlive-mlieko'
+name = 'Trvanlivé mlieko'
+group = 'mliecne-vajcia'
+match = 'mlieko\b'
+need = 'trvanl'
+not = 'kokos|kondenz|mandl|sojov|ovsen|cokolad|puding|zakys|susen|kyslo|kozie'
+min = 0.4
+max = 3.0
+
+[[food]]
+id = 'mlieko'
+name = 'Mlieko'
+group = 'mliecne-vajcia'
+match = 'mlieko\b'
+not = 'kokos|kondenz|mandl|sojov|ovsen|ryzov|cokolad|puding|zakys|acido|kyslo|praskov|susen|telov|kakao|jogurt|syr\b|dojcen|na opal'
+min = 0.4
+max = 3.5
+
+[[food]]
+id = 'maslo'
+name = 'Maslo'
+group = 'mliecne-vajcia'
+match = 'maslo\b'
+not = 'arasid|telov|kakaov|bambuck|oriesk|orechov|hluzov|kokos|cesnak|susien|croissant|bylink|chlieb'
+min = 3.5
+max = 22.0
+
+[[food]]
+id = 'vajcia'
+name = 'Vajcia'
+group = 'mliecne-vajcia'
+match = 'vajcia\b|vajec\b'
+not = 'cokolad|natierk|salat|kinder|prepelic|majonez|cestovin|liker'
+min = 0.1
+max = 10.0
+
+[[food]]
+id = 'eidam'
+name = 'Eidam'
+group = 'mliecne-vajcia'
+match = '(eidam|edam)'
+not = 'natierk|salat|pizza'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'gouda'
+name = 'Gouda'
+group = 'mliecne-vajcia'
+match = 'gouda'
+not = 'natierk|pizza'
+min = 3.0
+max = 30.0
+
+[[food]]
+id = 'mozzarella'
+name = 'Mozzarella'
+group = 'mliecne-vajcia'
+match = 'mozzarella'
+not = 'pizza|misa|salat'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'bryndza'
+name = 'Bryndza'
+group = 'mliecne-vajcia'
+match = 'bryndz[ay]\b|bryndza'
+not = 'halusk|pirohy|natierk'
+min = 4.0
+max = 25.0
+
+[[food]]
+id = 'parenica'
+name = 'Parenica'
+group = 'mliecne-vajcia'
+match = 'pareni[ck]|parenick'
+min = 4.0
+max = 28.0
+
+[[food]]
+id = 'syr'
+name = 'Syr'
+group = 'mliecne-vajcia'
+word = 'syr|eidam|gouda|mozz|hermelin|cottage|niva|ostiep|plesniv|camem'
+match = '(syry?\b|syrov\b|syrov[aeyiou]\w* (nite|korbac|rolk|plat|platk|strips)|syrokrem|hermelin|ementalsk|emmental|niva\b|parmezan|camembert|plesnivec|ramzes|cheddar|brie\b|encian|ostiepok|philadelphia|cottage|podpoliansky blok|lacey swiss|karicka|halloumi|eidam|gouda|mozzarella|lucina)'
+not = 'natierk\w* so|motylik|tycink|lupienk|chrumk|krekr|carpaccio|rolky|plnene|pizza|bageta|parky|klobas|nozom|\bcest[oe]\b|tofu|salat|krkov|olejom|snack'
+min = 2.5
+max = 40.0
+
+[[food]]
+id = 'tvaroh'
+name = 'Tvaroh'
+group = 'mliecne-vajcia'
+match = 'tvaroh\b'
+not = 'kolac|tastick|knedl|puding|zmrzlin|zavin'
+min = 2.0
+max = 16.0
+
+[[food]]
+id = 'zakysane-mlieko'
+name = 'Zakysané mlieko'
+group = 'mliecne-vajcia'
+match = '(acidko|zakysan\w+|kysle mlieko|cmar\b)'
+not = 'smotan'
+min = 0.5
+max = 6.0
+
+[[food]]
+id = 'kefir'
+name = 'Kefír'
+group = 'mliecne-vajcia'
+match = 'kefir'
+min = 0.8
+max = 8.0
+
+[[food]]
+id = 'jogurt'
+name = 'Jogurt'
+group = 'mliecne-vajcia'
+word = 'jogurt|skyr'
+match = 'jogurt\b|jogobella|activia|skyr\b'
+not = 'dresing|musli|napoj|tycink|acidko|cukrik|zmrzlin'
+min = 1.0
+max = 18.0
+
+[[food]]
+id = 'kysla-smotana'
+name = 'Kyslá smotana'
+group = 'mliecne-vajcia'
+word = 'kysl|pochutk'
+match = 'smotan[ay]\b'
+need = 'kysla|pochutkov'
+not = 'pringles|chips|jogurt|cream&'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'smotana-na-slahanie'
+name = 'Smotana na šľahanie'
+group = 'mliecne-vajcia'
+word = 'slahan|slahack|sprejov'
+match = '(smotan[ay]|slahack[ay])\b'
+need = 'slahan|slahack'
+not = 'jogurt|kolac|puding|korpus'
+min = 2.0
+max = 14.0
+
+[[food]]
+id = 'smotana-na-varenie'
+name = 'Smotana na varenie'
+group = 'mliecne-vajcia'
+word = 'na varenie'
+match = 'smotan[ay]\b'
+need = 'varen'
+not = 'jogurt|cokolad'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'toastovy-chlieb'
+name = 'Toastový chlieb'
+group = 'pecivo'
+match = 'toastov\w+ (chlieb|platky)'
+not = 'narez|syr\b'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'chlieb'
+name = 'Chlieb'
+group = 'pecivo'
+match = 'chlieb\b'
+not = 'knack|hriank|kruton|pernik|chrumkav|bake|jablkov|syrov'
+min = 0.6
+max = 14.0
+
+[[food]]
+id = 'rozky'
+name = 'Rožky'
+group = 'pecivo'
+match = '(rozok|rozky)\b'
+not = 'orech|makov|bratislav|vanilk|cukrov|sunk|losos|cesto'
+min = 0.8
+max = 10.0
+
+[[food]]
+id = 'zemla'
+name = 'Žemľa'
+group = 'pecivo'
+match = '(zeml[aei]|kaizerk)'
+min = 0.8
+max = 12.0
+
+[[food]]
+id = 'bageta'
+name = 'Bageta'
+group = 'pecivo'
+match = 'bagety?\b|bageta\b'
+not = 'sunk|easy|salam|syr\b|gril\b'
+min = 1.0
+max = 12.0
+
+[[food]]
+id = 'vianocka'
+name = 'Vianočka'
+group = 'pecivo'
+match = 'vianocka\b'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'kolace'
+name = 'Koláče'
+group = 'pecivo'
+match = '(kolac\w*|tastick\w+|makovk\w+|sisk[ay]\b|donut|muffin|strudl\w+|zavin\w*|lavovy kolac)'
+not = 'balzam|kosick|korenie|pizza|zmes na|\bcesto\b'
+min = 1.5
+max = 25.0
+
+[[food]]
+id = 'hladka-muka'
+name = 'Hladká múka'
+group = 'trvanlive'
+word = 'hladk'
+match = 'muka\b'
+need = 'hladk'
+min = 0.2
+max = 3.0
+
+[[food]]
+id = 'polohruba-muka'
+name = 'Polohrubá múka'
+group = 'trvanlive'
+word = 'polohrub'
+match = 'muka\b'
+need = 'polohrub'
+min = 0.2
+max = 3.0
+
+[[food]]
+id = 'hruba-muka'
+name = 'Hrubá múka'
+group = 'trvanlive'
+word = 'hrub'
+match = 'muka\b'
+need = 'hrub'
+min = 0.2
+max = 3.0
+
+[[food]]
+id = 'krystalovy-cukor'
+name = 'Kryštálový cukor'
+group = 'trvanlive'
+word = 'krystal'
+match = 'cukor\b'
+need = 'krystal'
+not = 'trstin|kokos'
+min = 0.4
+max = 3.0
+
+[[food]]
+id = 'praskovy-cukor'
+name = 'Práškový cukor'
+group = 'trvanlive'
+word = 'praskov'
+match = 'cukor\b'
+need = 'praskov'
+not = 'trstin|kokos'
+min = 0.4
+max = 5.0
+
+[[food]]
+id = 'cukor'
+name = 'Cukor'
+group = 'trvanlive'
+match = 'cukor\b'
+not = 'vanilk|skoric|mlet|bez cukru|kokos|skrupin'
+min = 0.4
+max = 6.0
+
+[[food]]
+id = 'ryza'
+name = 'Ryža'
+group = 'trvanlive'
+match = 'ryza\b'
+not = 'hotov|mliecn|puding|nakyp|burizon'
+min = 0.7
+max = 8.0
+
+[[food]]
+id = 'cestoviny'
+name = 'Cestoviny'
+group = 'trvanlive'
+match = '(cestovin[ay]\b|spaget\w+|nitovky|rezance|kolienka|tagliatelle|penne\b|fusilli)'
+not = 'omack|maggi|polievk|hostinec|hluzov|salat|instant|zmes na'
+min = 0.8
+max = 14.0
+
+[[food]]
+id = 'slnecnicovy-olej'
+name = 'Slnečnicový olej'
+group = 'trvanlive'
+match = 'olej\b|heliol'
+need = 'slnecnic|heliol'
+min = 1.0
+max = 6.0
+
+[[food]]
+id = 'olivovy-olej'
+name = 'Olivový olej'
+group = 'trvanlive'
+match = 'olej\b'
+need = 'oliv'
+not = 'tuniak|losos|sardin|pastet'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'olej'
+name = 'Olej'
+group = 'trvanlive'
+match = 'olej\b'
+not = 'hluzov|avokad|tekvic|kokos|telov|motor|sezam|carpaccio|losos|tuniak|sardin|zmes'
+min = 1.0
+max = 25.0
+
+[[food]]
+id = 'fazula'
+name = 'Fazuľa'
+group = 'trvanlive'
+match = 'fazul\w*'
+not = 'polievk|natierk|salat|gulas'
+min = 1.0
+max = 12.0
+
+[[food]]
+id = 'sosovica'
+name = 'Šošovica'
+group = 'trvanlive'
+match = 'sosovic\w*'
+not = 'polievk|natierk|chips'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'ovsene-vlocky'
+name = 'Ovsené vločky'
+group = 'trvanlive'
+match = '(ovsene )?vlocky\b'
+need = 'ovsen'
+min = 0.7
+max = 8.0
+
+[[food]]
+id = 'struhanka'
+name = 'Strúhanka'
+group = 'trvanlive'
+match = 'struhank'
+min = 0.7
+max = 12.0
+
+[[food]]
+id = 'ocot'
+name = 'Ocot'
+group = 'trvanlive'
+match = 'ocot\b'
+not = 'cistia|cistic|upratov'
+min = 0.3
+max = 25.0
+
+[[food]]
+id = 'kecup'
+name = 'Kečup'
+group = 'trvanlive'
+match = 'kecup\b'
+not = 'chrumk|snack|pom-bar|chips|lupienk|omacka barbec'
+min = 0.6
+max = 12.0
+
+[[food]]
+id = 'horcica'
+name = 'Horčica'
+group = 'trvanlive'
+match = 'horcica\b'
+not = 'hot dog|natierk'
+min = 0.8
+max = 16.0
+
+[[food]]
+id = 'majoneza'
+name = 'Majonéza'
+group = 'trvanlive'
+match = 'majoneza\b'
+not = 'salat|tresk|vajc'
+min = 1.5
+max = 12.0
+
+[[food]]
+id = 'paradajkovy-pretlak'
+name = 'Paradajkový pretlak'
+group = 'trvanlive'
+match = 'pretlak\b'
+min = 0.7
+max = 8.0
+
+[[food]]
+id = 'uhorky-nakladacky'
+name = 'Uhorky nakladačky'
+group = 'trvanlive'
+match = '(uhork[ay]|okurky|nakladack[ay])\b'
+need = 'nalev|pevny podiel|sterili|nakladac|sladkokysl'
+not = 'kvasen'
+min = 1.0
+max = 9.0
+
+[[food]]
+id = 'kompot'
+name = 'Kompót'
+group = 'trvanlive'
+word = 'kompot|lupan|\w+ nalev|polen'
+match = '(kompot|broskyne|ananas|marhul\w*|ceresn\w*|visn\w*|hrusky|slivky|jahody|mandarinky)\b'
+need = 'kompot|nalev|pevny podiel'
+not = 'zeler|susen|dzus|jogurt|uhork|pretlak'
+min = 1.2
+max = 14.0
+
+[[food]]
+id = 'dzem'
+name = 'Džem'
+group = 'trvanlive'
+match = '(dzem|lekvar|marmelada)\b'
+not = 'napln|kolac|tastick|slanin'
+min = 1.5
+max = 16.0
+
+[[food]]
+id = 'med'
+name = 'Med'
+group = 'trvanlive'
+match = 'med\b'
+not = 'darcek|cukrik|whisk|horcic|syrov'
+min = 3.0
+max = 22.0
+
+[[food]]
+id = 'polievky'
+name = 'Polievky'
+group = 'trvanlive'
+match = 'polievk[ay]\b'
+not = 'korenie'
+min = 2.0
+max = 30.0
+
+[[food]]
+id = 'mineralna-voda'
+name = 'Minerálna voda'
+group = 'napoje'
+word = 'mineraln|pramenit|dojcensk'
+match = '(mineraln\w+ vod|pramenit\w+ vod|dojcensk\w+ vod)|rajec|budis|magnesia|gemerka|sulinka|mattoni|fatra\b|hamsik|lucka\b|salvator|baldovska|jana\b'
+not = 'sirup|horcik|tyc|prasok'
+min = 0.1
+max = 3.2
+
+[[food]]
+id = 'dzus'
+name = 'Džús'
+group = 'napoje'
+word = 'dzus|stava|napoj'
+match = '(dzus|stava)\b|relax\b|cappy|happy day'
+not = 'pyre|sirup|masl|100 % maso'
+min = 0.5
+max = 7.0
+
+[[food]]
+id = 'sirup'
+name = 'Sirup'
+group = 'napoje'
+match = 'sirup\b|sunquick'
+not = 'javor|kasl|kasel|agav|datl|sodastream'
+min = 0.8
+max = 10.0
+
+[[food]]
+id = 'caj'
+name = 'Čaj'
+group = 'napoje'
+match = 'caj(e|ov)?\b'
+not = '1,5 ?l|0,5 ?l|ladov|susienk|peciv|vlasov|kvitn'
+min = 5.0
+max = 110.0
+
+[[food]]
+id = 'zrnkova-kava'
+name = 'Zrnková káva'
+group = 'napoje'
+word = 'kav'
+match = 'zrnk\w+ kav|tchibo|lavazza|eduscho|davidoff|jacobs|popradska|bellarom'
+need = 'zrnk\w+ kav'
+not = 'liker|cokolad'
+min = 6.0
+max = 45.0
+
+[[food]]
+id = 'instantna-kava'
+name = 'Instantná káva'
+group = 'napoje'
+word = '\w*inst|kav'
+match = '(kava|kavy)\b|nescafe|jacobs|davidoff|eduscho'
+need = 'instant'
+not = 'cokolad|zrnk|mlet'
+min = 8.0
+max = 90.0
+
+[[food]]
+id = 'kava'
+name = 'Káva'
+group = 'napoje'
+word = 'kav'
+match = '(kava|kavy)\b|nescafe|jacobs|davidoff|eduscho|tchibo|lavazza|dolce gusto|bellarom|popradska (crema|barista|extra)|k-gold edition zrnk'
+not = 'kanvica|salk|\bcaj|cukrik|liker|dezert|jogurt|smotan'
+min = 5.0
+max = 90.0
+
+[[food]]
+id = 'kakao'
+name = 'Kakao'
+group = 'napoje'
+match = 'kakao\b'
+not = 'oblat|dezert|pribinac|marcip|napln|medail|susien|waferk|vencek|mlieko|napoj|vanilka'
+min = 4.0
+max = 30.0
+
+[[food]]
+id = 'cokolada'
+name = 'Čokoláda'
+group = 'ostatne'
+word = 'cokolad|studentsk'
+match = '(cokolad[ay]\b|studentsk\w+ pecat|schogetten)|ritter sport|lindt excellence|milka\b'
+not = 'oblat|rocher|raffael|zmrz|tort|palacink|natierk|krem\b|jogurt|fantasia|horuca|instant|tyc|viennetta|jahody|datle|brownie|pralin|snack|wafl|susien|cake|choc\b|choco|tender|muffin|vajick|dezert|napoj|puding|liker|pernik|rozok|rozek|pecivo|mix\b|cukrik|obal\w*van'
+min = 5.0
+max = 45.0
+
+[[food]]
+id = 'oblatky'
+name = 'Oblátky'
+group = 'ostatne'
+match = '(oblatk[ay]|horalky|waferka|tatranky)'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'piskoty'
+name = 'Piškóty'
+group = 'ostatne'
+match = 'piskot[ay]?'
+not = 'detsk|megapack|kapsick'
+min = 2.0
+max = 16.0
+
+[[food]]
+id = 'vlasske-orechy'
+name = 'Vlašské orechy'
+group = 'ostatne'
+match = 'vlassk\w+ orech\w*'
+not = 'pesto|cukr|natierk|kolac'
+min = 3.0
+max = 25.0
+
+[[food]]
+id = 'mak'
+name = 'Mak'
+group = 'ostatne'
+match = 'mak\b'
+not = 'kolac|zavin|napln'
+min = 2.0
+max = 12.0
+
+[[food]]
+id = 'hrozienka'
+name = 'Hrozienka'
+group = 'ostatne'
+match = 'hrozienka\b'
+not = 'cokolad|vianock|musli|jogurt'
+min = 2.0
+max = 14.0
+
+[[food]]
+id = 'zemiakovy-salat'
+name = 'Zemiakový šalát'
+group = 'ostatne'
+match = 'zemiakov\w+ salat'
+min = 1.0
+max = 9.0
+
+[[food]]
+id = 'bravcova-mast'
+name = 'Bravčová masť'
+group = 'ostatne'
+match = '(bravcov\w+ )?mast\b'
+not = 'krem|konsk|bylin|gel'
+min = 1.0
+max = 10.0
+
+[[food]]
+id = 'margarin'
+name = 'Margarín'
+group = 'ostatne'
+word = 'margarin|tuk|natierk'
+match = 'margarin|tukova natierk|rama\b|hera\b|flora\b|palmarin|palmela|veto\b|rastlinny tuk'
+not = 'chlebic|horcic|orech'
+min = 1.2
+max = 10.0
+
+[[food]]
+id = 'halusky'
+name = 'Halušky'
+group = 'ostatne'
+match = 'halusky\b'
+min = 1.0
+max = 9.0
+
+[[food]]
+id = 'knedle'
+name = 'Knedle'
+group = 'ostatne'
+match = '(knedl[aey]\b|knedlik)'
+not = 'ovocn|tvaroh|jahod'
+min = 1.0
+max = 9.0
+
+[[food]]
+id = 'zmrzlina'
+name = 'Zmrzlina'
+group = 'ostatne'
+match = '(zmrzlin[ay]|nanuk\w*)\b'
+min = 1.0
+max = 20.0

@@ -1,0 +1,42 @@
+{
+ "success": true,
+ "category": {
+  "slug": "hladka-muka",
+  "name": "Hladká múka"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Dámske podkolienky",
+   "brand": "esmara",
+   "description": "2 páry · bavlna, jemná múka na dotyk",
+   "unit": "2 páry",
+   "price": 2.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl#strana-40"
+  },
+  {
+   "name": "Clever múka",
+   "brand": null,
+   "description": "hladká, polohrubá, hrubá · 1 kg",
+   "unit": null,
+   "price": 0.45,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa#strana-3"
+  }
+ ],
+ "stats": {},
+ "generatedAt": "2026-12-24T18:00:00Z"
+}

@@ -1,0 +1,99 @@
+{
+ "success": true,
+ "category": {
+  "slug": "kapusta",
+  "name": "Kapusta",
+  "url": "https://kdejeakcia.sk/kde-je-kapusta-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Červená kapusta",
+   "brand": null,
+   "description": "cena za 1 kg",
+   "unit": null,
+   "price": 0.59,
+   "originalPrice": 0.99,
+   "discountPct": 40,
+   "unitPrice": {
+    "price": 0.59,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-17~0,0,34.1,25.3"
+  },
+  {
+   "name": "Kyslá kapusta",
+   "brand": null,
+   "description": "800 g · (1 kg = 1,98/PP)",
+   "unit": null,
+   "price": 1.19,
+   "originalPrice": 1.49,
+   "discountPct": 20,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-3~27.2,6.4,32.6,30.3"
+  },
+  {
+   "name": "Kyslá kapusta",
+   "brand": null,
+   "description": null,
+   "unit": "800 g",
+   "price": 1.19,
+   "originalPrice": 1.49,
+   "discountPct": 20,
+   "unitPrice": {
+    "price": 1.49,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-14~62.5,5.4,27.8,28.2"
+  },
+  {
+   "name": "PARKSIDE Špachtľa/kelňa/miešadlo na farbu a omietku",
+   "brand": "PARKSIDE",
+   "description": "kus",
+   "unit": "1 ks",
+   "price": 1.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-84~67.7,66.8,30.2,27.9"
+  }
+ ],
+ "stats": {
+  "totalOffers": 4,
+  "minPrice": 0.59,
+  "maxPrice": 4.89,
+  "shops": [
+   "Lidl",
+   "Tesco",
+   "COOP Jednota",
+   "Libex",
+   "Fresh",
+   "Kraj",
+   "Terno",
+   "Koruna",
+   "Metro",
+   "Klas",
+   "Billa",
+   "Kaufland",
+   "Milk-Agro",
+   "Biedronka"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:10:53.879Z"
+}

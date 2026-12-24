@@ -1,0 +1,135 @@
+"""Builds app/data/offers.json and rejected.json exactly as contract/FORMAT.md says."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+
+from . import store
+from .config import GROUPS, SHOPS, Foods
+
+SOURCE = {"name": "kdejeakcia.sk", "url": "https://kdejeakcia.sk"}
+
+
+def _plain_number(value):
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
+def _without_repeats(offers: list, today: str) -> list:
+    """One leaflet follows another and both hold the same product at the same price: show it once.
+    Preferred: valid today, then the later end."""
+    best = {}
+    for o in offers:
+        key = (o["shop"], o["product_key"], o["price"], o["card"], o["coupon"], o["min_pieces"])
+        rank = (o["valid_from"] <= today, o["valid_to"], o["valid_from"], o["id"])
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, o)
+    return sorted((o for _, o in best.values()), key=lambda o: o["id"])
+
+
+def build(db, today: date, last_update: str, foods: Foods) -> dict:
+    day = today.isoformat()
+    known = {f.id: f for f in foods}
+    current = _without_repeats(store.rows(db, "current = 1 AND valid_to >= ?", (day,)), day)
+    past = store.histories(db, current)
+    offers = []
+    for o in current:
+        food_ids = [f for f in o["foods"].split() if f in known]
+        if not food_ids:
+            continue
+        offers.append({
+            "id": o["id"], "shop": o["shop"], "name": o["name"], "brand": o["brand"], "size": o["size"],
+            "foods": food_ids, "group": known[food_ids[0]].group,
+            "price": _plain_number(o["price"]), "originalPrice": _plain_number(o["original_price"]),
+            "discountPct": o["discount_pct"],
+            "unitPrice": None if o["unit_price"] is None else {"price": _plain_number(o["unit_price"]),
+                                                               "per": o["unit_per"]},
+            "unitPriceSource": o["unit_source"],
+            "validFrom": o["valid_from"], "validTo": o["valid_to"],
+            "conditions": {"card": bool(o["card"]), "coupon": bool(o["coupon"]), "minPieces": o["min_pieces"]},
+            "history": past[o["id"]], "leafletUrl": o["leaflet_url"]})
+    data = {
+        "schemaVersion": 1, "sample": False, "lastUpdate": last_update, "source": SOURCE,
+        "shops": [{"id": s, "name": n, "offerCount": sum(o["shop"] == s for o in offers)} for s, n in SHOPS.items()],
+        "groups": [{"id": g, "name": n} for g, n in GROUPS.items()],
+        "foods": [{"id": f.id, "name": f.name, "group": f.group} for f in foods],
+        "offers": offers}
+    problems = validate(data)
+    if problems:
+        raise ValueError("export breaks the format: " + "; ".join(problems[:5]))
+    return data
+
+
+def rejected(items: list, generated_at: str) -> dict:
+    return {"generatedAt": generated_at, "rejected": [
+        {"shop": r.shop, "name": r.name, "brand": r.brand, "size": r.size, "price": r.price, "foods": r.foods,
+         "reason": r.reason, "leafletUrl": r.leaflet_url} for r in items]}
+
+
+def to_text(data: dict) -> str:
+    """Valid JSON with one offer on one line, so that git shows readable changes."""
+    lists = {k: v for k, v in data.items() if isinstance(v, list)}
+    parts = [f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in data.items() if k not in lists]
+    for key, items in lists.items():
+        rows = ",\n".join("  " + json.dumps(i, ensure_ascii=False, separators=(",", ":"), allow_nan=False) for i in items)
+        parts.append(f" {json.dumps(key)}: [\n{rows}\n ]" if items else f" {json.dumps(key)}: []")
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
+OFFER_KEYS = ["id", "shop", "name", "brand", "size", "foods", "group", "price", "originalPrice", "discountPct",
+              "unitPrice", "unitPriceSource", "validFrom", "validTo", "conditions", "history", "leafletUrl"]
+
+
+def validate(data: dict) -> list:
+    """Checks the promises of FORMAT.md. Returns a list of problems."""
+    bad = []
+    if list(data) != ["schemaVersion", "sample", "lastUpdate", "source", "shops", "groups", "foods", "offers"]:
+        bad.append("top level keys")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", data["lastUpdate"] or ""):
+        bad.append("lastUpdate")
+    if [s["id"] for s in data["shops"]] != list(SHOPS) or [g["id"] for g in data["groups"]] != list(GROUPS):
+        bad.append("shops or groups")
+    groups = {f["id"]: f["group"] for f in data["foods"]}
+    seen = set()
+
+    def is_number(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+    for o in data["offers"]:
+        def problem(what):
+            bad.append(f"{o.get('id')}: {what}")
+        if list(o) != OFFER_KEYS:
+            problem("keys")
+            continue
+        if not o["id"] or o["id"] in seen:
+            problem("id")
+        seen.add(o["id"])
+        if o["shop"] not in SHOPS:
+            problem("shop")
+        if not isinstance(o["name"], str) or not o["name"].strip():
+            problem("name")
+        if not o["foods"] or any(f not in groups for f in o["foods"]) or groups.get(o["foods"][0]) != o["group"]:
+            problem("foods or group")
+        if not is_number(o["price"]) or o["price"] <= 0:
+            problem("price")
+        if o["originalPrice"] is not None and not o["originalPrice"] > o["price"]:
+            problem("originalPrice")
+        if o["discountPct"] is not None and type(o["discountPct"]) is not int:
+            problem("discountPct")
+        unit = o["unitPrice"]
+        if (unit is None) != (o["unitPriceSource"] is None) or o["unitPriceSource"] not in ("source", "calculated", None):
+            problem("unitPriceSource")
+        if unit is not None and (unit["per"] not in ("kg", "l", "ks") or not is_number(unit["price"]) or unit["price"] <= 0):
+            problem("unitPrice")
+        if not all(re.fullmatch(r"\d{4}-\d\d-\d\d", o[k]) for k in ("validFrom", "validTo")) or o["validFrom"] > o["validTo"]:
+            problem("dates")
+        c = o["conditions"]
+        if list(c) != ["card", "coupon", "minPieces"] or type(c["card"]) is not bool or type(c["coupon"]) is not bool \
+                or not (c["minPieces"] is None or type(c["minPieces"]) is int and c["minPieces"] >= 2):
+            problem("conditions")
+        h = o["history"]
+        if h is not None and (h["direction"] not in ("lower", "higher", "same") or h["previousValidTo"] >= o["validFrom"]):
+            problem("history")
+        if o["leafletUrl"] is not None and not o["leafletUrl"].startswith("https://"):
+            problem("leafletUrl")
+    return bad

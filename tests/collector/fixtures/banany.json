@@ -1,0 +1,149 @@
+{
+ "success": true,
+ "category": {
+  "slug": "banany",
+  "name": "Banány",
+  "url": "https://kdejeakcia.sk/kde-su-banany-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": "cena za 1 kg · Najnižšia cena v Lidli tento rok",
+   "unit": null,
+   "price": 0.69,
+   "originalPrice": 1.59,
+   "discountPct": 57,
+   "unitPrice": {
+    "price": 0.69,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-1~33.7,23.3,34.9,20.9"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": "cena za 1 kg",
+   "unit": null,
+   "price": 0.69,
+   "originalPrice": 1.59,
+   "discountPct": 57,
+   "unitPrice": {
+    "price": 0.69,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-7~0,24,50.8,24.4"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": null,
+   "unit": "1 kg",
+   "price": 0.69,
+   "originalPrice": 1.59,
+   "discountPct": 57,
+   "unitPrice": {
+    "price": 0.69,
+    "per": "kg"
+   },
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-1~32.4,4.5,31.4,20.3"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": "voľné, 1 kg",
+   "unit": null,
+   "price": 0.79,
+   "originalPrice": 1.59,
+   "discountPct": 50,
+   "unitPrice": null,
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-1~65.3,1.7,32.3,19.2"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": null,
+   "unit": "1 kg",
+   "price": 1.09,
+   "originalPrice": 1.59,
+   "discountPct": 31,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-1~32.4,4.5,31.4,20.3"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": "Ponuka platí do vypredania zásob · 1 kg = 1,09 € · Ilustračné foto",
+   "unit": "1 kg",
+   "price": 1.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-1~3.3,69.4,33.7,24.6"
+  },
+  {
+   "name": "Banány",
+   "brand": null,
+   "description": "1 kg · 1 kg = 1,09 €",
+   "unit": "1 kg",
+   "price": 1.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-2~1.3,24.2,37.2,23.7"
+  }
+ ],
+ "stats": {
+  "totalOffers": 7,
+  "minPrice": 0.69,
+  "maxPrice": 1.19,
+  "shops": [
+   "Lidl",
+   "Kaufland",
+   "Billa",
+   "Biedronka",
+   "Tesco",
+   "COOP Jednota",
+   "Klas"
+  ]
+ },
+ "generatedAt": "2026-12-24T17:56:47.488Z"
+}

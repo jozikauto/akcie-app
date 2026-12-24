@@ -1,0 +1,110 @@
+{
+ "success": true,
+ "category": {
+  "slug": "hrozienka",
+  "name": "Hrozienka",
+  "url": "https://kdejeakcia.sk/kde-su-hrozienka-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Hrozienka",
+   "brand": "manya",
+   "description": "200 g (=1 kg KC: 4,45 / BC: 5,95) *",
+   "unit": null,
+   "price": 0.89,
+   "originalPrice": 1.19,
+   "discountPct": 25,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-37~34.4,50.5,31.7,20.8"
+  },
+  {
+   "name": "Hrozienka",
+   "brand": null,
+   "description": "250 g (1 kg = 5,16)",
+   "unit": "250 g",
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.16,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-37~80.8,63.6,19.3,31"
+  },
+  {
+   "name": "Hrozienka",
+   "brand": null,
+   "description": "(1 kg = 5,16)",
+   "unit": "250 g",
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.16,
+    "per": "kg"
+   },
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-39~72.4,33.1,27.2,30.7"
+  },
+  {
+   "name": "FRESH EXCLUSIVE",
+   "brand": "FRESH EXCLUSIVE",
+   "description": "Hrozienka sušené 300g",
+   "unit": "300 g",
+   "price": 1.49,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 4.97,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-34~48.8,6.4,51.2,37.5"
+  },
+  {
+   "name": "FRESH Vianočka",
+   "brand": "FRESH",
+   "description": "S maslom a hrozienkami 500g",
+   "unit": "500 g",
+   "price": 3.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 6.18,
+    "per": "kg"
+   },
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-17-12-2026__1797428437112-804hol10m#strana-7~2.5,0,49.2,40.4"
+  }
+ ],
+ "stats": {
+  "totalOffers": 5,
+  "minPrice": 0.89,
+  "maxPrice": 3.09,
+  "shops": [
+   "Kaufland",
+   "Tesco",
+   "Lidl",
+   "Fresh"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:10:39.947Z"
+}

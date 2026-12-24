@@ -1,0 +1,183 @@
+{
+ "success": true,
+ "category": {
+  "slug": "klobasa",
+  "name": "Klobása",
+  "url": "https://kdejeakcia.sk/kde-je-klobasa-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Tradičná domáca klobása",
+   "brand": null,
+   "description": "pultový predaj · 100 g (=1 kg 8,90) · 91 % podiel mäsa",
+   "unit": null,
+   "price": 0.89,
+   "originalPrice": 1.19,
+   "discountPct": 25,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-21~35.4,23.8,62.1,26.7"
+  },
+  {
+   "name": "Sviatočná klobása",
+   "brand": null,
+   "description": "pultový predaj · cena za 100 g · Bravčové mäso pochádza z EÚ",
+   "unit": "100 g",
+   "price": 0.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 9.9,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-6~47.9,78.4,46.1,16.7"
+  },
+  {
+   "name": "Klobása Gašparík",
+   "brand": null,
+   "description": "pultový predaj · cena za 100 g · 1 kg = 10,900 € · Bravčové mäso pochádza z EÚ",
+   "unit": null,
+   "price": 1.09,
+   "originalPrice": 1.39,
+   "discountPct": 22,
+   "unitPrice": {
+    "price": 10.9,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-10~2.5,24.9,32.1,23.7"
+  },
+  {
+   "name": "Zipser Jelenia klobása",
+   "brand": null,
+   "description": "pultový predaj 100 g (=1 kg 11,90) · 100 g vyrobených zo 107 g mäsa",
+   "unit": null,
+   "price": 1.19,
+   "originalPrice": 1.59,
+   "discountPct": 25,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-77~31.4,32.9,34.7,31"
+  },
+  {
+   "name": "Lovecká divinová klobása",
+   "brand": null,
+   "description": "pultový predaj · 100 g (=1 kg 11,90)",
+   "unit": null,
+   "price": 1.19,
+   "originalPrice": 1.69,
+   "discountPct": 30,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-11-26",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-20261126-20261224__1795511409867-rq384l1pp#strana-3~3.3,1.9,48.5,38.4"
+  },
+  {
+   "name": "Královská domáca klobása",
+   "brand": null,
+   "description": "pultový predaj · 100 g (=1 kg 11,90)",
+   "unit": null,
+   "price": 1.19,
+   "originalPrice": 1.69,
+   "discountPct": 30,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-11-26",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-20261126-20261224__1795511409867-rq384l1pp#strana-3~3.3,1.9,48.5,38.4"
+  },
+  {
+   "name": "Billa Premium mangalica klobáska",
+   "brand": "Billa Premium",
+   "description": "pultový predaj · 100 g · 1 kg = 11,900 € · Bravčové mäso pochádza z EÚ",
+   "unit": "100 g",
+   "price": 1.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 11.9,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-10-21",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261021-20261231__1794575609556-bt0iavuio#strana-6~22.1,78.7,63.4,21.3"
+  },
+  {
+   "name": "Čabajská klobása",
+   "brand": null,
+   "description": "pultový predaj · cena za 100 g · 1 kg = 13,900 €",
+   "unit": null,
+   "price": 1.39,
+   "originalPrice": 1.99,
+   "discountPct": 30,
+   "unitPrice": {
+    "price": 13.9,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-22~2.5,71.3,32.4,23.7"
+  },
+  {
+   "name": "Kmotrova klobása trio",
+   "brand": null,
+   "description": null,
+   "unit": "75 g",
+   "price": 1.69,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 22.53,
+    "per": "kg"
+   },
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-20~6.3,66.3,24.1,26.4"
+  }
+ ],
+ "stats": {
+  "totalOffers": 9,
+  "minPrice": 0.39,
+  "maxPrice": 23.99,
+  "shops": [
+   "Lidl",
+   "COOP Jednota",
+   "Fresh",
+   "Biedronka",
+   "CBA",
+   "Kraj",
+   "Koruna",
+   "Kaufland",
+   "Klas",
+   "Billa",
+   "Milk-Agro",
+   "Terno",
+   "Tesco",
+   "Metro"
+  ]
+ },
+ "generatedAt": "2026-12-24T18:11:01.285Z"
+}

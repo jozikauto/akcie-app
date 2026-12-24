@@ -1,0 +1,119 @@
+{
+ "success": true,
+ "category": {
+  "slug": "vajcia",
+  "name": "Vajcia",
+  "url": "https://kdejeakcia.sk/kde-su-vajcia-v-akcii"
+ },
+ "currency": "EUR",
+ "offers": [
+  {
+   "name": "Vajcia",
+   "brand": null,
+   "description": "10ks M/L",
+   "unit": null,
+   "price": 1.89,
+   "originalPrice": 2.69,
+   "discountPct": 30,
+   "unitPrice": null,
+   "shop": "fresh",
+   "shopName": "Fresh",
+   "validFrom": "2026-12-24",
+   "validTo": "2026-12-30",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/fresh-letak-od-24-12-2026__1797964725017-iaquo4h8u#strana-1~0.8,44.2,32.4,24.2"
+  },
+  {
+   "name": "Vajcia M 10 ks",
+   "brand": null,
+   "description": "Tradičná kvalita · 1 bal. · 1 ks = 0,22 €",
+   "unit": "10 ks",
+   "price": 2.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "coop",
+   "shopName": "COOP Jednota",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/coop-letak-od-17-12-2026__1797238776296-17bkhlqpq#strana-1~62.9,73.2,34.9,23.4"
+  },
+  {
+   "name": "Pipidu vajcia z voľného výbehu",
+   "brand": null,
+   "description": "veľkosť M-L · 10 ks · 1 ks = 0,299 €",
+   "unit": null,
+   "price": 2.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-31",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-8~3.9,51.8,42,22"
+  },
+  {
+   "name": "Čerstvé vajcia „M“",
+   "brand": null,
+   "description": "30 kusov, podstielkový chov (1 kus = 0,18), (LP: 1 kus = 0,17)",
+   "unit": null,
+   "price": 4.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "shop": "lidl",
+   "shopName": "Lidl",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/lidl-letak-od-21-12-2026__1797623026057-79oygblwm#strana-1~63.5,71,36.1,23.7"
+  },
+  {
+   "name": "Vajcia M",
+   "brand": null,
+   "description": "z podstielkového chovu · 30 kusov",
+   "unit": null,
+   "price": 4.99,
+   "originalPrice": 7.99,
+   "discountPct": 38,
+   "unitPrice": null,
+   "shop": "kaufland",
+   "shopName": "Kaufland",
+   "validFrom": "2026-12-17",
+   "validTo": "2026-12-24",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/kaufland-letak-od-17-12-2026__1797329327368-kq6fumkl0#strana-23~63.5,26,34.3,22.5"
+  },
+  {
+   "name": "Čerstvé podstielkové vajcia",
+   "brand": null,
+   "description": "30 ks/veľkosť M · 1 ks = 0,166 € · Podstielkový chov",
+   "unit": null,
+   "price": 4.99,
+   "originalPrice": 7.99,
+   "discountPct": 38,
+   "unitPrice": null,
+   "shop": "billa",
+   "shopName": "Billa",
+   "validFrom": "2026-12-16",
+   "validTo": "2026-12-27",
+   "leafletUrl": "https://kdejeakcia.sk/letaky/billa-letak-od-16-12-2026__1797002555686-t4g7gmzqu#strana-1~65.3,38.8,32.3,19.2"
+  }
+ ],
+ "stats": {
+  "totalOffers": 6,
+  "minPrice": 1.79,
+  "maxPrice": 4.99,
+  "shops": [
+   "Biedronka",
+   "Fresh",
+   "COOP Jednota",
+   "Tesco",
+   "Koruna",
+   "Billa",
+   "Metro",
+   "Lidl",
+   "Klas",
+   "Kaufland"
+  ]
+ },
+ "generatedAt": "2026-12-24T17:56:44.859Z"
+}
