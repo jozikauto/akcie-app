@@ -1,0 +1,145 @@
+# Three times a day: get new offers, save them in the repository, put the app online.
+name: Daily offers
+
+on:
+  schedule:
+    # GitHub uses UTC. Slovakia is UTC+1 in winter and UTC+2 in summer.
+    # So 04:23, 10:23 and 16:23 UTC are 05:23, 11:23 and 17:23 in Slovakia in winter,
+    # and one hour later in summer.
+    # Minute 23, because GitHub is busiest at full hours. The run can still start late.
+    - cron: "23 4,10,16 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # If a test fails, the data source is not contacted and the old site stays online.
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/run-tests
+
+  collect:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: collect-offers
+      cancel-in-progress: false
+    outputs:
+      code: ${{ steps.collector.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install collector packages (only if there are any)
+        run: |
+          if [ -f collector/requirements.txt ]; then
+            python -m pip install --disable-pip-version-check -r collector/requirements.txt
+          fi
+
+      # Protects the source when somebody starts this workflow by hand, or when a late run
+      # lands close to the next one.
+      - name: Was there a good update in the last 3 hours?
+        id: recent
+        run: |
+          last=$(python -c "import json; d = json.load(open('app/data/offers.json', encoding='utf-8')); print('' if d['sample'] else d['lastUpdate'])" 2>/dev/null || true)
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 10800 ]; then
+            echo "done=yes" >> "$GITHUB_OUTPUT"
+            echo "::notice::The offers were updated less than 3 hours ago. The source is not contacted again."
+          else
+            echo "done=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Exit codes: 0 = new data, 2 = update refused and last good data kept, others = error.
+      - name: Collect offers
+        id: collector
+        if: steps.recent.outputs.done == 'no'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          code=0
+          python -m collector run || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 0 ]; then
+            python tools/validate_offers.py app/data/offers.json
+          elif [ "$code" -eq 2 ]; then
+            echo "::warning::The update was refused. The last good offers stay online."
+          else
+            echo "::error::The collector failed with code $code. Nothing is saved or published."
+            exit 1
+          fi
+
+      - name: Save the new data in the repository
+        if: steps.recent.outputs.done == 'no'
+        env:
+          CODE: ${{ steps.collector.outputs.code }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # history.sql also remembers refused updates, so it is saved after code 2 too.
+          files="collector/data/rejected.json collector/data/history.sql"
+          if [ "$CODE" = "0" ]; then
+            files="$files app/data/offers.json"
+          fi
+          for file in $files; do
+            if [ -f "$file" ]; then git add -- "$file"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Offers $(date -u +'%F %H:%M') UTC"
+          # Throw away everything else, so nothing unexpected is saved.
+          git reset --hard --quiet HEAD
+          # Somebody may have pushed in the meantime. Then put our commit on top and try again.
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi
+            sleep $((attempt * 2))
+            if ! git pull --rebase origin "$GITHUB_REF"; then
+              git rebase --abort || true
+              echo "::error::The same data files were changed by somebody else. Nothing was saved."
+              exit 1
+            fi
+          done
+          echo "::error::Saving failed 5 times."
+          exit 1
+
+  # Runs for new data and also for code 2 (then with the last good data).
+  publish:
+    needs: collect
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: publish-site
+      cancel-in-progress: false
+    uses: ./.github/workflows/publish.yml
+
+  # Makes the run red after a refused update, so GitHub can send a message.
+  result:
+    needs: [collect, publish]
+    if: always() && needs.collect.outputs.code == '2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Report the refused update
+        run: |
+          echo "::error::This update was refused because the new data looked wrong. The last good offers are still online. Open the job 'collect' to see why."
+          exit 1

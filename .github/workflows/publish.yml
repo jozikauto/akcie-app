@@ -1,0 +1,42 @@
+# Tests the newest version of the main branch and puts ONLY the app/ folder online.
+# It never contacts the data source. The other two workflows call this one.
+name: Publish (used by the other workflows)
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # The branch name, not one fixed commit: whichever run publishes last
+      # always has the newest app AND the newest offers.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/run-tests
+      - name: Check the offers file
+        run: python tools/validate_offers.py app/data/offers.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

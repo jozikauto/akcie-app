@@ -1,0 +1,23 @@
+name: Run all tests
+description: Sets up Python and Node and runs the collector and app tests. The tests do not use the internet.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+    - uses: actions/setup-node@v7
+      with:
+        node-version: "24"
+    - name: Install collector packages (only if there are any)
+      shell: bash
+      run: |
+        if [ -f collector/requirements.txt ]; then
+          python -m pip install --disable-pip-version-check -r collector/requirements.txt
+        fi
+    - name: Collector tests
+      shell: bash
+      run: python -m unittest discover -s tests/collector -t .
+    - name: App tests
+      shell: bash
+      run: node --test "tests/app/*.test.mjs"

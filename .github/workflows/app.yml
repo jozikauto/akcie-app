@@ -1,0 +1,24 @@
+# Runs after every change of the main branch: tests, then puts the app online.
+# It does NOT contact the data source. It uses the offers that are already saved.
+# (The daily commit by the bot does not start this workflow. GitHub blocks that.)
+name: App changes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Shared with daily.yml: only one publication at a time, never stopped in the middle.
+    concurrency:
+      group: publish-site
+      cancel-in-progress: false
+    uses: ./.github/workflows/publish.yml
