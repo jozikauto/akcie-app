@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildIndex, namedFood, plain, search } from '../../app/js/search.js';
+import { offer, sample } from './helpers.mjs';
+
+const ids = (query, index = sample().index) => search(index, query).map((o) => o.id);
+
+test('accents and letter case do not matter', () => {
+  assert.equal(plain('  Ľščťžýáíéúäôňďĺŕ ÓČ '), 'lsctzyaieuaondlr oc');
+  assert.deepEqual(ids('CUKOR kryštáľový'), ['s035']);
+  assert.deepEqual(ids('kava'), ['s037']);
+  assert.deepEqual(ids('KÁVA'), ids('kava'));
+});
+
+test('finds by brand and by food name', () => {
+  assert.deepEqual(ids('ukazka'), ['s001']);
+  assert.ok(ids('kuracie prsia').includes('s025'), 'named "Kuracie prsné rezne"');
+  assert.ok(ids('rozky').includes('s032'), 'named "Rožok štandard"');
+});
+
+test('one apple also finds apples', () => {
+  assert.equal(ids('jablko').length, 5);
+  assert.equal(ids('vajce').length, 2);
+});
+
+test('part of a word helps only when nothing starts with it', () => {
+  const foods = new Map();
+  const index = buildIndex([offer({ id: 'a', name: 'Syr' }), offer({ id: 'b', name: 'Plesnivec nesyrový' })], foods);
+  assert.deepEqual(ids('syr', index), ['a']);
+  assert.deepEqual(ids('snivec', index), ['b']);
+});
+
+test('typing the whole name of a food', () => {
+  const { foods } = sample();
+  assert.equal(namedFood(foods, ' MASLO ').id, 'maslo');
+  assert.equal(namedFood(foods, 'jablko').id, 'jablka');
+  assert.equal(namedFood(foods, 'kuracie prsia').id, 'kuracie-prsia');
+  for (const query of ['mas', '', 'maslo 82']) assert.equal(namedFood(foods, query), null);
+});
+
+test('empty and strange queries', () => {
+  for (const query of ['', '   ', '!!!', '.*', 'neexistuje']) assert.deepEqual(ids(query), []);
+});

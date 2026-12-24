@@ -1,0 +1,311 @@
+// Home, category, best offers, favourites, search and one offer.
+import { SHOPS, shopName } from './data.js';
+import {
+  COOP_NOTE, conditions, dayStatus, foundText, history, itemsCount, price, safeLink, unitPrice, validity,
+} from './format.js';
+import { addOffer, hasOffer } from './list.js';
+import { bestFavourites, bestToday, discount, rankByUnit } from './rank.js';
+import { link } from './router.js';
+import { namedFood, search } from './search.js';
+import { offerSentences } from './speech-text.js';
+import { speechButton } from './speech.js';
+import {
+  button, choice, fact, h, icon, linkButton, longRows, nameDetail, offerRows, section, shopLabel,
+} from './ui.js';
+
+const HOME_ROWS = 5;
+const rowOptions = (ctx) => ({ today: ctx.today, cards: ctx.settings.cards });
+
+function listState(list) {
+  const left = list.filter((item) => !item.done).length;
+  if (list.length === 0) return 'Zoznam je prázdny';
+  return left === 0 ? 'Všetko je kúpené' : `Ešte kúpiť: ${itemsCount(left)}`;
+}
+
+const listLink = (ctx) => h('a', { class: 'button quiet wide', href: link('zoznam') },
+  icon('list'), h('span', null, 'Môj nákupný zoznam', h('span', { class: 'button-note' }, listState(ctx.list))));
+
+function missingFoods(ctx, ids) {
+  const names = ids.map((id) => ctx.data.foodById.get(id)?.name).filter(Boolean);
+  if (names.length === 0) return null;
+  return h('p', null, `Dnes bez ponuky vo vašich obchodoch: ${names.join(', ')}.`);
+}
+
+function favouriteBlock(ctx) {
+  const { settings, data, today } = ctx;
+  if (settings.foods.length === 0) {
+    return [
+      h('p', null, 'Zatiaľ tu nič nie je. Vyberte si potraviny, ktoré často kupujete. Ukážeme vám ich najlepšie ceny.'),
+      linkButton('Vybrať obľúbené', 'heart', link('zmena'), { class: 'quiet wide' }),
+    ];
+  }
+  const { rows, without } = bestFavourites(data.offers, settings, today);
+  const more = rows.length > HOME_ROWS || without.length > 0;
+  return [
+    rows.length > 0
+      ? offerRows(rows.slice(0, HOME_ROWS), rowOptions(ctx))
+      : h('p', null, 'Na vaše obľúbené potraviny dnes nie je vo vašich obchodoch žiadna ponuka.'),
+    more && linkButton('Všetky obľúbené', 'heart', link('oblubene'), { class: 'quiet wide' }),
+  ];
+}
+
+export function home(ctx) {
+  const { data, settings, today } = ctx;
+  const best = bestToday(data.offers, settings, today);
+  return {
+    title: null,
+    heading: settings.name ? `Dobrý deň, ${settings.name}` : 'Dobrý deň',
+    nav: false,
+    content: [
+      h('div', { class: 'stack' },
+        linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'main wide' }),
+        listLink(ctx)),
+      section('Moje obľúbené', favouriteBlock(ctx)),
+      section('Najlepšie akcie dnes',
+        best.length > 0
+          ? offerRows(best.slice(0, HOME_ROWS), { ...rowOptions(ctx), showOld: true })
+          : h('p', null, 'Dnes sme vo vašich obchodoch nenašli žiadnu zľavu z pôvodnej ceny.'),
+        best.length > HOME_ROWS
+          && linkButton('Ďalšie najlepšie akcie', 'more', link('najlepsie'), { class: 'quiet wide' })),
+      section('Druhy potravín',
+        h('nav', { class: 'stack', 'aria-label': 'Druhy potravín' },
+          data.groups.map((group) =>
+            linkButton(group.name, group.id, link('kategoria', group.id), { class: 'quiet wide' })))),
+      h('div', { class: 'last-link' }, linkButton('Nastavenia', 'settings', link('nastavenia'), { class: 'plain' })),
+    ],
+  };
+}
+
+export function favourites(ctx) {
+  const { rows, without } = bestFavourites(ctx.data.offers, ctx.settings, ctx.today);
+  return {
+    title: 'Všetky obľúbené',
+    bottomNav: rows.length > 3,
+    content: [
+      h('p', null, rows.length > 0
+        ? 'Ku každej potravine ukazujeme najvýhodnejšiu ponuku z vašich obchodov.'
+        : 'Na vaše obľúbené potraviny dnes nie je vo vašich obchodoch žiadna ponuka.'),
+      rows.length > 0 && longRows(rows, rowOptions(ctx), ctx.memory, 'fav', { first: 20 }),
+      missingFoods(ctx, without),
+      linkButton('Zmeniť obľúbené', 'heart', link('zmena'), { class: 'quiet wide' }),
+    ],
+  };
+}
+
+export function best(ctx) {
+  const offers = bestToday(ctx.data.offers, ctx.settings, ctx.today);
+  return {
+    title: 'Najlepšie akcie dnes',
+    bottomNav: true,
+    content: [
+      h('p', null, offers.length > 0
+        ? 'Najväčšie zľavy z pôvodnej ceny vo vašich obchodoch. Z každej potraviny jedna ponuka.'
+        : 'Dnes sme vo vašich obchodoch nenašli žiadnu zľavu z pôvodnej ceny.'),
+      offers.length > 0
+        && longRows(offers, { ...rowOptions(ctx), showOld: true }, ctx.memory, 'best'),
+    ],
+  };
+}
+
+const RANKINGS = [
+  ['kg', 'Cena za kilogram'], ['l', 'Cena za liter'], ['ks', 'Cena za kus'],
+  ['none', 'Bez jednotkovej ceny'], ['future', 'Začne platiť neskôr'],
+];
+
+/** Separate headed rankings used by the category and the search. */
+function rankings(offers, ctx, others = false) {
+  const ranked = rankByUnit(offers, ctx.settings, ctx.today);
+  const blocks = RANKINGS.filter(([key]) => ranked[key].length > 0).map(([key, title]) => {
+    const note = key === 'none' ? h('p', null, 'Pri týchto ponukách nevieme cenu za kilogram, liter ani kus.')
+      : key !== 'future' && ranked[key].length > 1 ? h('p', null, 'Od najlacnejšej.') : null;
+    return section(others ? `Ďalšie nájdené: ${title.toLowerCase()}` : title, note,
+      longRows(ranked[key], rowOptions(ctx), ctx.memory, others ? `x-${key}` : key));
+  });
+  const count = RANKINGS.reduce((sum, [key]) => sum + ranked[key].length, 0);
+  return { blocks, count };
+}
+
+export function category(ctx) {
+  const { data, settings, memory, route } = ctx;
+  const group = data.groups.find((entry) => entry.id === route.id);
+  if (!group) return notFound();
+  const mine = data.offers.filter((offer) => offer.validTo >= ctx.today && settings.shops.includes(offer.shop)
+    && (offer.group === group.id || offer.foods.some((id) => data.foodById.get(id)?.group === group.id)));
+  const present = new Set(mine.flatMap((offer) => offer.foods));
+  const foods = data.foods.filter((food) => food.group === group.id && present.has(food.id))
+    .sort((a, b) => a.name.localeCompare(b.name, 'sk'));
+  const results = h('div', null);
+
+  function show() {
+    const wanted = foods.some((food) => food.id === memory.food) ? memory.food : null;
+    const { blocks } = rankings(wanted ? mine.filter((o) => o.foods.includes(wanted)) : mine, ctx);
+    results.replaceChildren(...blocks);
+  }
+  const select = foods.length > 1 && h('div', { class: 'field' },
+    h('label', { for: 'food' }, 'Ktorá potravina'),
+    h('div', { class: 'select' },
+      h('select', {
+        id: 'food',
+        onchange: (event) => {
+          for (const key of Object.keys(memory)) delete memory[key];
+          memory.food = event.target.value;
+          show();
+        },
+      },
+      h('option', { value: '' }, 'Všetky potraviny'),
+      foods.map((food) => h('option', { value: food.id, selected: food.id === memory.food }, food.name))),
+      icon('more')));
+  show();
+  return {
+    title: group.name,
+    bottomNav: mine.length > 3,
+    content: mine.length === 0
+      ? [h('p', null, 'V tejto skupine teraz nie je vo vašich obchodoch žiadna ponuka. Skúste inú skupinu potravín.')]
+      : [
+        settings.shops.length < SHOPS.length
+          && h('p', null, `Vaše obchody: ${settings.shops.map(shopName).join(', ')}.`),
+        select, results],
+  };
+}
+
+export function searching(ctx) {
+  const { data, memory, settings } = ctx;
+  memory.shops ??= [...settings.shops];
+  const results = h('div', null);
+  const status = h('p', { class: 'found', role: 'status', id: 'found', tabindex: '-1' });
+
+  function show() {
+    const query = memory.query ?? '';
+    if (!query.trim()) {
+      status.textContent = 'Napíšte názov potraviny, napríklad maslo.';
+      results.replaceChildren();
+      return;
+    }
+    if (memory.shops.length === 0) {
+      status.textContent = 'Vyberte aspoň jeden obchod.';
+      results.replaceChildren();
+      return;
+    }
+    const hits = search(data.index, query).filter((offer) => memory.shops.includes(offer.shop));
+    const food = namedFood(data.foods, query);
+    const wanted = food ? hits.filter((offer) => offer.foods.includes(food.id)) : [];
+    const { blocks, count } = wanted.length > 0 ? rankings(wanted, ctx) : rankings(hits, ctx);
+    const others = wanted.length > 0
+      ? rankings(hits.filter((offer) => !wanted.includes(offer)), ctx, true) : { blocks: [], count: 0 };
+    const total = count + others.count;
+    status.textContent = total > 0
+      ? `${foundText(total)}.`
+      : 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.';
+    results.replaceChildren(...blocks, ...others.blocks);
+  }
+  function restart() {
+    for (const [key] of RANKINGS) {
+      delete memory[key];
+      delete memory[`x-${key}`];
+    }
+    show();
+  }
+  const input = h('input', {
+    id: 'query', type: 'text', inputmode: 'search', enterkeyhint: 'search', autocomplete: 'off', autocapitalize: 'none',
+    spellcheck: 'false', maxlength: '60', value: memory.query ?? '',
+    oninput: () => { memory.query = input.value; restart(); },
+  });
+  const form = h('form', {
+    class: 'field',
+    role: 'search',
+    onsubmit: (event) => {
+      event.preventDefault();
+      memory.query = input.value;
+      show();
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'start' });
+    },
+  },
+  h('label', { for: 'query' }, 'Čo hľadáte?'),
+  input,
+  h('button', { type: 'submit', class: 'button main wide' }, icon('search'), h('span', null, 'Hľadať')));
+
+  const filter = h('fieldset', { class: 'shops-filter' },
+    h('legend', null, 'V ktorých obchodoch'),
+    SHOPS.map((shop) => choice({
+      label: shop.name,
+      id: `f-${shop.id}`,
+      checked: memory.shops.includes(shop.id),
+      onchange: (event) => {
+        memory.shops = SHOPS.map((s) => s.id)
+          .filter((id) => (id === shop.id ? event.target.checked : memory.shops.includes(id)));
+        restart();
+      },
+    })));
+  show();
+  return { title: 'Hľadať', bottomNav: true, content: [form, filter, status, results] };
+}
+
+function addBlock(offer, ctx) {
+  const box = h('div', { class: 'stack' });
+  const open = () => linkButton('Otvoriť nákupný zoznam', 'list', link('zoznam'), { class: 'quiet wide' });
+  const added = () => h('p', { class: 'added', tabindex: '-1' }, icon('check'), h('span', null, 'Je v nákupnom zozname'));
+  if (hasOffer(ctx.list, offer.id)) {
+    box.append(added(), open());
+  } else {
+    box.append(button('Pridať do zoznamu', 'plus', () => {
+      ctx.changeList((items) => addOffer(items, offer));
+      const line = added();
+      line.classList.add('fresh');
+      box.replaceChildren(line, open());
+      line.focus({ preventScroll: true });
+    }, { class: 'main wide' }));
+  }
+  return box;
+}
+
+export function offerPage(ctx) {
+  const offer = ctx.data.offerById.get(ctx.route.id);
+  if (!offer) {
+    return {
+      title: 'Ponuka skončila',
+      content: [h('p', null, 'Táto ponuka už nie je medzi aktuálnymi cenami. Skúste potravinu vyhľadať znova.'),
+        linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'main wide' })],
+    };
+  }
+  const { today, settings } = ctx;
+  const status = dayStatus(offer, today);
+  const detail = nameDetail(offer);
+  const past = history(offer.history);
+  const cut = Math.round(discount(offer) * 100);
+  const leaflet = safeLink(offer.leafletUrl);
+  const shop = shopName(offer.shop);
+  return {
+    title: offer.name,
+    content: [
+      h('p', { class: 'offer-head' }, shopLabel(offer.shop), detail && h('span', null, detail)),
+      h('p', { class: 'plate huge' },
+        h('span', { class: 'sr' }, 'Cena '), price(offer.price)),
+      h('ul', { class: 'facts' },
+        offer.unitPrice
+          ? h('li', { class: 'unit-line' }, unitPrice(offer.unitPrice))
+          : h('li', null, fact('info', 'Cenu za kilogram, liter ani kus nevieme')),
+        offer.originalPrice && h('li', null,
+          `Pôvodná cena ${price(offer.originalPrice)}${cut > 0 ? `, zľava ${cut}\u00a0%` : ''}`),
+        h('li', null, fact(status === 'expired' ? 'warning' : 'calendar', validity(offer, today), status !== 'current')),
+        conditions(offer, settings.cards, shop).map((c) => h('li', null, fact(c.icon, c.text, true))),
+        past && h('li', null, fact(past.icon, [h('strong', null, past.title), h('br'), past.detail])),
+        offer.shop === 'coop' && h('li', null, fact('info', COOP_NOTE))),
+      status !== 'expired' && addBlock(offer, ctx),
+      h('div', { class: 'stack' },
+        speechButton(() => offerSentences(offer, { today: ctx.today, cards: settings.cards, shopName: shop })),
+        leaflet && h('a', {
+          class: 'button quiet wide', href: leaflet.href, target: '_blank', rel: 'noopener noreferrer',
+        }, icon('leaflet'), h('span', null, 'Pozrieť leták',
+          h('span', { class: 'button-note' }, `Otvorí sa stránka s letákom na ${leaflet.hostname}`)))),
+    ],
+  };
+}
+
+export function notFound() {
+  return {
+    title: 'Táto stránka tu nie je',
+    content: [h('p', null, 'Nič sa nepokazilo. Stlačte Domov a pokračujte odtiaľ.')],
+  };
+}
+

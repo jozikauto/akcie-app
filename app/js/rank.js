@@ -1,0 +1,91 @@
+// Which offers are best. Kilograms, litres and pieces never meet in one ranking.
+import { dayStatus } from './format.js';
+
+export const UNITS = ['kg', 'l', 'ks'];
+const collator = new Intl.Collator('sk');
+
+export const lacksCard = (offer, settings) =>
+  offer.conditions.card && !settings.cards.includes(offer.shop);
+
+/** May this offer be called best for him today? */
+export const isForHim = (offer, settings, today) =>
+  dayStatus(offer, today) === 'current'
+  && settings.shops.includes(offer.shop)
+  && !lacksCard(offer, settings);
+
+const hasConditions = ({ conditions: c }) => c.card || c.coupon || c.minPieces !== null;
+
+const byName = (a, b) => collator.compare(a.name, b.name) || (a.id < b.id ? -1 : 1);
+
+const byUnitPrice = (a, b) =>
+  a.unitPrice.price - b.unitPrice.price
+  || Number(hasConditions(a)) - Number(hasConditions(b))
+  || a.price - b.price
+  || byName(a, b);
+
+/** Separate rankings; offers with a card he lacks come after the others in each of them. */
+export function rankByUnit(offers, settings, today) {
+  const out = { kg: [], l: [], ks: [], none: [], future: [] };
+  for (const offer of offers) {
+    const status = dayStatus(offer, today);
+    if (status === 'expired') continue;
+    if (status === 'future') out.future.push(offer);
+    else out[offer.unitPrice?.per ?? 'none'].push(offer);
+  }
+  const usableFirst = (next) => (a, b) =>
+    Number(lacksCard(a, settings)) - Number(lacksCard(b, settings)) || next(a, b);
+  for (const unit of UNITS) out[unit].sort(usableFirst(byUnitPrice));
+  out.none.sort(usableFirst(byName));
+  out.future.sort((a, b) => (a.validFrom < b.validFrom ? -1 : a.validFrom > b.validFrom ? 1 : byName(a, b)));
+  return out;
+}
+
+export function discount(offer) {
+  if (offer.originalPrice) return (offer.originalPrice - offer.price) / offer.originalPrice;
+  return (offer.discountPct ?? 0) / 100;
+}
+
+/**
+ * Best offer of one food. When its offers use different units, only the most common unit is
+ * compared, because a price per kilogram says nothing about a price per piece.
+ */
+export function bestForFood(foodId, offers, settings, today) {
+  const usable = offers.filter((o) => o.foods.includes(foodId) && isForHim(o, settings, today));
+  if (usable.length === 0) return null;
+  let best = [];
+  for (const unit of UNITS) {
+    const same = usable.filter((offer) => offer.unitPrice?.per === unit);
+    if (same.length > best.length) best = same;
+  }
+  if (best.length > 0) return best.sort(byUnitPrice)[0];
+  return usable.sort((a, b) => a.price - b.price || byName(a, b))[0];
+}
+
+export function bestFavourites(offers, settings, today) {
+  const rows = [];
+  const without = [];
+  const used = new Set();
+  for (const foodId of settings.foods) {
+    const offer = bestForFood(foodId, offers, settings, today);
+    if (!offer) without.push(foodId);
+    else if (!used.has(offer.id)) {
+      used.add(offer.id);
+      rows.push(offer);
+    }
+  }
+  return { rows, without };
+}
+
+/** Biggest discounts from the shop's own old price, one per food, unconditional ones first. */
+export function bestToday(offers, settings, today) {
+  const sorted = offers
+    .filter((offer) => discount(offer) > 0 && isForHim(offer, settings, today))
+    .sort((a, b) => Number(hasConditions(a)) - Number(hasConditions(b))
+      || discount(b) - discount(a) || byName(a, b));
+  const seen = new Set();
+  return sorted.filter((offer) => {
+    if (offer.foods.some((food) => seen.has(food))) return false;
+    for (const food of offer.foods) seen.add(food);
+    return true;
+  });
+}

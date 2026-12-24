@@ -1,0 +1,125 @@
+// Shopping list.
+import { shopName } from './data.js';
+import { conditions, dayStatus, itemsCount, price, unitPrice, validity } from './format.js';
+import { OWN_LENGTH, addOwn, groupByShop, removeItems, restoreItems, setDone } from './list.js';
+import { link } from './router.js';
+import { button, choice, fact, h, icon, linkButton, nameDetail, shopLabel } from './ui.js';
+
+const itemName = (item) => item.own ?? item.offer.name;
+
+export function shoppingList(ctx) {
+  const box = h('div', null);
+  const status = h('p', { class: 'sr', role: 'status' });
+  let removed = []; // the last removal, for "Vrátiť späť"
+
+  function remove(keys) {
+    const result = removeItems(ctx.list, keys);
+    ctx.changeList((items) => removeItems(items, keys).items);
+    removed = result.removed;
+    show();
+    box.querySelector('.undo button')?.focus({ preventScroll: keys.length === 1 });
+  }
+
+  function undoRow() {
+    const text = removed.length === 1
+      ? `Odstránené: ${itemName(removed[0].item)}`
+      : `Odstránené: ${itemsCount(removed.length)}`;
+    return h('li', { class: 'undo' }, h('p', null, text),
+      button('Vrátiť späť', 'undo', () => {
+        const back = removed;
+        removed = [];
+        ctx.changeList((items) => restoreItems(items, back));
+        show();
+        box.querySelector(`[id="${CSS.escape(`t-${back[0].item.key}`)}"]`)?.focus({ preventScroll: true });
+      }, { class: 'main wide' }));
+  }
+
+  function row(item) {
+    const { offer } = item;
+    const old = offer && dayStatus(offer, ctx.today) !== 'current';
+    const detail = offer && nameDetail(offer);
+    const tick = choice({
+      id: `t-${item.key}`,
+      checked: item.done,
+      label: [h('span', { class: 'row-name' }, itemName(item)), detail && h('span', { class: 'block' }, detail)],
+      onchange: (event) => {
+        ctx.changeList((items) => setDone(items, item.key, event.target.checked));
+        line.classList.toggle('done', event.target.checked);
+        summary();
+      },
+    });
+    const line = h('li', { class: item.done ? 'item done' : 'item' },
+      tick,
+      offer && h('div', { class: 'item-price' },
+        offer.unitPrice && h('span', null, unitPrice(offer.unitPrice)),
+        h('span', { class: 'plate' }, price(offer.price))),
+      offer && h('div', { class: 'item-facts' },
+        old ? fact('warning', validity(offer, ctx.today), true) : h('span', null, validity(offer, ctx.today)),
+        conditions(offer, ctx.settings.cards, shopName(offer.shop)).map((c) => fact(c.icon, c.text, c.missing))),
+      button('Odstrániť', 'trash', () => remove([item.key]), {
+        class: 'quiet', 'aria-label': `Odstrániť: ${itemName(item)}`,
+      }));
+    return line;
+  }
+
+  const bulk = h('div', null);
+  function summary() {
+    const done = ctx.list.filter((item) => item.done);
+    const left = ctx.list.length - done.length;
+    status.textContent = ctx.list.length === 0 ? '' : left === 0 ? 'Všetko je kúpené.' : `Ešte kúpiť: ${itemsCount(left)}.`;
+    bulk.replaceChildren(...(done.length > 0
+      ? [button('Odstrániť všetko kúpené', 'trash', () => remove(done.map((item) => item.key)), { class: 'quiet wide' })]
+      : []));
+  }
+
+  function show() {
+    // Removed items keep their place, so "Vrátiť späť" appears where he just pressed.
+    const gone = new Set(removed.map(({ item }) => item.key));
+    let undo = removed.length > 0 ? undoRow() : null;
+    const groups = groupByShop(restoreItems(ctx.list, removed)).map(({ shop, items }) => {
+      const rows = items.map((item) => {
+        if (!gone.has(item.key)) return row(item);
+        const place = undo;
+        undo = null;
+        return place;
+      }).filter(Boolean);
+      return rows.length > 0 && h('section', null,
+        h('h2', null, shop ? shopLabel(shop) : 'Vlastné položky'),
+        h('ul', { class: 'items' }, rows));
+    }).filter(Boolean);
+    box.replaceChildren(...(ctx.list.length === 0
+      ? [h('p', null, 'Zoznam je prázdny. Pri ponuke stlačte „Pridať do zoznamu“ alebo sem napíšte vlastnú položku.')]
+      : []), ...groups);
+    summary();
+  }
+
+  const input = h('input', { id: 'own', type: 'text', maxlength: String(OWN_LENGTH), autocomplete: 'off', enterkeyhint: 'done' });
+  const form = h('form', {
+    class: 'field',
+    onsubmit: (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      ctx.changeList((items) => addOwn(items, text, ctx.today));
+      input.value = '';
+      show();
+      status.textContent = `Pridané: ${text}. ${status.textContent}`;
+      input.focus({ preventScroll: true });
+    },
+  },
+  h('label', { for: 'own' }, 'Pripísať vlastnú položku'),
+  input,
+  h('button', { type: 'submit', class: 'button quiet wide' }, icon('plus'), h('span', null, 'Pripísať')));
+
+  show();
+  return {
+    title: 'Môj nákupný zoznam',
+    content: [
+      status, box, bulk, form,
+      ctx.data && linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'quiet wide' }),
+    ],
+  };
+}
