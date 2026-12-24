@@ -88,7 +88,7 @@ export const linkButton = (label, iconName, href, props = {}) =>
 export const notice = (iconName, kind, ...content) =>
   h('div', { class: `notice ${kind}` }, icon(iconName), h('div', null, ...content));
 
-export const shopLabel = (id) => h('span', { class: 'shop', 'data-shop': id }, shopName(id));
+export const shopLabel = (id) => h('span', { class: 'shop', 'data-shop': id, translate: 'no' }, shopName(id));
 
 export const fact = (iconName, text, strong) =>
   h('span', { class: strong ? 'fact strong' : 'fact' }, icon(iconName), h('span', null, text));

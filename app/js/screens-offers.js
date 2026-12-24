@@ -1,7 +1,7 @@
 // Home, category, best offers, favourites, search and one offer.
 import { SHOPS, shopName } from './data.js';
 import {
-  COOP_NOTE, conditions, dayStatus, foundText, history, price, safeLink, unitPrice, validity,
+  COOP_NOTE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay } from './rank.js';
@@ -81,7 +81,7 @@ export function home(ctx) {
     heading: settings.name ? `Dobrý deň, ${settings.name}` : 'Dobrý deň',
     nav: false,
     greeting: best.length > 0
-      ? `Dnes je vo vašich obchodoch v akcii ${data.offers.filter((o) => isForHim(o, settings, today)).length}\u00a0ponúk.` : null,
+      ? `Vo vašich obchodoch dnes: ${offersCount(data.offers.filter((o) => isForHim(o, settings, today)).length)}.` : null,
     content: [
       tip(ctx),
       section('Moje obľúbené', favouriteBlock(ctx)),

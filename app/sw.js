@@ -23,14 +23,14 @@ const FILES = {
   'js/rank.js': 'sha256-7pAfllLnZngTBEZhcohjBPfTiZbOl28HhKHdJiPZDx0=',
   'js/router.js': 'sha256-FcKuTkt1Nr5Bu0lQro/Xis25GwvTPEjtbDbDiv3ncSw=',
   'js/screens-list.js': 'sha256-LXON1hmo/NsNKP3tGJjsqj41dkulP1OaJmfdeX7h1hk=',
-  'js/screens-offers.js': 'sha256-PppTedHVvo7Iwoc9YiXZt+HjCziI/fQzLwqM1jne6Lo=',
+  'js/screens-offers.js': 'sha256-N2D3AdRphPlaWdV571Qt29PJX2G8W0PJfM4q3a9hDn8=',
   'js/screens-settings.js': 'sha256-5Pcq9Y4Qvb9gy3hgscRoF1qhDXQqay2vEDEUn8g+AAE=',
   'js/search.js': 'sha256-FAyDuf/95a6OmjVOHO84q1Iw9OpjzfEUkYx9zwI9OvU=',
   'js/settings.js': 'sha256-nloHZ+OdFyByHe5N+/vZQ3A8cukOFBnMKI/d0zlyZXk=',
   'js/speech-text.js': 'sha256-dRRHP0HPwlUukJPSM2UYy0dFlgQAOSJYYhKj7SyyEmw=',
   'js/speech.js': 'sha256-KaYxrPYvrU2id92YOf/x0JzWeIg4VMMRGa/CybULFxs=',
   'js/storage.js': 'sha256-kuJC3NbORbG/UPhps6umqMw09UgXbYIoxpY7HJ686D4=',
-  'js/ui.js': 'sha256-E9vnou7jTQzo2yKP2RsJbUvZQaNTq6kZCHmi2a/IB4M=',
+  'js/ui.js': 'sha256-TDqXUMr+YiCKN+cmu+Y8+3N6/OHZ4uA34pMFOCdITG4=',
   'manifest.webmanifest': 'sha256-8mbtQ0ln56GkfM8glwHTpzfHX/ne2szTCRkxcj1O+LU=',
   // </files>
 };
