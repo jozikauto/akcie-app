@@ -9,6 +9,7 @@ Only the lead changes this file. The collector writes it, the app and the check 
 | `collector/data/history.sql` | collector | text dump of the database, committed to git, stable row order |
 | `collector/data/offers.db` | collector | SQLite, not in git, rebuilt from `history.sql` when missing |
 | `collector/data/rejected.json` | collector | hidden doubtful offers of the last run, in git |
+| `app/data/pictures/` | collector | offer pictures, not in git on `main`; kept on the separate branch `pictures`, which always has exactly one commit |
 | `contract/sample-offers.json` | lead | sample in the same format, `"sample": true` |
 
 ## Command line
@@ -52,6 +53,7 @@ Group ids: `ovocie-zelenina`, `maso-udeniny`, `mliecne-vajcia`, `pecivo`, `trvan
 | `conditions` | object, always present | `{ "card": bool, "coupon": bool, "minPieces": integer>=2 or null }` |
 | `history` | object or null | `{ "direction": "lower" or "higher" or "same", "previousPrice": number, "previousValidTo": "YYYY-MM-DD" }`; null if no real earlier offer |
 | `leafletUrl` | https URL or null | |
+| `picture` | object or null | `{ "full": "data/pictures/<name>.webp", "thumb": "data/pictures/<name>-t.webp", "w": int, "h": int }`. Paths are relative to `app/`. `full` is the offer cut out of the leaflet page (longest side at most 720 px, `w` and `h` are its size). `thumb` is a square of 240 px that shows mainly the product itself, with as little leaflet text as possible. Null when there is no reliable cut-out. The app also works when a file is missing. |
 
 The export contains offers whose `validTo` is today or later, including future ones. The app checks dates again on the phone, because the phone may be offline for days.
 A card always means the loyalty card of that offer's own shop.
