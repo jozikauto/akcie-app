@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanOffer } from '../../app/js/data.js';
 import { tipOfDay } from '../../app/js/rank.js';
+import { offerSentences } from '../../app/js/speech-text.js';
 import { TODAY, offer } from './helpers.mjs';
 
 const good = { full: 'data/pictures/a-1.webp', thumb: 'data/pictures/a-1-t.webp', w: 300, h: 200 };
@@ -21,4 +22,11 @@ test('tip of the day: no conditions, a real old price, favourites first', () => 
   assert.equal(tipOfDay([plain, liked, card], settings, TODAY).id, 'b');
   assert.equal(tipOfDay([plain, card], settings, TODAY).id, 'a');
   assert.equal(tipOfDay([offer({ originalPrice: null })], settings, TODAY), null);
+});
+
+test('hidden conditions are said aloud too', () => {
+  const said = (change) => offerSentences(offer(change), { today: TODAY, cards: [], shopName: 'Kaufland' }).join(' ');
+  assert.match(said({ shop: 'kaufland', conditions: { card: true } }), /nad dvadsať eur/);
+  assert.doesNotMatch(said({ shop: 'kaufland' }), /dvadsať eur/);
+  assert.match(said({ source: 'cenyslovensko.sk' }), /neuvádza, či treba kartu/);
 });

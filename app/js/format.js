@@ -61,6 +61,9 @@ export function conditions(offer, cards, shopName) {
   return out;
 }
 
+/** Printed in the leaflet beside some of these prices; the source does not say beside which. */
+export const CARD_MINIMUM = { kaufland: 'Niektoré ceny s kartou Kaufland platia iba pri nákupe nad 20\u00a0€. Pozrite si obrázok alebo leták.' };
+
 /** The state source says nothing about loyalty cards, and he should know that. */
 export const CARD_UNKNOWN = 'Zdroj ceny neuvádza, či treba kartu obchodu';
 export const STATE_SOURCE = 'cenyslovensko.sk';

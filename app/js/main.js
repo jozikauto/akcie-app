@@ -150,7 +150,7 @@ function footer() {
   return h('footer', { class: 'foot' },
     when && h('p', null, `Ceny boli obnovené ${when}.`),
     h('p', null, 'Ceny sú informatívne. Platí cena v predajni.'),
-    h('p', null, sources.length > 1 ? 'Zdroje: ' : 'Zdroj: ', sources.map(({ name, url }, index) => [index > 0 && ', ', url
+    h('p', null, sources.length > 1 ? 'Zdroje: ' : 'Zdroj: ', sources.map(({ name, url }) => [' ', url
       ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name) : name])));
 }
 

@@ -1,7 +1,7 @@
 // Home, category, best offers, favourites, search and one offer.
 import { SHOPS, shopName } from './data.js';
 import {
-  CARD_UNKNOWN, COOP_NOTE, STATE_SOURCE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
+  CARD_MINIMUM, CARD_UNKNOWN, COOP_NOTE, STATE_SOURCE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay } from './rank.js';
@@ -14,6 +14,7 @@ import {
 } from './ui.js';
 
 const HOME_ROWS = 4;
+const percent = (offer) => Math.floor(discount(offer) * 100 + 1e-6); // rounded down, as leaflets do
 const rowOptions = (ctx) => ({
   today: ctx.today,
   cards: ctx.settings.cards,
@@ -31,7 +32,7 @@ function tip(ctx) {
     h('div', { class: 'card big' },
       picture(offer, 'full'),
       h('p', { class: 'labels' }, shopLabel(offer.shop),
-        h('span', { class: 'cut' }, `Zľava ${Math.round(discount(offer) * 100)}\u00a0%`)),
+        h('span', { class: 'cut' }, `Zľava ${percent(offer)}\u00a0%`)),
       h('h3', null, h('a', { class: 'cover', href: link('ponuka', offer.id) }, offer.name)),
       h('p', null, [detail, offer.unitPrice && unitPrice(offer.unitPrice)].filter(Boolean).join(', ')),
       h('p', { class: 'saving' }, `O ${price(saving(offer))} lacnejšie ako pôvodne`),
@@ -312,7 +313,7 @@ export function offerPage(ctx) {
   const status = dayStatus(offer, today);
   const detail = nameDetail(offer);
   const past = history(offer.history);
-  const cut = Math.round(discount(offer) * 100);
+  const cut = percent(offer);
   const leaflet = safeLink(offer.leafletUrl);
   const shop = shopName(offer.shop);
   return {
@@ -332,6 +333,7 @@ export function offerPage(ctx) {
         h('li', null, fact(status === 'expired' ? 'warning' : 'calendar', validity(offer, today), status !== 'current')),
         conditions(offer, settings.cards, shop).map((c) => h('li', null, fact(c.icon, c.text, true))),
         past && h('li', null, fact(past.icon, [h('strong', null, past.title), h('br'), past.detail])),
+        offer.conditions.card && CARD_MINIMUM[offer.shop] && h('li', null, fact('info', CARD_MINIMUM[offer.shop])),
         offer.source === STATE_SOURCE && h('li', null, fact('info', CARD_UNKNOWN)),
         offer.shop === 'coop' && h('li', null, fact('info', COOP_NOTE))),
       status !== 'expired' && addBlock(offer, ctx),

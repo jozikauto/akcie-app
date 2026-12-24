@@ -104,7 +104,7 @@ section > .button, section > .stack { margin-top: 0.8rem; }
 .last-link { margin-top: 1rem; padding-top: 0.8rem; border-top: 2px solid var(--line); }
 .with-tabs { padding-bottom: calc(var(--bar) + 1.2rem); }
 .foot { padding: 1rem var(--side) 2rem; color: var(--ink-2); display: grid; gap: 0.35rem; }
-.foot a { display: inline-block; padding: 0.7rem 0.3rem; font-weight: 700; }
+.foot a { display: inline-block; padding: 0.7rem 0; margin-right: 0.8rem; font-weight: 700; }
 
 /* Buttons */
 .button {
@@ -222,7 +222,8 @@ section > .button, section > .stack { margin-top: 0.8rem; }
   font-size: 1.6rem; font-weight: 800; line-height: 1.1; white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.plate.large { font-size: 2.1rem; }
+.plate.large { font-size: 1.95rem; padding-inline: 0.55rem; }
+.card.big .add { padding-inline: 0.7rem 0.9rem; }
 
 /* Kinds of food */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.2rem), 1fr)); gap: 0.8rem; }
