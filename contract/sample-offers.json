@@ -6,6 +6,12 @@
   "name": "kdejeakcia.sk",
   "url": "https://kdejeakcia.sk"
  },
+ "sources": [
+  {
+   "name": "kdejeakcia.sk",
+   "url": "https://kdejeakcia.sk"
+  }
+ ],
  "shops": [
   {
    "id": "lidl",
@@ -31,6 +37,11 @@
    "id": "fresh",
    "name": "Fresh",
    "offerCount": 6
+  },
+  {
+   "id": "tesco",
+   "name": "Tesco",
+   "offerCount": 0
   }
  ],
  "groups": [
@@ -171,7 +182,10 @@
     "previousPrice": 1.29,
     "previousValidTo": "2026-12-06"
    },
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s002",
@@ -199,7 +213,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s003",
@@ -227,7 +244,10 @@
     "minPieces": 2
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s004",
@@ -259,7 +279,10 @@
     "previousPrice": 1.19,
     "previousValidTo": "2026-12-06"
    },
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s005",
@@ -287,7 +310,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s006",
@@ -312,7 +338,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": null
+   "leafletUrl": null,
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s007",
@@ -340,7 +369,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s008",
@@ -368,7 +400,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s009",
@@ -396,7 +431,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s010",
@@ -424,7 +462,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s011",
@@ -452,7 +493,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s012",
@@ -480,7 +524,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s013",
@@ -508,7 +555,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s014",
@@ -536,7 +586,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s015",
@@ -564,7 +617,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s016",
@@ -592,7 +648,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s017",
@@ -620,7 +679,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s018",
@@ -648,7 +710,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s019",
@@ -676,7 +741,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s020",
@@ -704,7 +772,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s021",
@@ -732,7 +803,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s022",
@@ -760,7 +834,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s023",
@@ -788,7 +865,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s024",
@@ -816,7 +896,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s025",
@@ -844,7 +927,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s026",
@@ -876,7 +962,10 @@
     "previousPrice": 1.49,
     "previousValidTo": "2026-12-06"
    },
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s027",
@@ -904,7 +993,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s028",
@@ -932,7 +1024,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s029",
@@ -960,7 +1055,10 @@
     "minPieces": 6
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s030",
@@ -988,7 +1086,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s031",
@@ -1016,7 +1117,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s032",
@@ -1044,7 +1148,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s033",
@@ -1072,7 +1179,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s034",
@@ -1100,7 +1210,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s035",
@@ -1132,7 +1245,10 @@
     "previousPrice": 0.95,
     "previousValidTo": "2026-12-06"
    },
-   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s036",
@@ -1160,7 +1276,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s037",
@@ -1188,7 +1307,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   },
   {
    "id": "s038",
@@ -1216,7 +1338,10 @@
     "minPieces": null
    },
    "history": null,
-   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh",
+   "picture": null,
+   "source": "kdejeakcia.sk",
+   "someStores": false
   }
  ]
 }

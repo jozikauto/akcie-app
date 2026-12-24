@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import random
+import re
 import secrets
 import tempfile
 import threading
@@ -22,6 +23,8 @@ RESULTS = Path(__file__).resolve().parent / "results"
 CURRENT = RESULTS / "current.json"
 OFFERS = ROOT / "app" / "data" / "offers.json"
 SAMPLE = ROOT / "contract" / "sample-offers.json"
+PICTURES = ROOT / "app" / "data" / "pictures"
+PICTURE = re.compile(r"/data/pictures/([a-z0-9-]{1,80}\.webp)")  # no other path can be asked for
 REJECTED = ROOT / "collector" / "data" / "rejected.json"
 
 PER_SHOP = 10
@@ -33,7 +36,7 @@ FILES = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
 }
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 
@@ -303,6 +306,12 @@ class Handler(BaseHTTPRequestHandler):
         if path in FILES:
             name, kind = FILES[path]
             self.reply(200, (PAGE / name).read_bytes(), kind)
+        elif match := PICTURE.fullmatch(path):
+            try:
+                body = (PICTURES / match[1]).read_bytes()
+            except OSError:
+                raise Refused(404, "Not found.") from None
+            self.reply(200, body, "image/webp")
         elif path == "/api/state":
             self.reply(200, STORE.state())
         elif path == "/api/rejected":

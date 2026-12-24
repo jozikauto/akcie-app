@@ -16,7 +16,7 @@ export function offer(change = {}) {
     id: `t${number}`, shop: 'lidl', name: 'Maslo', brand: null, size: '250 g', foods: ['maslo'],
     group: 'mliecne-vajcia', price: 1, originalPrice: null, discountPct: null,
     unitPrice: { price: 4, per: 'kg' }, validFrom: '2026-12-20', validTo: '2026-12-31',
-    history: null, leafletUrl: null, picture: null, ...rest,
+    history: null, leafletUrl: null, picture: null, someStores: false, source: null, ...rest,
     conditions: { card: false, coupon: false, minPieces: null, ...conditions },
   };
 }

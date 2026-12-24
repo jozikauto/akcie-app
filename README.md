@@ -10,6 +10,7 @@ The app has no login, no ads and no tracking.
 |---|---|
 | `app/` | The app itself. Only this folder goes online. |
 | `app/data/offers.json` | The offers that the app shows. |
+| `app/data/pictures/` | Pictures of the offers, cut out of the leaflets. Not in the main branch (see below). |
 | `collector/` | The program that gets new offers three times a day. |
 | `collector/data/` | Price history and the list of hidden doubtful offers. |
 | `contract/` | The exact data format, the screen plan and invented sample offers. |
@@ -38,7 +39,7 @@ python tools/check.py
 
 1. Open the printed address.
 2. You see up to 10 random offers from each shop.
-3. Open the leaflet and compare.
+3. Compare the offer with its picture from the leaflet. If the picture is missing or not clear, open the leaflet.
 4. Choose `Correct` or `Wrong`.
 
 Every answer is saved at once in `tools/results/` on your PC. This folder does not go to GitHub.
@@ -52,7 +53,15 @@ The check page works only on your PC. Never put it online.
 python -m collector run
 ```
 
-If the file `collector/requirements.txt` exists, first run this once: `python -m pip install -r collector/requirements.txt`
+First run this once: `python -m pip install -r collector/requirements.txt`
+It installs Pillow, a package for pictures. Without it you still get new prices, but no new pictures.
+
+The command also makes a picture for every new offer. It downloads only leaflet pages that it needs.
+To make only the missing pictures, without asking for new prices:
+
+```
+python -m collector pictures
+```
 
 Rules for the collector:
 
@@ -105,6 +114,18 @@ Never put a key in a chat, an email or a project file. The only exception is the
 
 Only the folder `app/` goes to the website.
 
+### The branch `pictures`
+
+The pictures change every week. In the main branch they would make the project bigger and bigger. So GitHub keeps them on a separate branch called `pictures`. This branch always has only one commit, the newest one. The daily run replaces it. Do not work on this branch.
+
+The first daily run makes the branch and downloads all leaflet pages, about 6 minutes. If you already have the pictures on your PC, you can send them once, in Git Bash:
+
+```
+bash .github/scripts/save-pictures.sh
+```
+
+If pictures are missing, the app still works and shows the offers without them.
+
 ## When an update fails
 
 The website keeps the last good offers. When they are older than 2 days, the app shows a warning.
@@ -154,13 +175,14 @@ The button `Prečítať nahlas` needs a Slovak voice on the phone. Menu names ca
 
 ## Where the data comes from
 
-The offers come from [kdejeakcia.sk](https://kdejeakcia.sk). The website gave permission by email. Ask the website before you use the data for something else.
+The offers come from [kdejeakcia.sk](https://kdejeakcia.sk). The website gave permission by email. The pictures are cut out of the leaflets on the same website, also with its permission. Ask the website before you use the data for something else.
 
 ## Limits
 
 - Prices are informative. The price in the shop is the valid one.
 - The source shows only offers that are valid today. Future offers may be missing.
 - Offers are read from leaflets by computer. Mistakes are possible.
+- Pictures are cut out by computer. Some show also a price or text, a few show the wrong product.
 - Not every shop branch has every offer.
 - There is no guarantee that the data is complete or correct.
 

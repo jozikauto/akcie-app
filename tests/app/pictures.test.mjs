@@ -14,7 +14,7 @@ test('only pictures from our own folder are used', () => {
 });
 
 test('tip of the day: no conditions, a real old price, favourites first', () => {
-  const settings = { shops: ['lidl', 'kaufland', 'billa', 'coop', 'fresh'], cards: [], foods: ['maslo'] };
+  const settings = { shops: ['lidl', 'kaufland', 'billa', 'coop', 'fresh', 'tesco'], cards: [], foods: ['maslo'] };
   const plain = offer({ id: 'a', price: 1, originalPrice: 4, foods: ['chlieb'] });
   const liked = offer({ id: 'b', price: 1, originalPrice: 2, foods: ['maslo'] });
   const card = offer({ id: 'c', price: 1, originalPrice: 9, foods: ['maslo'], conditions: { card: true } });

@@ -115,6 +115,18 @@ function drawStats() {
   $('total').replaceChildren(row('Total', state.offers));
 }
 
+// The offer as it is printed in the leaflet, made by the collector.
+function picture(o) {
+  const path = o.picture?.full;
+  const none = (message) => el('p', { className: 'no-picture', textContent: message });
+  if (!path) return none('No picture');
+  if (typeof path !== 'string' || !/^data\/pictures\/[a-z0-9-]+\.webp$/.test(path)) return none('Picture path is wrong');
+  const image = el('img', { src: path, alt: `Leaflet cut-out: ${text(o.name)}`, loading: 'lazy' });
+  if (o.picture.w > 0 && o.picture.h > 0) { image.width = o.picture.w; image.height = o.picture.h; }
+  image.onerror = () => image.replaceWith(none('Picture file is missing. It may belong to an older sample.'));
+  return image;
+}
+
 function offerView(o) {
   const field = (name, value, className = '') => el('div', { className },
     el('dt', { textContent: name }), el('dd', { textContent: value }));
@@ -168,7 +180,7 @@ function offerView(o) {
   fill();
   draw();
 
-  return el('article', {},
+  return el('article', {}, el('div', { className: 'picture' }, picture(o)), el('div', { className: 'facts' },
     el('h4', { textContent: text(o.name) }),
     el('dl', {},
       field('Price', euro(o.price), 'price'), field('Old price', old), field('Unit price', unit),
@@ -178,7 +190,7 @@ function offerView(o) {
       field('Price history', history(o.history))),
     link(o.leafletUrl, o.name),
     el('div', { className: 'answers', role: 'group', 'aria-label': `Your answer: ${text(o.name)}` }, correct, wrong, undo, answer),
-    details);
+    details));
 }
 
 function drawCheck() {

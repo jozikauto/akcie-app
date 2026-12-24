@@ -1,7 +1,7 @@
 // Start, page changes, loading of prices and the parts common to all pages.
 import { parseData } from './data.js';
 import { isStale, momentText, testOptions, todayInBratislava } from './dates.js';
-import { itemsCount, safeLink } from './format.js';
+import { itemsCount } from './format.js';
 import { loadList, saveList } from './list.js';
 import { link, parseRoute } from './router.js';
 import { best, category, favourites, home, notFound, offerPage, searching } from './screens-offers.js';
@@ -146,13 +146,12 @@ function showNotices() {
 function footer() {
   const { data } = state;
   const when = data && momentText(data.lastUpdate);
-  const url = safeLink(data?.source.url ?? 'https://kdejeakcia.sk');
-  const name = data?.source.name ?? 'kdejeakcia.sk';
+  const sources = data?.sources.length > 0 ? data.sources : [{ name: 'kdejeakcia.sk', url: 'https://kdejeakcia.sk' }];
   return h('footer', { class: 'foot' },
     when && h('p', null, `Ceny boli obnovené ${when}.`),
     h('p', null, 'Ceny sú informatívne. Platí cena v predajni.'),
-    h('p', null, 'Zdroj: ', url
-      ? h('a', { href: url.href, target: '_blank', rel: 'noopener noreferrer' }, name) : name));
+    h('p', null, sources.length > 1 ? 'Zdroje: ' : 'Zdroj: ', sources.map(({ name, url }, index) => [index > 0 && ', ', url
+      ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, name) : name])));
 }
 
 // ---------- the bar at the bottom: always there, always the same three places ----------

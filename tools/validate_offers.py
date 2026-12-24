@@ -12,7 +12,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOPS = ["lidl", "kaufland", "billa", "coop", "fresh"]
+SHOPS = ["lidl", "kaufland", "billa", "coop", "fresh", "tesco"]
 GROUPS = ["ovocie-zelenina", "maso-udeniny", "mliecne-vajcia", "pecivo", "trvanlive", "napoje", "ostatne"]
 
 
@@ -31,6 +31,17 @@ def day(value):
         return date.fromisoformat(value)
     except ValueError:
         return None
+
+
+def picture_ok(p):
+    """null, or an object with two safe paths inside app/ and the size of the full picture."""
+    if p is None:
+        return True
+    if not isinstance(p, dict) or not isinstance(p.get("full"), str) or not isinstance(p.get("thumb"), str):
+        return False
+    name = re.fullmatch(r"(data/pictures/[a-z0-9-]{1,80})\.webp", p["full"])
+    return (name is not None and p["thumb"] == name[1] + "-t.webp"
+            and all(type(p.get(side)) is int and 0 < p[side] <= 720 for side in ("w", "h")))
 
 
 def offer_problems(o, foods):
@@ -74,6 +85,9 @@ def offer_problems(o, foods):
                        and money(h.get("previousPrice")) and day(h.get("previousValidTo"))), "history")
     link = o.get("leafletUrl", "missing")
     need(link is None or (isinstance(link, str) and re.match(r"https://[^\s/]", link)), "leafletUrl")
+    need(text(o.get("source")), "source")
+    need(type(o.get("someStores")) is bool, "someStores")
+    need(picture_ok(o.get("picture")), "picture")  # files made before pictures existed do not have the key
     return bad
 
 
@@ -95,6 +109,11 @@ def problems(data, allow_sample=False):
     if not (isinstance(source, dict) and text(source.get("name")) and str(source.get("url")).startswith("https://")):
         out.append("source is wrong.")
 
+    sources = data.get("sources")
+    if not (isinstance(sources, list) and sources and sources[0] == source
+            and all(isinstance(s, dict) and text(s.get("name")) and str(s.get("url")).startswith("https://") for s in sources)):
+        out.append("sources are wrong.")
+
     lists = {}
     for key in ("shops", "groups", "foods", "offers"):
         value = data.get(key)
@@ -103,7 +122,7 @@ def problems(data, allow_sample=False):
             value = []
         lists[key] = value
     if [s.get("id") for s in lists["shops"]] != SHOPS:
-        out.append("shops are not the 5 expected shops in order.")
+        out.append("shops are not the 6 expected shops in order.")
     if [g.get("id") for g in lists["groups"]] != GROUPS:
         out.append("groups are not the 7 expected groups in order.")
     foods = {}
@@ -146,7 +165,8 @@ def main():
     if found:
         print(f"{len(found)} problem(s) found.")
         return 1
-    print(f"Good: {len(data['offers'])} offers.")
+    pictures = sum(o.get("picture") is not None for o in data["offers"])
+    print(f"Good: {len(data['offers'])} offers, {pictures} with a picture.")
     return 0
 
 

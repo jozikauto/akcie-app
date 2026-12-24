@@ -6,9 +6,11 @@ import re
 from datetime import date
 
 from . import store
-from .config import GROUPS, SHOPS, Foods
+from .config import ALL_SHOPS, GROUPS, Foods
+from .sources import cenyslovensko
 
 SOURCE = {"name": "kdejeakcia.sk", "url": "https://kdejeakcia.sk"}
+SECOND = {"name": cenyslovensko.NAME, "url": cenyslovensko.URL}
 
 
 def _plain_number(value):
@@ -27,7 +29,8 @@ def _without_repeats(offers: list, today: str) -> list:
     return sorted((o for _, o in best.values()), key=lambda o: o["id"])
 
 
-def build(db, today: date, last_update: str, foods: Foods) -> dict:
+def build(db, today: date, last_update: str, foods: Foods, second: list = ()) -> dict:
+    """`second` holds ready offers of the second source. Only what the main source does not have is added."""
     day = today.isoformat()
     known = {f.id: f for f in foods}
     current = _without_repeats(store.rows(db, "current = 1 AND valid_to >= ?", (day,)), day)
@@ -47,10 +50,14 @@ def build(db, today: date, last_update: str, foods: Foods) -> dict:
             "unitPriceSource": o["unit_source"],
             "validFrom": o["valid_from"], "validTo": o["valid_to"],
             "conditions": {"card": bool(o["card"]), "coupon": bool(o["coupon"]), "minPieces": o["min_pieces"]},
-            "history": past[o["id"]], "leafletUrl": o["leaflet_url"]})
+            "history": past[o["id"]], "leafletUrl": o["leaflet_url"], "picture": None,
+            "source": SOURCE["name"], "someStores": False})
+    added = [{k: o[k] for k in OFFER_KEYS} for o in cenyslovensko.only_new(list(second), offers) if o["validTo"] >= day]
+    offers = sorted(offers + added, key=lambda o: o["id"])
     data = {
         "schemaVersion": 1, "sample": False, "lastUpdate": last_update, "source": SOURCE,
-        "shops": [{"id": s, "name": n, "offerCount": sum(o["shop"] == s for o in offers)} for s, n in SHOPS.items()],
+        "sources": [SOURCE, SECOND] if added else [SOURCE],
+        "shops": [{"id": s, "name": n, "offerCount": sum(o["shop"] == s for o in offers)} for s, n in ALL_SHOPS.items()],
         "groups": [{"id": g, "name": n} for g, n in GROUPS.items()],
         "foods": [{"id": f.id, "name": f.name, "group": f.group} for f in foods],
         "offers": offers}
@@ -77,17 +84,28 @@ def to_text(data: dict) -> str:
 
 
 OFFER_KEYS = ["id", "shop", "name", "brand", "size", "foods", "group", "price", "originalPrice", "discountPct",
-              "unitPrice", "unitPriceSource", "validFrom", "validTo", "conditions", "history", "leafletUrl"]
+              "unitPrice", "unitPriceSource", "validFrom", "validTo", "conditions", "history", "leafletUrl", "picture",
+              "source", "someStores"]
+PICTURE_PATH = re.compile(r"data/pictures/([a-z0-9-]{1,80})\.webp")
+
+
+def good_picture(p) -> bool:
+    if p is None:
+        return True
+    if not isinstance(p, dict) or list(p) != ["full", "thumb", "w", "h"]:
+        return False
+    names = [PICTURE_PATH.fullmatch(v) if isinstance(v, str) else None for v in (p["full"], p["thumb"])]
+    return all(names) and names[1][1] == names[0][1] + "-t" and all(type(p[k]) is int and 0 < p[k] <= 720 for k in "wh")
 
 
 def validate(data: dict) -> list:
     """Checks the promises of FORMAT.md. Returns a list of problems."""
     bad = []
-    if list(data) != ["schemaVersion", "sample", "lastUpdate", "source", "shops", "groups", "foods", "offers"]:
+    if list(data) != ["schemaVersion", "sample", "lastUpdate", "source", "sources", "shops", "groups", "foods", "offers"]:
         bad.append("top level keys")
     if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", data["lastUpdate"] or ""):
         bad.append("lastUpdate")
-    if [s["id"] for s in data["shops"]] != list(SHOPS) or [g["id"] for g in data["groups"]] != list(GROUPS):
+    if [s["id"] for s in data["shops"]] != list(ALL_SHOPS) or [g["id"] for g in data["groups"]] != list(GROUPS):
         bad.append("shops or groups")
     groups = {f["id"]: f["group"] for f in data["foods"]}
     seen = set()
@@ -104,7 +122,7 @@ def validate(data: dict) -> list:
         if not o["id"] or o["id"] in seen:
             problem("id")
         seen.add(o["id"])
-        if o["shop"] not in SHOPS:
+        if o["shop"] not in ALL_SHOPS:
             problem("shop")
         if not isinstance(o["name"], str) or not o["name"].strip():
             problem("name")
@@ -132,4 +150,8 @@ def validate(data: dict) -> list:
             problem("history")
         if o["leafletUrl"] is not None and not o["leafletUrl"].startswith("https://"):
             problem("leafletUrl")
+        if not good_picture(o["picture"]):
+            problem("picture")
+        if o["source"] not in [s["name"] for s in data["sources"]] or type(o["someStores"]) is not bool:
+            problem("source")
     return bad

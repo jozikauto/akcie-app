@@ -24,14 +24,15 @@ Optional environment: `GEMINI_API_KEY`, `GROQ_API_KEY` (also read from `.env`).
   "schemaVersion": 1,
   "sample": false,
   "lastUpdate": "2026-12-24T18:00:00Z",      // UTC, time of the last SUCCESSFUL update
-  "source": {"name": "kdejeakcia.sk", "url": "https://kdejeakcia.sk"},
-  "shops":  [{"id": "lidl", "name": "Lidl", "offerCount": 12}],   // always all 5, fixed order
+  "source": {"name": "kdejeakcia.sk", "url": "https://kdejeakcia.sk"},      // the main source
+  "sources": [{"name": "kdejeakcia.sk", "url": "https://kdejeakcia.sk"}, {"name": "cenyslovensko.sk", "url": "https://www.cenyslovensko.sk"}],   // all sources with offers in this file
+  "shops":  [{"id": "lidl", "name": "Lidl", "offerCount": 12}],   // always all 6, fixed order
   "groups": [{"id": "ovocie-zelenina", "name": "Ovocie a zelenina"}],   // always all 7, fixed order
   "foods":  [{"id": "maslo", "name": "Maslo", "group": "mliecne-vajcia"}],   // id = source slug
   "offers": [Offer]
 }
 ```
-Shop ids: `lidl`, `kaufland`, `billa`, `coop`, `fresh`.
+Shop ids: `lidl`, `kaufland`, `billa`, `coop`, `fresh`, `tesco` (Tesco comes only from the second source).
 Group ids: `ovocie-zelenina`, `maso-udeniny`, `mliecne-vajcia`, `pecivo`, `trvanlive`, `napoje`, `ostatne`.
 
 ## Offer
@@ -53,6 +54,8 @@ Group ids: `ovocie-zelenina`, `maso-udeniny`, `mliecne-vajcia`, `pecivo`, `trvan
 | `conditions` | object, always present | `{ "card": bool, "coupon": bool, "minPieces": integer>=2 or null }` |
 | `history` | object or null | `{ "direction": "lower" or "higher" or "same", "previousPrice": number, "previousValidTo": "YYYY-MM-DD" }`; null if no real earlier offer |
 | `leafletUrl` | https URL or null | |
+| `source` | string | name of the source this offer comes from, one of `sources` |
+| `someStores` | bool | true when the price holds only in a smaller part of the shops of the chain |
 | `picture` | object or null | `{ "full": "data/pictures/<name>.webp", "thumb": "data/pictures/<name>-t.webp", "w": int, "h": int }`. Paths are relative to `app/`. `full` is the offer cut out of the leaflet page (longest side at most 720 px, `w` and `h` are its size). `thumb` is a square of 240 px that shows mainly the product itself, with as little leaflet text as possible. Null when there is no reliable cut-out. The app also works when a file is missing. |
 
 The export contains offers whose `validTo` is today or later, including future ones. The app checks dates again on the phone, because the phone may be offline for days.

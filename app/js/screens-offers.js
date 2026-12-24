@@ -1,7 +1,7 @@
 // Home, category, best offers, favourites, search and one offer.
 import { SHOPS, shopName } from './data.js';
 import {
-  COOP_NOTE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
+  CARD_UNKNOWN, COOP_NOTE, STATE_SOURCE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay } from './rank.js';
@@ -332,6 +332,7 @@ export function offerPage(ctx) {
         h('li', null, fact(status === 'expired' ? 'warning' : 'calendar', validity(offer, today), status !== 'current')),
         conditions(offer, settings.cards, shop).map((c) => h('li', null, fact(c.icon, c.text, true))),
         past && h('li', null, fact(past.icon, [h('strong', null, past.title), h('br'), past.detail])),
+        offer.source === STATE_SOURCE && h('li', null, fact('info', CARD_UNKNOWN)),
         offer.shop === 'coop' && h('li', null, fact('info', COOP_NOTE))),
       status !== 'expired' && addBlock(offer, ctx),
       h('div', { class: 'stack' },

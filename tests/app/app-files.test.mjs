@@ -29,7 +29,7 @@ test('data: unusable offers are left out, unknown versions refused', () => {
   const raw = sampleRaw();
   const count = raw.offers.length;
   raw.offers.push({ ...raw.offers[0] }, { ...raw.offers[0], id: 'n1', price: '1' }, { ...raw.offers[0], id: 'n2', validTo: 'soon' },
-    { ...raw.offers[0], id: 'n3', shop: 'tesco' }, { ...raw.offers[0], id: 'n4', conditions: null }, null);
+    { ...raw.offers[0], id: 'n3', shop: 'terno' }, { ...raw.offers[0], id: 'n4', conditions: null }, null);
   assert.equal(parseData(raw).offers.length, count);
   raw.offers[0].leafletUrl = 'javascript:alert(1)';
   raw.offers[0].unitPrice = { price: 3, per: 'm' };

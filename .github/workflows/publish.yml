@@ -23,6 +23,8 @@ jobs:
       - uses: ./.github/actions/run-tests
       - name: Check the offers file
         run: python tools/validate_offers.py app/data/offers.json
+      - name: Add the pictures (the app also works without them)
+        run: bash .github/scripts/restore-pictures.sh
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app

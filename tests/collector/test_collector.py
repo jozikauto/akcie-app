@@ -459,7 +459,8 @@ class WholeRun(unittest.TestCase):
         self.assertEqual(data["shops"][0].keys(), sample["shops"][0].keys())
         self.assertEqual(data["groups"], sample["groups"])
         self.assertEqual([s["name"] for s in data["shops"]], [s["name"] for s in sample["shops"]])
-        self.assertEqual(list(data["offers"][0]), list(sample["offers"][0]))
+        self.assertEqual([k for k in data["offers"][0] if k != "picture"],
+                         [k for k in sample["offers"][0] if k != "picture"])      # older samples have no pictures
         self.assertEqual(export.validate(sample), [])
 
     def test_twice_is_the_same(self):

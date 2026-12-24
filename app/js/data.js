@@ -9,6 +9,7 @@ export const SHOPS = [
   { id: 'billa', name: 'Billa' },
   { id: 'coop', name: 'COOP Jednota' },
   { id: 'fresh', name: 'Fresh' },
+  { id: 'tesco', name: 'Tesco' },
 ];
 export const SHOP_IDS = SHOPS.map((shop) => shop.id);
 export const shopName = (id) => SHOPS.find((shop) => shop.id === id)?.name ?? '';
@@ -69,6 +70,8 @@ export function cleanOffer(raw) {
     history: cleanHistory(raw.history),
     leafletUrl: safeLink(raw.leafletUrl)?.href ?? null,
     picture: cleanPicture(raw.picture),
+    someStores: raw.someStores === true,
+    source: text(raw.source),
   };
 }
 
@@ -93,10 +96,9 @@ export function parseData(raw) {
   return {
     sample: raw.sample === true,
     lastUpdate: text(raw.lastUpdate),
-    source: {
-      name: text(raw.source?.name) ?? 'kdejeakcia.sk',
-      url: safeLink(raw.source?.url)?.href ?? null,
-    },
+    sources: (Array.isArray(raw.sources) ? raw.sources : [raw.source])
+      .filter((entry) => text(entry?.name))
+      .map((entry) => ({ name: text(entry.name), url: safeLink(entry.url)?.href ?? null })),
     groups,
     foods,
     offers,
