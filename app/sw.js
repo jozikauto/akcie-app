@@ -6,9 +6,10 @@
 // fingerprint fits, and it takes over after the app was closed, never while it is being used.
 const FILES = {
   // <files>
-  'css/app.css': 'sha256-0GDyNEHG4JzkS3HohN359S/7FXPL5LJ2oRycbEHcEtE=',
+  'css/app.css': 'sha256-E013EQcYzqbcKGVwX9dJs4bU3bz4Xylpe3gkkMpP2ww=',
+  'fonts/CHANGES.txt': 'sha256-uEc0tyNkp7hW9+tlRbIiJYtgFKBhf7c0vC1DKbwD+SE=',
   'fonts/atkinson-next-latin-ext.woff2': 'sha256-fa4MbGavGuyC4JYYausfDm+jargGHtZUIvK32vTdk/M=',
-  'fonts/atkinson-next-latin.woff2': 'sha256-GLKho5ovopiwulOQrKaEYmaYJskJJWVvHB9nluDhu68=',
+  'fonts/atkinson-next-latin.woff2': 'sha256-mHIdlyPuBJi4iZOrdZVYwpMXEDftZe49/lzY00P+zEc=',
   'icons/icon-192.png': 'sha256-Bj0KcH02d2YgkfBEypLhHPkP8ylQ/qqlMnE2gpbZ3Pg=',
   'icons/icon-512.png': 'sha256-dpjUR0eTQomGyxPDp/1fPgPNLodtSUuOkJfRV2Ltdf0=',
   'icons/maskable-192.png': 'sha256-uC5jRg6vs1IqY4LMAKrTnoc7kP41d4MMgm9DBhjISOo=',
@@ -22,8 +23,8 @@ const FILES = {
   'js/rank.js': 'sha256-N4y6oodeJzS3DHxRho/XIJKpnf16M4fM6Po0aIVDP28=',
   'js/router.js': 'sha256-FcKuTkt1Nr5Bu0lQro/Xis25GwvTPEjtbDbDiv3ncSw=',
   'js/screens-list.js': 'sha256-dqL3AyAz/6RvnbdN99haI+UadisjnT4MbIHn5iwhJU8=',
-  'js/screens-offers.js': 'sha256-bXC7OiPDjOAzWmuBYyKawCcNo/IixWUWKaE785VVQvs=',
-  'js/screens-settings.js': 'sha256-Yn+zH+Yu72FbBRIOPkQAxQPRk9EECDwLRIfCkZ/M2d4=',
+  'js/screens-offers.js': 'sha256-rl652SngBUy8qPmJ/tohAUiUQhzroPRU6g++nxcd6og=',
+  'js/screens-settings.js': 'sha256-c+eA5FGfl56xluO0ljkcQBgJLw3fjs1o9hO6LClHnZk=',
   'js/search.js': 'sha256-FAyDuf/95a6OmjVOHO84q1Iw9OpjzfEUkYx9zwI9OvU=',
   'js/settings.js': 'sha256-nloHZ+OdFyByHe5N+/vZQ3A8cukOFBnMKI/d0zlyZXk=',
   'js/speech-text.js': 'sha256-dRRHP0HPwlUukJPSM2UYy0dFlgQAOSJYYhKj7SyyEmw=',

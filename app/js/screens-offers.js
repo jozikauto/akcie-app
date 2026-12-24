@@ -225,8 +225,17 @@ export function searching(ctx) {
   input,
   h('button', { type: 'submit', class: 'button main wide' }, icon('search'), h('span', null, 'Hľadať')));
 
-  const filter = h('fieldset', { class: 'shops-filter' },
-    h('legend', null, 'V ktorých obchodoch'),
+  const chosen = h('span', { class: 'button-note' });
+  const tell = () => {
+    const n = memory.shops.length;
+    chosen.textContent = n === SHOPS.length ? 'Hľadá sa vo všetkých'
+      : n === 0 ? 'Nie je vybratý žiadny' : memory.shops.map(shopName).join(', ');
+  };
+  tell();
+  const filter = h('details', { open: Boolean(memory.filterOpen), ontoggle: (event) => { memory.filterOpen = event.target.open; } },
+    h('summary', { class: 'button quiet wide' }, icon('shop'), h('span', null, 'Vybrať obchody', chosen), icon('more')),
+    h('fieldset', { class: 'shops-filter' },
+    h('legend', { class: 'sr' }, 'V ktorých obchodoch'),
     SHOPS.map((shop) => choice({
       label: shop.name,
       id: `f-${shop.id}`,
@@ -234,9 +243,10 @@ export function searching(ctx) {
       onchange: (event) => {
         memory.shops = SHOPS.map((s) => s.id)
           .filter((id) => (id === shop.id ? event.target.checked : memory.shops.includes(id)));
+        tell();
         restart();
       },
-    })));
+    }))));
   show();
   return { title: 'Hľadať', bottomNav: true, content: [form, filter, status, results] };
 }

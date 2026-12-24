@@ -84,7 +84,7 @@ const sizeChoices = (ctx) => h('div', null,
 const STEPS = [
   {
     title: 'Ako vás máme oslovovať?',
-    body: (ctx) => [h('p', null, 'Otázok je päť. Odpovede zostanú iba v tomto telefóne a neskôr sa dajú zmeniť.'), nameField(ctx)],
+    body: (ctx) => [h('p', null, 'Odpovede zostanú iba v tomto telefóne. Neskôr sa dajú zmeniť.'), nameField(ctx)],
   },
   { title: 'Kde nakupujete?', body: (ctx) => [h('p', null, 'Vyberte svoje obchody.'), shopChoices(ctx)] },
   {

@@ -1,0 +1,2 @@
+Atkinson Hyperlegible Next, subset files from Google Fonts, licence in OFL.txt.
+Changed for this app: in atkinson-next-latin.woff2 the zero has no slash inside, so prices are easier to read.
