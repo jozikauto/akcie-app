@@ -44,7 +44,7 @@ def main(argv: list | None = None) -> int:
         offline = args.offline if args.command == "pictures" else bool(args.from_raw)
         pages = Pages(paths.pages, pictures.SECONDS, offline=offline)
         if args.command == "pictures":
-            return pipeline.pictures_only(paths, pages)
+            return pipeline.pictures_only(paths, pages, day)
         if args.from_raw:
             if not args.from_raw.is_dir():
                 parser.error("--from-raw needs an existing folder")

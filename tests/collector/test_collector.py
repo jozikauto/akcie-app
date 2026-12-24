@@ -11,7 +11,7 @@ from pathlib import Path
 from collector import ai, config, export, guard, pipeline, rules, store
 from collector.parse_text import read
 from collector.sources.base import FetchResult, RawOffer
-from collector.sources.kdejeakcia import MIN_INTERVAL, Blocked, KdeJeAkcia, RawFolder, parse
+from collector.sources.kdejeakcia import MIN_INTERVAL, Blocked, KdeJeAkcia, RawFolder, parse, read_answer
 from collector.util import atomic_write_text, bratislava_date
 
 FIXTURES = Path(__file__).with_name("fixtures")
@@ -174,7 +174,7 @@ class Filtering(unittest.TestCase):
         self.assertEqual(one(end="2026-12-24").valid_to, "2026-12-24")      # the last day still counts
 
     def test_missing_fields_and_foreign_shops(self):
-        good, bad = rules.process([RawOffer("maslo"), raw(shop="tesco"), raw(name=None, description=None)], TODAY, FOODS)
+        good, bad = rules.process([RawOffer("maslo"), raw(shop="neznamy"), raw(name=None, description=None)], TODAY, FOODS)
         self.assertEqual((good, [b.reason for b in bad]), ([], ["wrong-category"]))
 
     def test_links(self):
@@ -400,6 +400,15 @@ class Fetching(unittest.TestCase):
         self.assertIn("in a row", result.stopped)
         self.assertEqual(len(self.calls), 8)
 
+    def test_large_or_endless_answer(self):
+        class Drip:
+            def read1(self, size):
+                return b"x"
+        with self.assertRaises(ValueError):
+            read_answer(Drip(), 10, 60)
+        with self.assertRaises(TimeoutError):
+            read_answer(Drip(), 10**9, 0)
+
     def test_bad_answers(self):
         for body in (b"[]", b'{"success":false,"offers":[]}', b'{"success":true}', b"<html>"):
             with self.assertRaises(ValueError):
@@ -420,7 +429,7 @@ def many(per_shop=30):
             for shop in config.SHOPS for n in range(per_shop)]
 
 
-class WholeRun(unittest.TestCase):
+class RunCase(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -433,6 +442,8 @@ class WholeRun(unittest.TestCase):
     def app(self):
         return json.loads(self.paths.app_json.read_text("utf-8"))
 
+
+class WholeRun(RunCase):
     def test_real_answers(self):
         names = [p.stem for p in FIXTURES.glob("*.json")]
         offers = RawFolder(FIXTURES).fetch(names).offers
@@ -555,6 +566,56 @@ class WholeRun(unittest.TestCase):
         self.assertEqual([o["validTo"] for o in found], ["2027-01-04"])
 
 
+class SecondSourceTrouble(RunCase):
+    """Whatever happens to the second source, the main offers are saved."""
+    DETAILS = {"productType": "ac", "productName": "Rajo maslo", "unit": "g", "packageSize": 250.0}
+
+    def record(self, key="k1", price=1.59, end="2026-12-27", **details):
+        prices = [{"branchId": "1_31321828", "price": 2.49, "promoPrice": price, "unitPrice": price * 4,
+                   "promoFrom": "2026-12-16", "promoTo": end}]
+        return {"productKey": key, "companyId": "31321828", "reportDate": "2026-12-24T00:00:00.000+00:00",
+                "productDetails": {**self.DETAILS, **details}, "prices": prices}
+
+    def tesco(self):
+        data = self.app()
+        self.assertEqual(export.validate(data), [])
+        self.assertEqual(len([o for o in data["offers"] if o["source"] == "kdejeakcia.sk"]), 150)
+        return [o["price"] for o in data["offers"] if o["shop"] == "tesco"]
+
+    def test_failure_keeps_old_offers_only_while_valid(self):
+        def broken():
+            raise OSError("no answer")
+        self.assertEqual(self.go(many(), second=broken), 0)         # the first run ever, no old file
+        self.assertEqual((self.tesco(), len(self.app()["sources"])), ([], 1))
+        self.assertEqual(self.go(many(), second=lambda: [self.record()]), 0)
+        self.assertEqual((self.tesco(), len(self.app()["sources"])), ([1.59], 2))
+        for bad in (broken, lambda: [], lambda: None, lambda: {"a": 1}, lambda: ["x", None]):
+            self.assertEqual(self.go(many(), NOON + timedelta(3), second=bad), 0)       # its last day
+            self.assertEqual(self.tesco(), [1.59])
+        pipeline.export_only(NOON + timedelta(3), self.paths, FOODS)
+        self.assertEqual(self.tesco(), [1.59])
+        self.assertEqual(self.go(many(), NOON + timedelta(4), second=broken), 0)
+        self.assertEqual((self.tesco(), len(self.app()["sources"])), ([], 1))
+
+    def test_offers_that_break_the_format(self):
+        self.go(many(), second=lambda: [self.record()])
+        good = pipeline.cenyslovensko.offers
+        self.addCleanup(setattr, pipeline.cenyslovensko, "offers", good)
+        for change in ({"price": -1}, {"price": float("nan")}, {"originalPrice": "x"}, {"brand": " "}, {"discountPct": 101},
+                       {"conditions": None}, {"foods": ["unknown"]}):
+            pipeline.cenyslovensko.offers = lambda *a, change=change: [{**o, **change} for o in good(*a)]
+            self.assertEqual(self.go(many(), second=lambda: [self.record(price=1.39)]), 0, change)
+            self.assertEqual(self.tesco(), [1.59], change)
+
+    def test_same_offer_twice_and_damaged_old_file(self):
+        twice = [self.record(), self.record(packageSize=500.0)]     # one id, two sizes
+        self.assertEqual(self.go(many(), second=lambda: twice), 0)
+        self.assertEqual(self.tesco(), [1.59])
+        self.paths.app_json.write_text("{", "utf-8")
+        self.assertEqual(self.go(many(), second=lambda: None), 0)
+        self.assertEqual(self.tesco(), [])
+
+
 class FakeAI:
     def __init__(self, gemini="yes", groq="yes"):
         self.answers, self.requests = {"googleapis": gemini, "groq": groq}, []
@@ -603,6 +664,37 @@ class ArtificialHelp(unittest.TestCase):
         self.assertIn("Smotanový kúsok", self.go(fake))
         self.assertEqual([r[0] for r in fake.requests], ["googleapis", "groq"])
 
+    def ask(self, *answers, questions=1, keys=None):
+        """Asks with prepared answers. Returns (services asked, waiting times, stored answers, log)."""
+        db = store.open_db(self.dir / "ask.db", self.dir / "none.sql")
+        self.addCleanup(db.close)
+        db.execute("DELETE FROM ai_answers")
+        waits, asked, left = [], [], list(answers)
+
+        def post(url, headers, body):
+            asked.append("groq" if "groq" in url else "gemini")
+            answer = left.pop(0)
+            return FakeAI(answer, answer)(url, headers, body)
+        helper = ai.Helper(db, keys or self.KEYS, "2026-12-24", FOODS, post, waits.append)
+        for n in range(questions):
+            helper(raw(f"Vec {n}"), "maslo")
+        with self.assertLogs("collector", "WARNING") as logs:
+            logging.getLogger("collector").warning("start")
+            stored = helper.ask()
+        db.rollback()
+        self.assertNotIn("test-", " ".join(logs.output))
+        return asked, waits, stored
+
+    def test_busy_service_gets_one_more_chance(self):
+        def error(code):
+            return urllib.error.HTTPError("https://x.example/?key=test-one", code, "test-one", None, None)
+        busy, wait = error(503), [ai.BUSY_WAIT]
+        self.assertEqual(self.ask(busy, "yes"), (["gemini", "gemini"], wait, 1))
+        self.assertEqual(self.ask(busy, busy, "yes"), (["gemini", "gemini", "groq"], wait, 1))
+        self.assertEqual(self.ask(busy, busy, busy), (["gemini", "gemini", "groq"], wait, 0))   # never more than MAX_REQUESTS
+        self.assertEqual(self.ask(error(429), "yes"), (["gemini", "groq"], [], 1))              # a limit is not "busy"
+        self.assertEqual(self.ask("yes", "yes", busy, questions=60), (["gemini"] * 3, [], 40))  # no useless wait at the end
+
     def test_no_help(self):
         for fake in (FakeAI(TimeoutError(), OSError()), FakeAI("no"), FakeAI("DELETE", "9.99")):
             for name in ("offers.db", "history.sql"):
@@ -622,6 +714,8 @@ class ArtificialHelp(unittest.TestCase):
     def test_keys(self):
         (self.dir / ".env").write_text("# x\nGEMINI_API_KEY='abc'\nOTHER=1\nGROQ_API_KEY=\n", "utf-8")
         self.assertEqual(ai.read_keys(self.dir / ".env", {}), {"GEMINI_API_KEY": "abc"})
+        (self.dir / ".env").write_bytes(b"\xef\xbb\xbfGROQ_API_KEY=abc\r\n\xff\xfe")      # saved by Notepad, partly damaged
+        self.assertEqual(ai.read_keys(self.dir / ".env", {}), {"GROQ_API_KEY": "abc"})
         self.assertEqual(ai.read_keys(self.dir / "none", {"GROQ_API_KEY": "z"}), {"GROQ_API_KEY": "z"})
         self.assertEqual(ai.read_keys(self.dir / "none", {"GEMINI_API_KEY": "", "GROQ_API_KEY": "  "}), {})
 

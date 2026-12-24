@@ -41,3 +41,11 @@ test('typing the whole name of a food', () => {
 test('empty and strange queries', () => {
   for (const query of ['', '   ', '!!!', '.*', 'neexistuje']) assert.deepEqual(ids(query), []);
 });
+
+test('ordinary word forms find the same offers', () => {
+  const names = ['Syr', 'Káva', 'Čaj', 'Ryža', 'Voda', 'Kura', 'Vajcia', 'Chlieb', 'Rožky', 'Minerálna voda', 'Paradajky', 'Banány', 'Mäso', 'Maslo'];
+  const index = buildIndex(names.map((name) => offer({ id: name, name })), new Map());
+  for (const [typed, found] of [['syry', 'Syr'], ['kávy', 'Káva'], ['kávu', 'Káva'], ['čaje', 'Čaj'], ['ryže', 'Ryža'], ['kure', 'Kura'],
+    ['vajíčka', 'Vajcia'], ['chleba', 'Chlieb'], ['rohlík', 'Rožky'], ['minerálka', 'Minerálna voda'], ['paradajok', 'Paradajky'],
+    ['banánov', 'Banány'], ['mäso', 'Mäso'], ['maslo', 'Maslo']]) assert.deepEqual(ids(typed, index), [found], typed);
+});

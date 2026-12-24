@@ -57,16 +57,13 @@ export function conditions(offer, cards, shopName) {
   if (minPieces) {
     out.push({ icon: 'pieces', text: `Pri kúpe aspoň ${minPieces}${NBSP}kusov`, missing: false });
   }
+  if (!offer.conditionsSure) out.push({ icon: 'info', text: 'Overte v letáku, či netreba kartu', missing: false });
   if (offer.someStores) out.push({ icon: 'shop', text: 'Iba v niektorých predajniach', missing: false });
   return out;
 }
 
 /** Printed in the leaflet beside some of these prices; the source does not say beside which. */
 export const CARD_MINIMUM = { kaufland: 'Niektoré ceny s kartou Kaufland platia iba pri nákupe nad 20\u00a0€. Pozrite si obrázok alebo leták.' };
-
-/** The state source says nothing about loyalty cards, and he should know that. */
-export const CARD_UNKNOWN = 'Zdroj ceny neuvádza, či treba kartu obchodu';
-export const STATE_SOURCE = 'cenyslovensko.sk';
 
 export function history(entry) {
   if (!entry) return null;

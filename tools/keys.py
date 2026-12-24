@@ -6,15 +6,17 @@ A saved key is never shown again, never logged and never sent anywhere by this p
 from __future__ import annotations
 
 import html
+import os
 import re
 import secrets
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from collector.util import atomic_write_text  # noqa: E402
+from tools.localserver import HOST, LocalServer, host_allowed, run  # noqa: E402
 
 ENV = Path(__file__).resolve().parent.parent / ".env"
 PORT = 8091
@@ -41,7 +43,7 @@ def good_key(value: str) -> bool:
 
 
 def page(message: str = "") -> bytes:
-    have = saved(ENV.read_text("utf-8")) if ENV.exists() else set()
+    have = saved(ENV.read_text("utf-8-sig")) if ENV.exists() else set()
     forms = "".join(
         f'<form method="post"><h2>{html.escape(label)}</h2><p>{"✔ Saved" if name in have else "Not saved yet"}. '
         f'<a href="{url}" target="_blank" rel="noreferrer">Get a key</a></p>'
@@ -57,25 +59,24 @@ def page(message: str = "") -> bytes:
 
 
 class Handler(BaseHTTPRequestHandler):
-    def allowed(self) -> bool:
-        return self.headers.get("Host") in (f"127.0.0.1:{PORT}", f"localhost:{PORT}")
+    timeout = 20                        # Chrome opens spare connections that stay silent
 
     def answer(self, status: int, body: bytes) -> None:
         self.send_response(status)
         for name, value in (("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(body))),
-                            ("Cache-Control", "no-store"), ("X-Frame-Options", "DENY"), ("Referrer-Policy", "no-referrer"),
+                            ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Referrer-Policy", "no-referrer"),
                             ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'")):
             self.send_header(name, value)
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self) -> None:
-        good = self.allowed() and self.path == "/"
+        good = host_allowed(self) and self.path == "/"
         self.answer(200 if good else 404, page() if good else b"Not found")
 
     def do_POST(self) -> None:
         size = self.headers.get("Content-Length", "")
-        if not self.allowed() or not size.isdigit() or int(size) > 4000:
+        if not host_allowed(self) or not (size.isascii() and size.isdigit() and len(size) < 6) or int(size) > 4000:
             return self.answer(400, b"Bad request")
         form = {k: v[0].strip() for k, v in parse_qs(self.rfile.read(int(size)).decode("utf-8", "replace")).items()}
         name, value = form.get("name"), form.get("value", "")
@@ -84,8 +85,9 @@ class Handler(BaseHTTPRequestHandler):
         remove = form.get("do") == "remove"
         if not remove and not good_key(value):
             return self.answer(200, page("This does not look like a key. Nothing was changed."))
-        old = ENV.read_text("utf-8") if ENV.exists() else ""
+        old = ENV.read_text("utf-8-sig") if ENV.exists() else ""
         atomic_write_text(ENV, with_key(old, name, "" if remove else value))
+        os.chmod(ENV, 0o600)            # on a shared Linux or Mac computer only the owner may read it
         return self.answer(200, page("The key was removed." if remove else "The key was saved. You can close this page."))
 
     def log_message(self, *args) -> None:
@@ -93,5 +95,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Open http://127.0.0.1:{PORT}   (stop with Ctrl+C)")
-    HTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    try:
+        server = LocalServer((HOST, PORT), Handler)
+    except OSError:
+        raise SystemExit(f"Port {PORT} is busy. Is this page already open in another window?") from None
+    print(f"Open http://{HOST}:{PORT}   (stop with Ctrl+C)", flush=True)
+    run(server)

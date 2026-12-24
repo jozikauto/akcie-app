@@ -287,7 +287,7 @@ class NeverInTheWay(Folder):
         web = Web({LEAFLET: leaflet_html(), f"{STORE}lidl-1/55-letak/page-1.webp": page_image()})
         self.assertIsNone(self.go(None))
         before = json.loads(self.paths.app_json.read_text("utf-8"))
-        self.assertEqual(pipeline.pictures_only(self.paths, web.pages(self.cache)), 0)
+        self.assertEqual(pipeline.pictures_only(self.paths, web.pages(self.cache), "2026-12-24"), 0)
         after = json.loads(self.paths.app_json.read_text("utf-8"))
         self.assertEqual(sum(o["picture"] is not None for o in after["offers"]), 1)
         for o in before["offers"] + after["offers"]:
@@ -298,11 +298,11 @@ class NeverInTheWay(Folder):
         self.assertIn('"full":"data/pictures/', self.paths.app_json.read_text("utf-8"))
 
     def test_pictures_command_needs_real_offers(self):
-        self.assertEqual(pipeline.pictures_only(self.paths, None), 2)
+        self.assertEqual(pipeline.pictures_only(self.paths, None, "2026-12-24"), 2)
         sample = (config.ROOT / "contract" / "sample-offers.json").read_text("utf-8")
         self.paths.app_json.parent.mkdir(parents=True)
         self.paths.app_json.write_text(sample, "utf-8")
-        self.assertEqual(pipeline.pictures_only(self.paths, None), 2)
+        self.assertEqual(pipeline.pictures_only(self.paths, None, "2026-12-24"), 2)
         self.assertEqual(self.paths.app_json.read_text("utf-8"), sample)
 
 

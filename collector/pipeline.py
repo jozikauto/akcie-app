@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from . import ai, config, export, guard, pictures, rules, store
+from . import ai, config, export, guard, look, pictures, rules, store
 from .sources import cenyslovensko
 from .util import atomic_write_text, bratislava_date, iso_utc
 
@@ -28,34 +28,49 @@ def _report(slugs: list, raws: list, good: list, bad: list) -> None:
     kept = Counter((f, o.shop) for o in good for f in o.foods)
     hidden = Counter((f, r.shop) for r in bad for f in r.foods)
     for slug in slugs:
-        cells = " ".join(f"{s}:{kept[slug, s]}/{hidden[slug, s]}" for s in config.SHOPS)
+        cells = " ".join(f"{s}:{kept[slug, s]}/{hidden[slug, s]}" for s in config.ALL_SHOPS)
         log.debug("kept/hidden %-22s %s", slug, cells)
     for r in bad:
         log.debug("hidden %s | %s | %s | %s", r.reason, r.shop, r.name, r.price)
 
 
-def _earlier_second(paths: Paths, day: str) -> list:
+def _earlier_second(paths: Paths, day: str, foods) -> list:
     """Offers of the second source in the last good file that are still valid."""
+    groups = {f.id: f.group for f in foods}
     try:
         data = json.loads(paths.app_json.read_text("utf-8"))
         return [] if data.get("sample") is not False or export.validate(data) else [
-            o for o in data["offers"] if o["source"] == cenyslovensko.NAME and o["validTo"] >= day]
+            o for o in data["offers"] if o["source"] == cenyslovensko.NAME and o["validTo"] >= day
+            and all(f in groups for f in o["foods"]) and groups[o["foods"][0]] == o["group"]]     # foods.toml may have changed
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return []
 
 
-def _second_offers(second, paths: Paths, today, foods) -> list:
+def _second_offers(second, earlier: list, today, foods) -> list:
     """The second source is a bonus: whatever happens to it, the main prices are updated as usual."""
-    earlier = _earlier_second(paths, today.isoformat())
     if second is None:
         return earlier
     try:
         offers = cenyslovensko.offers(second(), today, {f.id: f.group for f in foods})
+        offers = list({o["id"]: o for o in offers}.values())
     except Exception as error:
         log.warning("%s did not answer well, its last good offers are kept: %r", cenyslovensko.NAME, error)
         return earlier
     log.info("%s: %d offers %s", cenyslovensko.NAME, len(offers), dict(Counter(o["shop"] for o in offers)))
     return offers or earlier
+
+
+def _build(db, today, stamp: str, foods, second, paths: Paths) -> dict:
+    """The data for the app. When offers of the second source break the format, the main offers go out without them."""
+    earlier = _earlier_second(paths, today.isoformat(), foods)
+    fresh = _second_offers(second, earlier, today, foods)
+    for extra in [fresh] if fresh is earlier else [fresh, earlier]:
+        if extra:
+            try:
+                return export.build(db, today, stamp, foods, extra)
+            except Exception as error:
+                log.warning("%s: offers left out: %r", cenyslovensko.NAME, error)
+    return export.build(db, today, stamp, foods)
 
 
 def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = None, post=ai._post, pages=None, second=None) -> int:
@@ -81,11 +96,11 @@ def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = 
             good, bad = rules.process(fetched.offers, today, foods, helper)
         _report(slugs, fetched.offers, good, bad)
 
-        counts = Counter(o.shop for o in good)
+        counts = Counter(o.shop for o in good if o.shop in config.SHOPS)      # what the guard watches
         status = guard.FETCH
         if not problem:
             status = guard.LOW
-            valid = Counter(o["shop"] for o in store.rows(db, "current = 1 AND valid_to >= ?", (day,)))
+            valid = Counter(o["shop"] for o in store.rows(db, "current = 1 AND valid_to >= ?", (day,)) if o["shop"] in config.SHOPS)
             problem, notes = guard.low_problem(counts, store.runs(db, day), valid, today)
             for note in notes:
                 log.warning("%s", note)
@@ -98,13 +113,15 @@ def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = 
 
         store.save_offers(db, good, today)
         store.save_run(db, day, stamp, "ok", None, counts)
-        data = export.build(db, today, stamp, foods, _second_offers(second, paths, today, foods))    # checked before anything is written
+        data = _build(db, today, stamp, foods, second, paths)    # checked before anything is written
         pictures.fill(data, paths.pictures, pages)
+        everything = {"offers": data["offers"]}     # one-day offers that are over keep their picture, else it is made again
+        look.apply(data, paths.app_json.parent.parent, db, keys.get("GEMINI_API_KEY"), day, post)
         db.commit()
         atomic_write_text(paths.rejected, export.to_text(export.rejected(bad, stamp)))
         atomic_write_text(paths.app_json, export.to_text(data))
         store.write_dump(db, paths.dump)
-        pictures.clean(data, paths.pictures)
+        pictures.clean(everything, paths.pictures)
         log.info("saved %d offers for the app", len(data["offers"]))
         return OK
     finally:
@@ -120,8 +137,9 @@ def export_only(moment: datetime, paths: Paths, foods=None) -> int:
             log.error("nothing to export: the database has no successful run")
             return REFUSED
         today = bratislava_date(moment)
-        data = export.build(db, today, last, foods, _second_offers(None, paths, today, foods))
+        data = _build(db, today, last, foods, None, paths)
         pictures.fill(data, paths.pictures, None)
+        look.apply(data, paths.app_json.parent.parent, db, None, today.isoformat())     # stored answers only
         atomic_write_text(paths.app_json, export.to_text(data))
         log.info("exported %d offers", len(data["offers"]))
         return OK
@@ -129,7 +147,7 @@ def export_only(moment: datetime, paths: Paths, foods=None) -> int:
         db.close()
 
 
-def pictures_only(paths: Paths, pages) -> int:
+def pictures_only(paths: Paths, pages, day: str) -> int:
     """Fills missing pictures of the existing offers.json. Prices and lastUpdate stay as they are."""
     try:
         data = json.loads(paths.app_json.read_text("utf-8"))
@@ -139,7 +157,15 @@ def pictures_only(paths: Paths, pages) -> int:
     if data.get("sample") is not False or export.validate(data):
         log.error("offers.json is a sample or has a wrong format, nothing was changed")
         return REFUSED
-    pictures.fill(data, paths.pictures, pages)
-    atomic_write_text(paths.app_json, export.to_text(data))
-    pictures.clean(data, paths.pictures)
+    db = store.open_db(paths.db, paths.dump)
+    try:
+        pictures.fill(data, paths.pictures, pages)
+        everything = {"offers": data["offers"]}     # one-day offers that are over keep their picture, else it is made again
+        look.apply(data, paths.app_json.parent.parent, db, ai.read_keys(paths.env).get("GEMINI_API_KEY"), day)
+        db.commit()
+        atomic_write_text(paths.app_json, export.to_text(data))
+        store.write_dump(db, paths.dump)
+    finally:
+        db.close()
+    pictures.clean(everything, paths.pictures)
     return OK

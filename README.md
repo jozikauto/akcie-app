@@ -1,6 +1,6 @@
 # Akcie: grocery offers for one person
 
-This app shows the best current grocery offers from 5 shops in Slovakia: Lidl, Kaufland, Billa, COOP Jednota and Fresh. It is made for an older person with an Android phone. The app is in Slovak, with big text and big prices.
+This app shows the best current grocery offers from 7 shops in Slovakia: Lidl, Kaufland, Billa, COOP Jednota, Fresh, Tesco and Milk-Agro. It is made for an older person with an Android phone. The app is in Slovak, with big text and big prices.
 
 The app has no login, no ads and no tracking.
 
@@ -14,7 +14,7 @@ The app has no login, no ads and no tracking.
 | `collector/` | The program that gets new offers three times a day. |
 | `collector/data/` | Price history and the list of hidden doubtful offers. |
 | `contract/` | The exact data format, the screen plan and invented sample offers. |
-| `tools/` | Helpers for your PC: start the app, check the quality. |
+| `tools/` | Helpers for your PC: start the app, check the quality, save the AI keys. |
 | `tests/` | Automatic tests. |
 | `.github/` | Instructions for GitHub: daily update and publishing. |
 
@@ -69,6 +69,26 @@ Rules for the collector:
 - It must send at most **1 request per second**. Do not change this.
 - If GitHub already does the daily update, you do not need to run it on your PC.
 
+The offers come from two websites (see "Where the data comes from"). If the second website does not answer, its last offers stay until they end. The main offers are updated as usual.
+
+**Save the AI keys (optional)**
+
+```
+python tools/keys.py
+```
+
+1. Open http://127.0.0.1:8091 on the same PC.
+2. Follow the link `Get a key`, copy the key, paste it and choose `Save`.
+3. To stop, press `Ctrl+C` in the terminal.
+
+The keys are saved in the file `.env` on your PC. This file does not go to GitHub. A saved key is never shown again.
+The keys help in two ways:
+
+- Gemini or Groq decides if an unclear product is really the food.
+- Gemini looks at the leaflet picture and says if the price needs a loyalty card or a coupon, for example Lidl Plus. The website does not always write this.
+
+The AI can only add a note about a card or coupon. It can never change a price. Without the Gemini key the app still works, but new offers say "Overte v letáku, či netreba kartu".
+
 **Check the offers file**
 
 ```
@@ -88,18 +108,22 @@ node --test "tests/app/*.test.mjs"
 
 You do this once. Names of buttons on GitHub can change a little.
 
-1. Run the collector once on your PC, so that real offers exist. Sample offers are never published.
-2. On GitHub, create a new **public** repository. Free GitHub accounts need a public repository for Pages.
-3. Upload (push) the project. The main branch must be called `main`.
-4. Open `Settings` > `Pages`. Under `Source` choose `GitHub Actions`.
-5. Open `Actions` > `App changes` > `Run workflow`. (A first run from before step 4 can be red. That is normal.)
-6. When the run is green, the address of the app is shown in the run and in `Settings` > `Pages`.
+1. Run the collector once on your PC, so that real offers exist. Then run `python tools/validate_offers.py`. It must say `Good`. Sample offers are never published.
+2. Save (commit) all changes.
+3. On GitHub, create a new, empty **public** repository. Free GitHub accounts need a public repository for Pages.
+4. Upload (push) the branch `main` **first**. It must be called `main`. GitHub uses the first branch as the default branch, and the daily update works only from there.
+5. Open `Settings` > `Pages`. Under `Source` choose `GitHub Actions`.
+6. Send the pictures once, in Git Bash: `bash .github/scripts/save-pictures.sh`
+7. Add the keys, if you want them (see below).
+8. Open `Actions` > `App changes` > `Run workflow`. (A first run from before step 5 can be red. That is normal.)
+9. When the run is green, the address of the app is shown in the run and in `Settings` > `Pages`.
+10. Some hours later, look at `Actions` > `Daily offers`. The first planned run should be green.
 
 **The repository is public.** Everybody can see the code, the prices, your GitHub account name and the name and email address in your commits. GitHub can hide your email address: see `Settings` > `Emails` in your account. Never write private data into the project.
 
 ### Optional keys
 
-The app works without any key. If you want to use them:
+The app works without any key. The keys on your PC do not go to GitHub by themselves. If GitHub should use them too:
 
 1. Open `Settings` > `Secrets and variables` > `Actions`.
 2. Choose `New repository secret`.
@@ -109,8 +133,8 @@ Never put a key in a chat, an email or a project file. The only exception is the
 
 ### What GitHub does
 
-- **Daily offers**: runs three times a day, at about 5:23, 11:23 and 17:23 in winter (one hour later in summer). It runs the tests, gets new offers, saves them and publishes the app. If there was a good update in the last 3 hours, it does not contact the source again.
-- **App changes**: runs when you upload a change. It runs the tests and publishes the app. It never contacts the source.
+- **Daily offers**: runs three times a day, at about 5:23, 11:23 and 17:23 in winter (one hour later in summer). It runs the tests, gets new offers, saves them and publishes the app. If there was a good update in the last 3 hours, it does not contact the sources again.
+- **App changes**: runs when you upload a change. It runs the tests and publishes the app. It never contacts the sources.
 
 Only the folder `app/` goes to the website.
 
@@ -118,7 +142,7 @@ Only the folder `app/` goes to the website.
 
 The pictures change every week. In the main branch they would make the project bigger and bigger. So GitHub keeps them on a separate branch called `pictures`. This branch always has only one commit, the newest one. The daily run replaces it. Do not work on this branch.
 
-The first daily run makes the branch and downloads all leaflet pages, about 6 minutes. If you already have the pictures on your PC, you can send them once, in Git Bash:
+If you did not send the pictures from your PC, the first daily run that gets new offers makes the branch. It downloads all leaflet pages, about 6 minutes. To send the pictures from your PC, use Git Bash (only after the branch `main` is on GitHub):
 
 ```
 bash .github/scripts/save-pictures.sh
@@ -132,15 +156,18 @@ The website keeps the last good offers. When they are older than 2 days, the app
 
 You see a red mark in `Actions` on GitHub. GitHub normally also sends an email. You can check this in your account under `Settings` > `Notifications` > `Actions`.
 
-- **Update refused**: the new data looked wrong. The last good offers stay online. The next planned update tries again.
+- **Update refused** (code 2): the new data looked wrong. The last good offers stay online. The next planned update tries again.
 - **Other error**: nothing new is saved or published. Open the red run and read the message.
+- **A test failed**: the sources were not contacted. Repair the last change in the project.
+- **A yellow warning about the second website, the AI or the pictures**: the prices were updated. You do not have to do anything.
+- **The job `publish` is red**: the new offers are saved, but not online. Check step 5 of "Put it online". Then run `App changes` again.
 
-After a failed update, wait for the next planned update. This protects the source. If it fails for several days, somebody must look at the collector.
+After a failed update, wait for the next planned update. This protects the sources. If it fails for several days, somebody must look at the collector.
 
 Good to know:
 
 - The daily run can start late, sometimes by hours. GitHub can also skip a run when it is very busy.
-- GitHub can switch off daily runs when a public repository has no activity for 60 days. Then open `Actions` > `Daily offers` and switch the workflow on again.
+- GitHub can switch off daily runs when a public repository has no activity for 60 days. The saved offers normally count as activity. If the updates fail for a long time, or if runs stop, open `Actions` > `Daily offers` and switch the workflow on again.
 
 ## Install it on the Galaxy phone
 
@@ -171,18 +198,24 @@ The button `Prečítať nahlas` needs a Slovak voice on the phone. Menu names ca
 - The name, shops, cards, favourite foods and shopping list stay only on the phone. The app does not send them anywhere.
 - If somebody deletes the browser data of Chrome, these settings are gone. There is no copy.
 - GitHub hosts the website. Like every web host, it sees ordinary visit data, such as the IP address.
-- Links to the leaflet and to the source open other websites. They have their own rules.
+- Links to the leaflet and to the sources open other websites. They have their own rules.
 
 ## Where the data comes from
 
-The offers come from [kdejeakcia.sk](https://kdejeakcia.sk). The website gave permission by email. The pictures are cut out of the leaflets on the same website, also with its permission. Ask the website before you use the data for something else.
+| Website | What we use |
+|---|---|
+| [kdejeakcia.sk](https://kdejeakcia.sk) | Main source: offers from leaflets, and the pictures cut out of these leaflets. |
+| [cenyslovensko.sk](https://www.cenyslovensko.sk) | Second source: discounted prices of basic foods, reported by the shops. |
+
+The owner of this project says that both websites gave permission. This file is not a proof of it. Ask the websites before you use the data for something else.
 
 ## Limits
 
 - Prices are informative. The price in the shop is the valid one.
-- The source shows only offers that are valid today. Future offers may be missing.
-- Offers are read from leaflets by computer. Mistakes are possible.
+- The main source shows only offers that are valid today. Future offers may be missing.
+- Offers of the main source are read from leaflets by computer. Mistakes are possible.
 - Pictures are cut out by computer. Some show also a price or text, a few show the wrong product.
+- Offers of the second source have no picture. It also does not say if a loyalty card is needed.
 - Not every shop branch has every offer.
 - There is no guarantee that the data is complete or correct.
 

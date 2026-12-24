@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bestFavourites, bestForFood, bestToday, rankByUnit } from '../../app/js/rank.js';
+import { inPeriod, bestFavourites, bestForFood, bestToday, rankByUnit } from '../../app/js/rank.js';
 import { TODAY, offer, sample, settings } from './helpers.mjs';
 
 const ids = (offers) => offers.map((o) => o.id);
@@ -70,4 +70,15 @@ test('best today: by discount, one per food, conditions last, never an unusable 
     offer({ id: 'none', foods: ['e'] }),
   ];
   assert.deepEqual(ids(bestToday(offers, settings(), TODAY)), ['big', 'small', 'coupon']);
+});
+
+test('this week: Monday to Sunday', () => {
+  const at = (validFrom, validTo) => offer({ validFrom, validTo });
+  // 24 December 2026 is a Thursday, its week is 21 to 27 December
+  const see = (o) => ['vsetky', undefined, 'nove', 'nedela'].map((period) => inPeriod(o, period, '2026-12-24'));
+  assert.deepEqual(see(at('2026-12-17', '2026-12-24')), [true, true, false, false]);
+  assert.deepEqual(see(at('2026-12-21', '2026-12-26')), [true, true, true, false]);
+  assert.deepEqual(see(at('2026-12-17', '2026-12-27')), [true, true, false, true]);
+  assert.deepEqual(see(at('2026-12-28', '2027-01-03')), [true, true, false, false]);
+  assert.ok(inPeriod(at('2026-12-21', '2026-12-27'), 'nove', '2026-12-27') && inPeriod(at('2026-12-21', '2026-12-27'), 'nedela', '2026-12-21'));
 });

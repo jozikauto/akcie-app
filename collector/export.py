@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import date
 
@@ -51,8 +52,8 @@ def build(db, today: date, last_update: str, foods: Foods, second: list = ()) ->
             "validFrom": o["valid_from"], "validTo": o["valid_to"],
             "conditions": {"card": bool(o["card"]), "coupon": bool(o["coupon"]), "minPieces": o["min_pieces"]},
             "history": past[o["id"]], "leafletUrl": o["leaflet_url"], "picture": None,
-            "source": SOURCE["name"], "someStores": False})
-    added = [{k: o[k] for k in OFFER_KEYS} for o in cenyslovensko.only_new(list(second), offers) if o["validTo"] >= day]
+            "source": SOURCE["name"], "someStores": False, "conditionsSure": False})
+    added = [{k: o.get(k, False) if k == "conditionsSure" else o[k] for k in OFFER_KEYS} for o in cenyslovensko.only_new(list(second), offers) if o["validTo"] >= day]
     offers = sorted(offers + added, key=lambda o: o["id"])
     data = {
         "schemaVersion": 1, "sample": False, "lastUpdate": last_update, "source": SOURCE,
@@ -85,7 +86,7 @@ def to_text(data: dict) -> str:
 
 OFFER_KEYS = ["id", "shop", "name", "brand", "size", "foods", "group", "price", "originalPrice", "discountPct",
               "unitPrice", "unitPriceSource", "validFrom", "validTo", "conditions", "history", "leafletUrl", "picture",
-              "source", "someStores"]
+              "source", "someStores", "conditionsSure"]
 PICTURE_PATH = re.compile(r"data/pictures/([a-z0-9-]{1,80})\.webp")
 
 
@@ -111,7 +112,7 @@ def validate(data: dict) -> list:
     seen = set()
 
     def is_number(value):
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
     for o in data["offers"]:
         def problem(what):
@@ -126,13 +127,17 @@ def validate(data: dict) -> list:
             problem("shop")
         if not isinstance(o["name"], str) or not o["name"].strip():
             problem("name")
+        if any(o[k] is not None and (not isinstance(o[k], str) or not o[k].strip()) for k in ("brand", "size")):
+            problem("brand or size")
         if not o["foods"] or any(f not in groups for f in o["foods"]) or groups.get(o["foods"][0]) != o["group"]:
             problem("foods or group")
         if not is_number(o["price"]) or o["price"] <= 0:
             problem("price")
         if o["originalPrice"] is not None and not o["originalPrice"] > o["price"]:
             problem("originalPrice")
-        if o["discountPct"] is not None and type(o["discountPct"]) is not int:
+        if type(o["conditionsSure"]) is not bool:
+            problem("conditionsSure")
+        if o["discountPct"] is not None and not (type(o["discountPct"]) is int and 0 <= o["discountPct"] <= 100):
             problem("discountPct")
         unit = o["unitPrice"]
         if (unit is None) != (o["unitPriceSource"] is None) or o["unitPriceSource"] not in ("source", "calculated", None):

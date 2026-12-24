@@ -10,6 +10,7 @@ export const SHOPS = [
   { id: 'coop', name: 'COOP Jednota' },
   { id: 'fresh', name: 'Fresh' },
   { id: 'tesco', name: 'Tesco' },
+  { id: 'milk-agro', name: 'Milk-Agro' },
 ];
 export const SHOP_IDS = SHOPS.map((shop) => shop.id);
 export const shopName = (id) => SHOPS.find((shop) => shop.id === id)?.name ?? '';
@@ -71,6 +72,7 @@ export function cleanOffer(raw) {
     leafletUrl: safeLink(raw.leafletUrl)?.href ?? null,
     picture: cleanPicture(raw.picture),
     someStores: raw.someStores === true,
+    conditionsSure: raw.conditionsSure === true,
     source: text(raw.source),
   };
 }

@@ -15,6 +15,7 @@ import { button, h, icon, linkButton, notice } from './ui.js';
 const APP_NAME = 'Akcie na potraviny';
 const REFRESH_AFTER = 30 * 60 * 1000;
 const LOAD_LIMIT = 20 * 1000;
+const ASK_AGAIN = 20 * 1000;
 const SCREENS = {
   domov: home, kategoria: category, ponuka: offerPage, hladat: searching, zoznam: shoppingList,
   nastavenia: settingsPage, zmena: changePage, uvod: setup, oblubene: favourites, najlepsie: best,
@@ -130,7 +131,7 @@ function showNotices() {
   if (navigator.onLine === false) {
     out.push(notice('offline', 'calm', h('p', null,
       `Telefón nie je pripojený na internet.${data ? ' Zobrazujeme posledné uložené ceny.' : ''}`)));
-  } else if (data && state.fromCache) {
+  } else if (data && (state.waiting ?? state).fromCache) {
     out.push(notice('offline', 'calm', h('p', null, 'Nové ceny sa teraz nepodarilo načítať. Zobrazujeme posledné uložené ceny.')));
   }
   if (storage.failed || !storage.readable) {
@@ -349,6 +350,7 @@ window.addEventListener('online', async () => {
   if (had && !state.fromCache) return;
   await load();
   if (!had && state.data) redraw();
+  else showNotices();
 });
 window.addEventListener('offline', showNotices);
 window.addEventListener('pagehide', stopSpeaking);
@@ -374,12 +376,22 @@ async function start() {
   show();
   await loading;
   redraw();
+  if (state.fromCache && navigator.onLine !== false) {
+    // The network was slow, but the new prices have probably arrived since. The open page stays as it is.
+    setTimeout(async () => { await load(); showNotices(); }, ASK_AGAIN);
+  }
 
   navigator.storage?.persisted?.()
     .then((kept) => kept || navigator.storage.persist())
     .catch(() => {});
   // On a local computer the offline copy is off (unless ?sw=1), so edited files show at once.
   if ('serviceWorker' in navigator && (!test.local || test.worker)) {
+    if (!navigator.serviceWorker.controller) {
+      // The first visit: pictures already on the page are asked for once more, so they stay for offline too.
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        for (const { src } of document.images) if (src.includes('/data/pictures/')) fetch(src).catch(() => {});
+      }, { once: true });
+    }
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 }

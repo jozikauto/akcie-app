@@ -39,7 +39,7 @@
   text-size-adjust: 100%;
 }
 /* Per cent, so the letter size set in the browser still counts. */
-html { font-size: 125%; scroll-padding-bottom: 6rem; }
+html { font-size: 125%; scroll-padding-bottom: calc(var(--bar) + var(--touch) + 1.6rem); }
 html[data-text='vacsie'] { font-size: 150%; }
 html[data-text='najvacsie'] { font-size: 175%; }
 
@@ -209,13 +209,13 @@ section > .button, section > .stack { margin-top: 0.8rem; }
 .preview { margin-top: 0.6rem; }
 .preview .card-text { flex: 1 1 auto; min-width: min-content; }
 .row-name { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
-.shop { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 6px; color: #FFFFFF; font-size: 1rem; font-weight: 700; line-height: 1.3; hyphens: none; }
+.shop { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 6px; color: #FFFFFF; font-size: 1rem; font-weight: 700; line-height: 1.3; hyphens: none; background: #37424A; }
 .shop[data-shop='lidl'] { background: #0B3F8F; }
 .shop[data-shop='kaufland'] { background: #9B1118; }
 .shop[data-shop='billa'] { background: #664A00; }
 .shop[data-shop='coop'] { background: #00525C; }
 .shop[data-shop='fresh'] { background: #1E5B2A; }
-.shop[data-shop='tesco'] { background: #37424A; }
+.shop[data-shop='milk-agro'] { background: #7A2A4A; }
 .plate {
   display: inline-grid; align-items: center; min-height: var(--touch); padding: 0.2rem 0.7rem; border-radius: 14px;
   background: var(--plate); color: var(--ink);
@@ -226,7 +226,7 @@ section > .button, section > .stack { margin-top: 0.8rem; }
 .card.big .add { padding-inline: 0.7rem 0.9rem; }
 
 /* Kinds of food */
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.2rem), 1fr)); gap: 0.8rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr)); gap: 0.8rem; }
 .tile {
   display: grid; grid-template-rows: auto 1fr; background: var(--surface); border-radius: var(--round); box-shadow: var(--soft);
   color: var(--ink); font-weight: 700; line-height: 1.25; text-decoration: none; overflow: clip; touch-action: manipulation;
@@ -353,7 +353,7 @@ details > .choices { padding: 0.7rem 0 0.5rem; }
   .card { padding: 0.45rem; }
   .card-top, .item-top, .total { flex-direction: column; }
   .plate:not(.huge) { font-size: 1.3rem; }
-  .tabs a { font-size: 1rem; }
+  .tabs a { font-size: 0.92rem; letter-spacing: -0.01em; }
 }
 /* No room for a fixed bar: it stays at the end of the page. */
 @media (max-height: 420px) { .tabs, .button.to-top { position: static; } .with-tabs { padding-bottom: 0; } }

@@ -12,10 +12,19 @@ export function buildIndex(offers, foodById) {
   });
 }
 
-/** "jablko" should also find "jablká", so a longer word is matched without its last vowels. */
-function stem(word) {
-  const short = word.replace(/[aeiouy]+$/, '');
-  return short.length >= 4 ? short : word;
+/** Forms that the endings below cannot join. */
+const SAME = {
+  vajicka: 'vajcia', vajicko: 'vajcia', vajec: 'vajcia', vajce: 'vajcia', chleba: 'chlieb', chleby: 'chlieb',
+  rohlik: 'rozky', rohliky: 'rozky', rozok: 'rozky', mineralka: 'mineralna', mineralky: 'mineralna',
+  cukru: 'cukor', syrov: 'syr', masla: 'maslo', masa: 'maso', kurca: 'kura', kurciatko: 'kura', kuriatko: 'kura',
+  zemiak: 'zemiaky', brambory: 'zemiaky', krumple: 'zemiaky', krumpli: 'zemiaky', salama: 'salam', oleja: 'olej', caju: 'caj',
+};
+
+/** "jablko" should also find "jablká", so a longer word is matched without its ending. */
+function stem(typed) {
+  const word = SAME[typed] ?? typed;
+  const short = word.replace(/(?:ov|ok|[aeiouy]+)$/, '');
+  return short.length >= 4 || (short.length === 3 && /[yeui]$/.test(word)) ? short : word;
 }
 
 /** The food whose whole name was typed: "maslo" means butter, not every buttery cake. */

@@ -60,8 +60,32 @@ class Second(unittest.TestCase):
 
     def test_names(self):
         self.assertEqual(second._name("MASLO TRADIČNÉ", "Maslo"), ("Maslo tradičné", None))
-        self.assertEqual(second._name("TS REP.OLEJ 1l", "Repkový olej"), ("Repkový olej", "Ts rep.olej 1l"))
+        self.assertEqual(second._name("RAJO MASLO 250G", "Maslo", 250.0, "g"), ("Rajo maslo", None))
+        self.assertEqual(second._name("TS REP.OLEJ 1l", "Repkový olej", 1.0, "l"), ("Repkový olej", None))
+        self.assertEqual(second._name("Slovenska farma maslo 82%", "Maslo"), ("Slovenska farma maslo 82 %", None))
+        # a short form nobody can be sure about: the plain food name, and the shop's words next to it
+        self.assertEqual(second._name("SEDITA CUKR.XYZ.", "Kryštálový cukor"), ("Kryštálový cukor", "Sedita cukr. xyz"))
         self.assertEqual(second._name(None, "Maslo"), ("Maslo", None))
+
+    def test_ordinary_price_called_promo(self):
+        """Tesco: most branches have the "promo" price as their ordinary one, a few still report the older, dearer one."""
+        usual = [row(n, price=1.59) for n in range(3)]
+        self.assertEqual(offers(record([*usual, row(8), row(9)])), [])
+        self.assertEqual(len(offers(record([*usual[:1], row(8), row(9)]))), 1)
+
+    def test_handful_of_branches_is_left_out(self):
+        many = record([row(n) for n in range(100)])
+        for count, shown in ((4, 1), (5, 2)):
+            few = {**record([row(n, promoPrice=.99, unitPrice=3.96) for n in range(count)]), "productKey": "k2"}
+            self.assertEqual(len(offers(many, few)), shown)
+
+    def test_same_unit_price_in_another_size(self):
+        (extra,) = offers(record([row(1)], name="Rajo maslo tradičné"))
+        main = {"shop": "billa", "foods": ["maslo"], "name": "Rajo maslo", "price": .64, "validFrom": "2026-12-20",
+                "validTo": "2026-12-31", "unitPrice": {"price": 6.36, "per": "kg"}}
+        self.assertEqual(second.only_new([extra], [main]), [])
+        for change in ({"name": "Tami maslo"}, {"unitPrice": None}, {"unitPrice": {"price": 6.4, "per": "kg"}}):
+            self.assertEqual(second.only_new([extra], [{**main, **change}]), [extra])
 
     def test_main_source_wins(self):
         extra = offers(record([row(1)]))

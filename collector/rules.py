@@ -89,13 +89,13 @@ def _url(value: object) -> str | None:
 
 
 def collect(raws: list) -> list:
-    """Clean the texts, keep the five shops and fold the same offer from several pages into one item."""
+    """Clean the texts, keep the known shops and fold the same offer from several pages into one item."""
     items: dict = {}
     for raw in raws:
         shop = raw.shop if isinstance(raw.shop, str) else ""
-        if shop not in config.SHOPS:
+        if shop not in config.ALL_SHOPS:
             continue
-        name = clean(raw.name)[:140].lstrip("*• ").strip()
+        name = clean(raw.name)[:140].strip("*• ")
         item = Item(shop, name, clean(raw.brand)[:60] or None, clean(raw.description)[:600], clean(raw.unit)[:80],
                     _money(raw.price), _money(raw.original_price), _money(raw.unit_price),
                     raw.unit_price_per if raw.unit_price_per in ("kg", "l", "ks") else None,

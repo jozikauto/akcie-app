@@ -12,7 +12,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOPS = ["lidl", "kaufland", "billa", "coop", "fresh", "tesco"]
+SHOPS = ["lidl", "kaufland", "billa", "coop", "fresh", "tesco", "milk-agro"]
 GROUPS = ["ovocie-zelenina", "maso-udeniny", "mliecne-vajcia", "pecivo", "trvanlive", "napoje", "ostatne"]
 
 
@@ -87,6 +87,7 @@ def offer_problems(o, foods):
     need(link is None or (isinstance(link, str) and re.match(r"https://[^\s/]", link)), "leafletUrl")
     need(text(o.get("source")), "source")
     need(type(o.get("someStores")) is bool, "someStores")
+    need(type(o.get("conditionsSure")) is bool, "conditionsSure")
     need(picture_ok(o.get("picture")), "picture")  # files made before pictures existed do not have the key
     return bad
 
@@ -122,7 +123,7 @@ def problems(data, allow_sample=False):
             value = []
         lists[key] = value
     if [s.get("id") for s in lists["shops"]] != SHOPS:
-        out.append("shops are not the 6 expected shops in order.")
+        out.append("shops are not the 7 expected shops in order.")
     if [g.get("id") for g in lists["groups"]] != GROUPS:
         out.append("groups are not the 7 expected groups in order.")
     foods = {}

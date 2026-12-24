@@ -23,6 +23,7 @@ BASE = "https://kdejeakcia.sk/api/products/"
 USER_AGENT = "AkcieApp/1.0 (non-commercial grocery offers app; max 1 request per second, three times a day)"
 MIN_INTERVAL = 1.25
 TIMEOUT = 20
+WHOLE_ANSWER = 60           # seconds; a server that sends one byte now and then must not hold up the run
 MAX_BYTES = 5_000_000
 MAX_FAILS_IN_A_ROW = 4
 SLUG = re.compile(r"[a-z0-9-]+")
@@ -37,12 +38,23 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def read_answer(response, limit: int, seconds: float) -> bytes:
+    """The whole body, but not more than `limit` bytes and not longer than about `seconds`."""
+    end = time.monotonic() + seconds
+    body = bytearray()
+    while part := response.read1(65536):
+        body += part
+        if len(body) > limit:
+            raise ValueError("answer too large")
+        if time.monotonic() > end:
+            raise TimeoutError("answer too slow")
+    return bytes(body)
+
+
 def _http_get(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     with urllib.request.build_opener(_NoRedirect).open(request, timeout=TIMEOUT) as response:
-        body = response.read(MAX_BYTES + 1)
-        if len(body) > MAX_BYTES:
-            raise ValueError("answer too large")
+        body = read_answer(response, MAX_BYTES, WHOLE_ANSWER)
         if "json" not in response.headers.get("Content-Type", ""):
             raise Blocked("answer is not JSON")
         return body

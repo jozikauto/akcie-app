@@ -55,7 +55,7 @@ _HEAD = re.compile(
     rf"(?P<eq>=)?\s*(?P<rest>(?:(?:od|do|-|/|{_TAG}:|{NUM}|€)\s*)+(?:/?PP)?)", re.I)
 _PER = re.compile(rf"(?P<num>{NUM})\s*€\s*/\s*(?:1\s*)?(?P<unit>kg|l|ks)\b", re.I)
 _CARD_WORDS = re.compile(
-    r"\bs kart(?:ou|ami)\b|lidl plus|kaufland card|\bbilla (?:card|bonus|kart)|bonus club|"
+    r"\bs kart(?:ou|ami)\b|\bs clubcard\b|lidl plus|kaufland card|\bbilla (?:card|bonus|kart)|bonus club|"
     r"(?:nakupn|vernostn|klubov|zakaznick)\w* kart|\bpre clenov\b|\bclensk\w+ cen|\bs aplikaciou\b")
 _COUPON_WORDS = re.compile(r"\bkupon")
 
@@ -280,7 +280,12 @@ def read(name: str, description: str, unit: str, price: float, source_price: flo
         if near_special and near_normal and abs(gap(best_special) - gap(best_normal)) > .004:
             near_special = gap(best_special) < gap(best_normal)
             near_normal = not near_special
-        if near_special == near_normal:
+        # "1 kg · S kupónom: 1 kg = 0,99" at 1,19 €: the coupon price is a lower one, so this one needs no coupon.
+        dearer = not normal and sizes and not near_special and all(
+            q.per == s.per and 1.02 < price / q.amount / s.value < 2 for s in special for q in sizes)
+        if dearer:
+            pass
+        elif near_special == near_normal:
             result.problem = "unclear-condition"
         elif near_special:
             result.card, result.coupon = best_special.tag == "card", best_special.tag == "coupon"

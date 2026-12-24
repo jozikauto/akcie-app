@@ -1,6 +1,6 @@
 // Turns an offer into sentences that a Slovak voice reads naturally.
 import { MONTHS, dayParts, genitiveWeekday } from './dates.js';
-import { CARD_MINIMUM, CARD_UNKNOWN, COOP_NOTE, STATE_SOURCE, brandAndSize, conditions, dayStatus, plural } from './format.js';
+import { CARD_MINIMUM, COOP_NOTE, brandAndSize, conditions, dayStatus, plural } from './format.js';
 
 const SMALL = ['nula', 'jeden', 'dva', 'tri', 'štyri', 'päť', 'šesť', 'sedem', 'osem', 'deväť', 'desať',
   'jedenásť', 'dvanásť', 'trinásť', 'štrnásť', 'pätnásť', 'šestnásť', 'sedemnásť', 'osemnásť', 'devätnásť'];
@@ -92,7 +92,6 @@ export function offerSentences(offer, { today, cards, shopName }) {
     say(`${title}. Naposledy to bolo ${priceWords(offer.history.previousPrice)}`);
   }
   if (offer.conditions.card && CARD_MINIMUM[offer.shop]) say(CARD_MINIMUM[offer.shop].replace('20\u00a0€', 'dvadsať eur'));
-  if (offer.source === STATE_SOURCE) say(CARD_UNKNOWN);
   if (offer.shop === 'coop') say(COOP_NOTE);
   return out;
 }

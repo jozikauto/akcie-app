@@ -1,10 +1,10 @@
 // Home, category, best offers, favourites, search and one offer.
 import { SHOPS, shopName } from './data.js';
 import {
-  CARD_MINIMUM, CARD_UNKNOWN, COOP_NOTE, STATE_SOURCE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
+  CARD_MINIMUM, COOP_NOTE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { addOffer, hasOffer } from './list.js';
-import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay } from './rank.js';
+import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
 import { namedFood, search } from './search.js';
 import { offerSentences } from './speech-text.js';
@@ -114,15 +114,21 @@ export function favourites(ctx) {
 }
 
 export function best(ctx) {
-  const offers = bestToday(ctx.data.offers, ctx.settings, ctx.today);
+  const { data, memory, settings, today } = ctx;
+  const results = h('div', null);
+  function show() {
+    const offers = bestToday(data.offers.filter((offer) => inPeriod(offer, memory.period, today)), settings, today);
+    results.replaceChildren(offers.length > 0
+      ? longRows(offers, { ...rowOptions(ctx), showOld: true }, memory, 'best')
+      : h('p', { role: 'status' }, NOTHING_IN_PERIOD));
+  }
+  show();
   return {
     title: 'Najlepšie akcie dnes',
     content: [
-      h('p', null, offers.length > 0
-        ? 'Najväčšie zľavy z pôvodnej ceny vo vašich obchodoch. Z každej potraviny jedna ponuka.'
-        : 'Dnes sme vo vašich obchodoch nenašli žiadnu zľavu z pôvodnej ceny.'),
-      offers.length > 0
-        && longRows(offers, { ...rowOptions(ctx), showOld: true }, ctx.memory, 'best'),
+      h('p', null, 'Najväčšie zľavy z pôvodnej ceny vo vašich obchodoch. Z každej potraviny jedna ponuka.'),
+      periodField(memory, show),
+      results,
     ],
   };
 }
@@ -131,6 +137,29 @@ const RANKINGS = [
   ['kg', 'Cena za kilogram'], ['l', 'Cena za liter'], ['ks', 'Cena za kus'],
   ['none', 'Bez jednotkovej ceny'], ['future', 'Začne platiť neskôr'],
 ];
+
+function forgetRows(memory) {
+  for (const [key] of RANKINGS) {
+    delete memory[key];
+    delete memory[`x-${key}`];
+  }
+  delete memory.best;
+}
+
+/** A labelled list of choices, the same everywhere. */
+const selectField = (id, label, options, chosen, onchange) => h('div', { class: 'field' },
+  h('label', { for: id }, label),
+  h('div', { class: 'select' },
+    h('select', { id, onchange: (event) => onchange(event.target.value) },
+      options.map((option) => h('option', { value: option.id, selected: option.id === chosen }, option.name))),
+    icon('more')));
+
+const periodField = (memory, show) => selectField('period', 'Ktoré ponuky', PERIODS, memory.period ?? 'vsetky', (value) => {
+  forgetRows(memory);
+  memory.period = value;
+  show();
+});
+const NOTHING_IN_PERIOD = 'Takéto ponuky tu teraz nie sú. Vyberte „Všetky ponuky“.';
 
 /** Separate headed rankings used by the category and the search. */
 function rankings(offers, ctx, others = false) {
@@ -158,23 +187,16 @@ export function category(ctx) {
 
   function show() {
     const wanted = foods.some((food) => food.id === memory.food) ? memory.food : null;
-    const { blocks } = rankings(wanted ? mine.filter((o) => o.foods.includes(wanted)) : mine, ctx);
-    results.replaceChildren(...blocks);
+    const { blocks } = rankings(mine.filter((offer) => (!wanted || offer.foods.includes(wanted))
+      && inPeriod(offer, memory.period, ctx.today)), ctx);
+    results.replaceChildren(...(blocks.length > 0 ? blocks : [h('p', { role: 'status' }, NOTHING_IN_PERIOD)]));
   }
-  const select = foods.length > 1 && h('div', { class: 'field' },
-    h('label', { for: 'food' }, 'Ktorá potravina'),
-    h('div', { class: 'select' },
-      h('select', {
-        id: 'food',
-        onchange: (event) => {
-          for (const key of Object.keys(memory)) delete memory[key];
-          memory.food = event.target.value;
-          show();
-        },
-      },
-      h('option', { value: '' }, 'Všetky potraviny'),
-      foods.map((food) => h('option', { value: food.id, selected: food.id === memory.food }, food.name))),
-      icon('more')));
+  const select = foods.length > 1 && selectField('food', 'Ktorá potravina',
+    [{ id: '', name: 'Všetky potraviny' }, ...foods], memory.food ?? '', (value) => {
+      forgetRows(memory);
+      memory.food = value;
+      show();
+    });
   show();
   return {
     title: group.name,
@@ -183,7 +205,7 @@ export function category(ctx) {
       : [
         settings.shops.length < SHOPS.length
           && h('p', null, `Vaše obchody: ${settings.shops.map(shopName).join(', ')}.`),
-        select, results],
+        select, periodField(memory, show), results],
   };
 }
 
@@ -205,7 +227,8 @@ export function searching(ctx) {
       results.replaceChildren();
       return;
     }
-    const hits = search(data.index, query).filter((offer) => memory.shops.includes(offer.shop));
+    const hits = search(data.index, query).filter((offer) => memory.shops.includes(offer.shop)
+      && inPeriod(offer, memory.period, ctx.today));
     const food = namedFood(data.foods, query);
     const wanted = food ? hits.filter((offer) => offer.foods.includes(food.id)) : [];
     const { blocks, count } = wanted.length > 0 ? rankings(wanted, ctx) : rankings(hits, ctx);
@@ -214,7 +237,7 @@ export function searching(ctx) {
     const total = count + others.count;
     status.textContent = total > 0
       ? `${foundText(total)}.`
-      : 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.';
+      : (memory.period ?? 'vsetky') === 'vsetky' ? 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.' : NOTHING_IN_PERIOD;
     results.replaceChildren(...blocks, ...others.blocks);
   }
   /** His favourite foods, or the most usual ones, so the page is never empty. */
@@ -230,10 +253,7 @@ export function searching(ctx) {
       })));
   }
   function restart() {
-    for (const [key] of RANKINGS) {
-      delete memory[key];
-      delete memory[`x-${key}`];
-    }
+    forgetRows(memory);
     show();
   }
   const input = h('input', {
@@ -279,7 +299,7 @@ export function searching(ctx) {
       },
     }))));
   show();
-  return { title: 'Hľadať', content: [form, filter, status, results] };
+  return { title: 'Hľadať', content: [form, filter, periodField(memory, show), status, results] };
 }
 
 function addBlock(offer, ctx) {
@@ -334,7 +354,6 @@ export function offerPage(ctx) {
         conditions(offer, settings.cards, shop).map((c) => h('li', null, fact(c.icon, c.text, true))),
         past && h('li', null, fact(past.icon, [h('strong', null, past.title), h('br'), past.detail])),
         offer.conditions.card && CARD_MINIMUM[offer.shop] && h('li', null, fact('info', CARD_MINIMUM[offer.shop])),
-        offer.source === STATE_SOURCE && h('li', null, fact('info', CARD_UNKNOWN)),
         offer.shop === 'coop' && h('li', null, fact('info', COOP_NOTE))),
       status !== 'expired' && addBlock(offer, ctx),
       h('div', { class: 'stack' },

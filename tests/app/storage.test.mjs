@@ -21,7 +21,7 @@ test('damaged settings become usable ones', () => {
     assert.deepEqual(loadSettings(createStorage(() => fakeStorage({ 'akcie.nastavenia': raw }))), clean);
   }
   assert.deepEqual(
-    normalise({ done: 'yes', name: 7, shops: ['terno'], cards: 'fresh', foods: [1, '<b>', 'maslo', 'maslo'], textSize: 'x' }),
+    normalise({ done: 'yes', name: 7, shops: ['neznamy'], cards: 'fresh', foods: [1, '<b>', 'maslo', 'maslo'], textSize: 'x' }),
     { ...clean, foods: ['maslo'] },
   );
   assert.equal(normalise({ name: 'x'.repeat(200) }).name.length, 40);

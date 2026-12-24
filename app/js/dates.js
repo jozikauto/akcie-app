@@ -85,3 +85,9 @@ export function testOptions({ hostname, search }) {
     local: true,
   };
 }
+
+/** Monday and Sunday of the week that holds this day. */
+export function weekOf(day) {
+  const sinceMonday = (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7;
+  return { monday: addDays(day, -sinceMonday), sunday: addDays(day, 6 - sinceMonday) };
+}

@@ -11,7 +11,8 @@ DATA = ROOT / "collector" / "data"
 APP_JSON = ROOT / "app" / "data" / "offers.json"
 
 SHOPS = {"lidl": "Lidl", "kaufland": "Kaufland", "billa": "Billa", "coop": "COOP Jednota", "fresh": "Fresh"}
-ALL_SHOPS = {**SHOPS, "tesco": "Tesco"}     # Tesco comes only from the second source, so the guard does not wait for it
+# Shown too, but not watched by the guard: smaller, or partly from the second source.
+ALL_SHOPS = {**SHOPS, "tesco": "Tesco", "milk-agro": "Milk-Agro"}
 GROUPS = {
     "ovocie-zelenina": "Ovocie a zelenina", "maso-udeniny": "Mäso a údeniny",
     "mliecne-vajcia": "Mliečne výrobky a vajcia", "pecivo": "Pečivo",

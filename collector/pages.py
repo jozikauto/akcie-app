@@ -17,7 +17,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from .sources.kdejeakcia import MIN_INTERVAL, TIMEOUT, USER_AGENT, Blocked, _NoRedirect
+from .sources.kdejeakcia import MIN_INTERVAL, TIMEOUT, USER_AGENT, Blocked, _NoRedirect, read_answer
 from .util import atomic_write_bytes
 
 log = logging.getLogger("collector")
@@ -88,17 +88,9 @@ def image_kind(body: bytes) -> str | None:
 
 
 def _http_get(url: str, limit: int, seconds: float) -> bytes:
-    end = time.monotonic() + seconds
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.build_opener(_NoRedirect).open(request, timeout=min(TIMEOUT, max(1, seconds))) as response:
-        body = b""
-        while part := response.read(65536):
-            body += part
-            if len(body) > limit:
-                raise ValueError("answer too large")
-            if time.monotonic() > end:
-                raise TimeoutError("answer too slow")
-        return body
+        return read_answer(response, limit, seconds)
 
 
 class Pages:

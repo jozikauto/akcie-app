@@ -6,7 +6,7 @@ F = [("jablka","Jablká","ovocie-zelenina"),("banany","Banány","ovocie-zelenina
 ("muka","Múka","trvanlive"),("cukor","Cukor","trvanlive"),("mineralna-voda","Minerálna voda","napoje"),("kava","Káva","napoje"),("cokolada","Čokoláda","ostatne")]
 G = [("ovocie-zelenina","Ovocie a zelenina"),("maso-udeniny","Mäso a údeniny"),("mliecne-vajcia","Mliečne výrobky a vajcia"),
 ("pecivo","Pečivo"),("trvanlive","Trvanlivé potraviny"),("napoje","Nápoje"),("ostatne","Ostatné")]
-S = [("lidl","Lidl"),("kaufland","Kaufland"),("billa","Billa"),("coop","COOP Jednota"),("fresh","Fresh"),("tesco","Tesco")]
+S = [("lidl","Lidl"),("kaufland","Kaufland"),("billa","Billa"),("coop","COOP Jednota"),("fresh","Fresh"),("tesco","Tesco"),("milk-agro","Milk-Agro")]
 offers = []
 def o(shop,name,food,price,size,up=None,per=None,brand=None,old=None,frm="2026-12-21",to="2026-12-31",card=False,coupon=False,mn=None,hist=None,calc=False,leaf=True,foods=None):
     fs = foods or [food]
@@ -15,7 +15,7 @@ def o(shop,name,food,price,size,up=None,per=None,brand=None,old=None,frm="2026-1
       unitPrice={"price":up,"per":per} if up else None,unitPriceSource=("calculated" if calc else "source") if up else None,
       validFrom=frm,validTo=to,conditions=dict(card=card,coupon=coupon,minPieces=mn),history=hist,
       leafletUrl=f"https://kdejeakcia.sk/obchod/{shop}" if leaf else None,
-      picture=None,source="kdejeakcia.sk",someStores=False))
+      picture=None,source="kdejeakcia.sk",someStores=False,conditionsSure=True))
 H=lambda d,p:{"direction":d,"previousPrice":p,"previousValidTo":"2026-12-06"}
 o("lidl","Maslo","maslo",1.05,"250 g",4.2,"kg","Ukážka",1.39,hist=H("lower",1.29))
 o("kaufland","Maslo 82 %","maslo",.89,"200 g",4.45,"kg",old=1.89,calc=True,to="2026-12-24")

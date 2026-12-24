@@ -13,13 +13,13 @@ User's answer: static HTML, CSS and JavaScript (installable PWA, no framework, n
 One older person in Slovakia, on a Samsung Galaxy A56 with Chrome, planning food shopping at home or standing in a shop. A younger relative does the first setup on the phone. The relative also checks data quality on a PC.
 
 ## Product Purpose
-Show the best current grocery offers from Lidl, Kaufland, Billa, COOP Jednota and Fresh, so he can decide where to buy what. Success: he finds a good price for a favourite food alone, without help and without fear of pressing something wrong.
+Show the best current grocery offers from Lidl, Kaufland, Billa, COOP Jednota, Fresh, Tesco and Milk-Agro, so he can decide where to buy what. Success: he finds a good price for a favourite food alone, without help and without fear of pressing something wrong.
 
 ## Positioning
 Ranks by real unit price, never mixes kg, litres and pieces, and never calls an offer best for him if it needs a card he does not have.
 
 ## Operating Context
-Used daily or weekly, often offline inside a shop. Offers come from printed leaflets, processed by kdejeakcia.sk. Shopping list is used in the shop with one hand.
+Used daily or weekly, often offline inside a shop. Offers come from printed leaflets, processed by kdejeakcia.sk; cenyslovensko.sk adds more. Shopping list is used in the shop with one hand.
 
 ## Capabilities and Constraints
 - Home, category, offer, search, shopping list, settings, first setup.

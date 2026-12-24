@@ -22,11 +22,13 @@ test('tip of the day: no conditions, a real old price, favourites first', () => 
   assert.equal(tipOfDay([plain, liked, card], settings, TODAY).id, 'b');
   assert.equal(tipOfDay([plain, card], settings, TODAY).id, 'a');
   assert.equal(tipOfDay([offer({ originalPrice: null })], settings, TODAY), null);
+  assert.equal(tipOfDay([offer({ price: 1, originalPrice: 4, conditionsSure: false })], settings, TODAY), null);
 });
 
 test('hidden conditions are said aloud too', () => {
   const said = (change) => offerSentences(offer(change), { today: TODAY, cards: [], shopName: 'Kaufland' }).join(' ');
   assert.match(said({ shop: 'kaufland', conditions: { card: true } }), /nad dvadsať eur/);
   assert.doesNotMatch(said({ shop: 'kaufland' }), /dvadsať eur/);
-  assert.match(said({ source: 'cenyslovensko.sk' }), /neuvádza, či treba kartu/);
+  assert.match(said({ conditionsSure: false }), /Overte v letáku, či netreba kartu/);
+  assert.doesNotMatch(said({}), /Overte/);
 });

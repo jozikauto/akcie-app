@@ -54,7 +54,7 @@ SCHEMA = {
 def read_keys(env_file: Path, environ=os.environ) -> dict:
     keys = {}
     if Path(env_file).exists():
-        for line in Path(env_file).read_text("utf-8").splitlines():
+        for line in Path(env_file).read_text("utf-8-sig", "replace").splitlines():
             name, sign, value = line.strip().partition("=")
             if sign and name.strip() in ("GEMINI_API_KEY", "GROQ_API_KEY"):
                 keys[name.strip()] = value.strip().strip("\"'")
@@ -127,7 +127,7 @@ class Helper:
             except Exception as error:      # network, limits, odd answers: the backup may try, else go on without
                 code = getattr(error, "code", None)
                 log.warning("AI %s did not help: %s %s", model, type(error).__name__, code or "")
-                if code == BUSY and patient:
+                if code == BUSY and patient and used < MAX_REQUESTS:
                     patient = False
                     self.sleep(BUSY_WAIT)
                     continue

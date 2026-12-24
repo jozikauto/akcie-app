@@ -1,5 +1,6 @@
 // Which offers are best. Kilograms, litres and pieces never meet in one ranking.
 import { dayStatus } from './format.js';
+import { weekOf } from './dates.js';
 
 export const UNITS = ['kg', 'l', 'ks'];
 const collator = new Intl.Collator('sk');
@@ -95,8 +96,22 @@ export const saving = (offer) => (offer.originalPrice ? offer.originalPrice - of
 
 /** One offer to open the day with: another one each day, his favourite foods first. */
 export function tipOfDay(offers, settings, today) {
-  const good = bestToday(offers, settings, today).filter((offer) => saving(offer) > 0 && !hasConditions(offer) && !offer.someStores);
+  const good = bestToday(offers, settings, today).filter((offer) => saving(offer) > 0 && !hasConditions(offer) && !offer.someStores && offer.conditionsSure);
   const liked = good.filter((offer) => offer.foods.some((food) => settings.foods.includes(food)));
   const pool = (liked.length > 0 ? liked : good).slice(0, 7);
   return pool.length > 0 ? pool[Math.floor(Date.parse(today) / 86400000) % pool.length] : null;
+}
+
+/** Which offers he wants to see. The week runs from Monday to Sunday. */
+export const PERIODS = [
+  { id: 'vsetky', name: 'Všetky ponuky' },
+  { id: 'nove', name: 'Nové tento týždeň' },
+  { id: 'nedela', name: 'Platia do konca týždňa' },
+];
+
+export function inPeriod(offer, period, today) {
+  const { monday, sunday } = weekOf(today);
+  if (period === 'nove') return offer.validFrom >= monday && offer.validFrom <= sunday && offer.validTo >= today;
+  if (period === 'nedela') return offer.validFrom <= today && offer.validTo >= sunday;
+  return true;
 }

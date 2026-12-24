@@ -16,7 +16,7 @@ The user asked for a modern phone app (like Bolt, Instagram, Airbnb) that is nic
 
 ## Every page
 Top band: `Späť` (not on home) and the page title (h1). At the bottom a fixed bar: `Domov`, `Hľadať`, `Zoznam` (with the number of things still to buy), icon and word, at least 64 px high. After scrolling down, the button `Hore` goes back up. With very large letters or a very low window the bar is not fixed, so it never covers the text.
-Bottom of every page, as normal text: last update, "Ceny sú informatívne. Platí cena v predajni.", "Zdroj: kdejeakcia.sk" (link). Older than 2 days: clear warning at the TOP. Sample data: warning at the top.
+Bottom of every page, as normal text: last update, "Ceny sú informatívne. Platí cena v predajni.", the sources (links). Older than 2 days: clear warning at the TOP. Sample data: warning at the top.
 Offline: a calm line at the top "Nie ste pripojený na internet. Zobrazujeme posledné uložené ceny." Avoid gendered forms where possible: prefer "Telefón nie je pripojený na internet."
 
 ## Screens (hash routes, browser Back works)
@@ -29,6 +29,8 @@ Offline: a calm line at the top "Nie ste pripojený na internet. Zobrazujeme pos
 7. **Prvé nastavenie** `#/uvod`: name (optional), shops, cards, favourite foods, text size with live preview. One question per step.
 
 ## "Best for him"
+Category, search and best offers have a list "Ktoré ponuky": all, new this week (Monday to Sunday), valid until the end of the week. When `conditionsSure` is false, the offer says "Overte v letáku, či netreba kartu".
+
 Leave out of best lists: expired, future, shops he does not use, and offers with a card he does not have. In category and search, card offers he cannot use come after the usable ones, with the words "Potrebná karta, ktorú nemáte". A coupon offer or several pieces is allowed but must say so; for "Najlepšie akcie dnes" prefer offers without conditions.
 "Najlepšie akcie dnes" ranks by discount from the shop's own old price, at most one offer per food, never by comparing kg with litres.
 
