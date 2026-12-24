@@ -38,6 +38,7 @@ class Offer:
     coupon: bool
     min_pieces: int | None
     leaflet_url: str | None
+    about: str | None = None    # what the description says about the kind; only for filters and search
 
 
 @dataclass
@@ -145,6 +146,20 @@ _VAGUE = re.compile(r"\b(?:rôzne druhy|vybrané druhy|viac druhov|(?:\d|dva|tri
                     r"tradičná kvalita|dobrá cena|pultový predaj|do vypredania zásob|najnižšia cena[^·]*)\b\*?", re.I)
 _SIZE_TEXT = re.compile(r"\(?(?:pevný podiel )?(?:\bod \d+(?:[.,]\d+)?\s*(?:g|ml) do |\bod |\bcca )?(?:\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:-|/|do)?\s*(?:\d+(?:[.,]\d+)?)?\s*"
                         r"(?:kg|g|ml|l|ks|kusov|bal\.?)(?:\b|(?=\s|$))\)?", re.I)
+
+
+_NOT_KIND = re.compile(r"€|\bcena|kupon|clubcard|zaloh|zlav|pochadza|vyroben|podiel|foto|zasob|kupte|zaplat|kvalita|vyhodn|akci|\blp\b")
+
+
+def about(description: str) -> str | None:
+    """The part of the description that says which kind it is ('plnotučné 3,5 %'): no prices, sizes or slogans."""
+    text = re.split(r"(?:v akciovej |v )ponuke aj", stated_prices(description)[1], flags=re.I)[0]
+    parts = []
+    for part in text.split(" · "):
+        part = re.sub(r"\s+", " ", _SIZE_TEXT.sub(" ", _VAGUE.sub(" ", part))).strip(" ,.·-+*()")
+        if re.search(r"[^\W\d]{2}|%", part) and not _NOT_KIND.search(fold(part)):
+            parts.append(part)
+    return " · ".join(parts)[:160].strip(" ·,") or None
 
 
 def display_name(name: str, brand: str | None, description: str, food_ids: list, foods: config.Foods) -> str | None:
@@ -272,7 +287,8 @@ def check(item: Item, today: date, foods: config.Foods, ask_ai=None) -> Offer | 
     flags = f"{int(seen.card)}{int(seen.coupon)}{seen.min_pieces or 0}"
     return Offer(offer_id(item.shop, key, item.price, item.valid_from, item.valid_to, flags), item.shop, name,
                  item.brand, seen.size, key, found, item.price, original, discount, seen.unit_price, seen.per,
-                 seen.unit_source, item.valid_from, item.valid_to, seen.card, seen.coupon, seen.min_pieces, item.url)
+                 seen.unit_source, item.valid_from, item.valid_to, seen.card, seen.coupon, seen.min_pieces, item.url,
+                 about(item.description))
 
 
 # ---------------------------------------------------------------- all items
@@ -299,6 +315,8 @@ def merge(offers: list, foods: config.Foods) -> list:
                 for name in ("original_price", "discount_pct", "leaflet_url", "brand"):
                     if getattr(kept, name) is None:
                         setattr(kept, name, getattr(offer, name))
+                if offer.about and offer.about not in (kept.about or ""):
+                    kept.about = f"{kept.about} · {offer.about}" if kept.about else offer.about
                 if kept.unit_price is None or (kept.unit_per == offer.unit_per and offer.unit_price > kept.unit_price):
                     kept.unit_price, kept.unit_per, kept.unit_source = offer.unit_price, offer.unit_per, offer.unit_source
                 break

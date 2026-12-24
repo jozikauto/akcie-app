@@ -264,7 +264,7 @@ def _offer(record: dict, shop: str, rows: list, today: date, groups: dict) -> tu
         "unitPrice": {"price": min(near, key=lambda s: (abs(s - each), s)), "per": per} if near else None,
         "unitPriceSource": "source" if near else None,
         "validFrom": start, "validTo": end, "conditions": {"card": False, "coupon": False, "minPieces": None},
-        "history": None, "leafletUrl": None, "picture": None}
+        "history": None, "leafletUrl": None, "picture": None, "about": plain if plain != name else None}
 
 
 def offers(records: list, today: date, groups: dict) -> list:

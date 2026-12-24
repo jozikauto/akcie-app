@@ -21,9 +21,9 @@ Offline: a calm line at the top "Nie ste pripojený na internet. Zobrazujeme pos
 
 ## Screens (hash routes, browser Back works)
 1. **Domov** `#/`: green top with the greeting, number of offers and the search bar; "Tip na dnes" (one offer without conditions, another each day, his favourite foods first); "Moje obľúbené" (4 cards, then `Všetky obľúbené`); 7 picture tiles of food groups; "Najlepšie akcie dnes" (4 cards, then more); at the very end `Nastavenia`.
-2. **Kategória** `#/kategoria/<id>`: food filter if useful, then the 10 best offers by unit price. Separate headed rankings for kg, litre, piece, and last "Bez jednotkovej ceny". `Zobraziť viac`.
+2. **Kategória** `#/kategoria/<id>`: food filter if useful, after choosing a food also the filter `Aký druh` (milk 1,5 %, meat without bone; only kinds that are on offer, never guessed, the rest is `Iné a neuvedené`), then the 10 best offers by unit price. Separate headed rankings for kg, litre, piece, and last "Bez jednotkovej ceny". `Zobraziť viac`.
 3. **Ponuka** `#/ponuka/<id>`: shop label, name, size, huge price plate, unit price, old price, valid until, conditions, history sentence, COOP region note, main button `Pridať do zoznamu`, then `Prečítať nahlas`, `Pozrieť leták`.
-4. **Hľadať** `#/hladat`: one large field, results as he types plus a `Hľadať` button, no accents needed, shop filter as big toggle buttons with tick.
+4. **Hľadať** `#/hladat`: one large field, results as he types plus a `Hľadať` button, no accents needed, shop filter as big toggle buttons with tick. When he typed the name of a food, also the filter `Aký druh`.
 5. **Zoznam** `#/zoznam`: at the top how much is left to buy and the saving against the shops' own old prices (one piece of each item, only valid offers); grouped by shop, 56 px tick boxes, own typed item possible, `Odstrániť`, then `Vrátiť späť` stays on the page until the next deletion or until he leaves. Expired items say so in words.
 6. **Nastavenia** `#/nastavenia`: first a page that explains and a button `Zmeniť nastavenia`; changes only after that. Also `Vymazať všetky moje údaje` with an on-page second step.
 7. **Prvé nastavenie** `#/uvod`: name (optional), shops, cards, favourite foods, text size with live preview. One question per step.

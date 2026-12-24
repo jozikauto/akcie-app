@@ -3,6 +3,7 @@ import { SHOPS, shopName } from './data.js';
 import {
   CARD_MINIMUM, COOP_NOTE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
+import { kindChoices, kindsOf } from './kinds.js';
 import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
@@ -159,6 +160,27 @@ const periodField = (memory, show) => selectField('period', 'Ktoré ponuky', PER
   memory.period = value;
   show();
 });
+/**
+ * The second choice after the food: milk 1,5 % or 3,5 %, meat without bone. Nothing when all its offers are alike.
+ * Another food forgets the kind.
+ */
+function kindField(offers, foodId, memory, show) {
+  if (memory.kindOf !== foodId) {
+    memory.kindOf = foodId;
+    memory.kind = '';
+  }
+  const kinds = kindChoices(offers, foodId);
+  if (!kinds.some((kind) => kind.id === memory.kind)) memory.kind = '';
+  return kinds.length > 0 && selectField('kind', 'Aký druh',
+    [{ id: '', name: 'Všetky druhy' }, ...kinds], memory.kind, (value) => {
+      forgetRows(memory);
+      memory.kind = value;
+      show();
+    });
+}
+const ofKind = (offers, foodId, kind) => (kind ? offers.filter((offer) => kindsOf(offer, foodId).includes(kind)) : offers);
+const fill = (box, node) => box.replaceChildren(...(node ? [node] : []));
+
 const NOTHING_IN_PERIOD = 'Takéto ponuky tu teraz nie sú. Vyberte „Všetky ponuky“.';
 
 /** Separate headed rankings used by the category and the search. */
@@ -184,19 +206,29 @@ export function category(ctx) {
   const foods = data.foods.filter((food) => food.group === group.id && present.has(food.id))
     .sort((a, b) => a.name.localeCompare(b.name, 'sk'));
   const results = h('div', null);
+  const kinds = h('div', { class: 'kinds' });
+  // A group with one food needs no choice of food, but its kinds are still useful.
+  const wantedFood = () => (foods.length === 1 ? foods[0].id : foods.find((food) => food.id === memory.food)?.id ?? null);
+  const ofFood = () => {
+    const wanted = wantedFood();
+    return wanted ? mine.filter((offer) => offer.foods.includes(wanted)) : mine;
+  };
+  const showKinds = () => fill(kinds, wantedFood() && kindField(ofFood(), wantedFood(), memory, show));
 
   function show() {
-    const wanted = foods.some((food) => food.id === memory.food) ? memory.food : null;
-    const { blocks } = rankings(mine.filter((offer) => (!wanted || offer.foods.includes(wanted))
-      && inPeriod(offer, memory.period, ctx.today)), ctx);
+    const { blocks } = rankings(ofKind(ofFood(), wantedFood(), memory.kind)
+      .filter((offer) => inPeriod(offer, memory.period, ctx.today)), ctx);
     results.replaceChildren(...(blocks.length > 0 ? blocks : [h('p', { role: 'status' }, NOTHING_IN_PERIOD)]));
   }
   const select = foods.length > 1 && selectField('food', 'Ktorá potravina',
     [{ id: '', name: 'Všetky potraviny' }, ...foods], memory.food ?? '', (value) => {
       forgetRows(memory);
       memory.food = value;
+      memory.kind = '';
+      showKinds();
       show();
     });
+  showKinds();
   show();
   return {
     title: group.name,
@@ -205,7 +237,7 @@ export function category(ctx) {
       : [
         settings.shops.length < SHOPS.length
           && h('p', null, `Vaše obchody: ${settings.shops.map(shopName).join(', ')}.`),
-        select, periodField(memory, show), results],
+        select, kinds, periodField(memory, show), results],
   };
 }
 
@@ -213,26 +245,41 @@ export function searching(ctx) {
   const { data, memory, settings } = ctx;
   memory.shops ??= [...settings.shops];
   const results = h('div', null);
+  const kinds = h('div', { class: 'kinds' });
   const status = h('p', { class: 'found', role: 'status', id: 'found', tabindex: '-1' });
 
   function show() {
     const query = memory.query ?? '';
+    const food = namedFood(data.foods, query);
     if (!query.trim()) {
       status.textContent = 'Napíšte názov potraviny alebo stlačte jednu z týchto:';
+      delete kinds.dataset.key;
+      fill(kinds, null);
       results.replaceChildren(suggestions());
       return;
     }
     if (memory.shops.length === 0) {
+      delete kinds.dataset.key;
+      fill(kinds, null);
       status.textContent = 'Vyberte aspoň jeden obchod.';
       results.replaceChildren();
       return;
     }
-    const hits = search(data.index, query).filter((offer) => memory.shops.includes(offer.shop)
-      && inPeriod(offer, memory.period, ctx.today));
-    const food = namedFood(data.foods, query);
-    const wanted = food ? hits.filter((offer) => offer.foods.includes(food.id)) : [];
-    const { blocks, count } = wanted.length > 0 ? rankings(wanted, ctx) : rankings(hits, ctx);
-    const others = wanted.length > 0
+    const found = search(data.index, query).filter((offer) => offer.validTo >= ctx.today && memory.shops.includes(offer.shop));
+    const all = food ? found.filter((offer) => offer.foods.includes(food.id)) : [];
+    // The open list of kinds stays as it is while he only changes the kind or the week.
+    const key = `${query} ${memory.shops}`;
+    if (kinds.dataset.key !== key) {
+      kinds.dataset.key = key;
+      fill(kinds, food && kindField(all, food.id, memory, show));
+    }
+    const now = (offers) => offers.filter((offer) => inPeriod(offer, memory.period, ctx.today));
+    const chosen = Boolean(food && memory.kind);
+    const wanted = now(ofKind(all, food?.id, chosen ? memory.kind : ''));
+    const hits = now(found);
+    const { blocks, count } = wanted.length > 0 || chosen ? rankings(wanted, ctx) : rankings(hits, ctx);
+    // After choosing a kind he wants only that kind, so nothing else is added below.
+    const others = wanted.length > 0 && !chosen
       ? rankings(hits.filter((offer) => !wanted.includes(offer)), ctx, true) : { blocks: [], count: 0 };
     const total = count + others.count;
     status.textContent = total > 0
@@ -299,7 +346,7 @@ export function searching(ctx) {
       },
     }))));
   show();
-  return { title: 'Hľadať', content: [form, filter, periodField(memory, show), status, results] };
+  return { title: 'Hľadať', content: [form, filter, kinds, periodField(memory, show), status, results] };
 }
 
 function addBlock(offer, ctx) {

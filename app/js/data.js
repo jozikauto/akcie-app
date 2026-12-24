@@ -1,6 +1,7 @@
 // Checks the downloaded file (contract/FORMAT.md, version 1) and prepares it for the screens.
 import { isDay } from './dates.js';
 import { safeLink } from './format.js';
+import { kindWords } from './kinds.js';
 import { buildIndex } from './search.js';
 
 export const SHOPS = [
@@ -74,6 +75,7 @@ export function cleanOffer(raw) {
     someStores: raw.someStores === true,
     conditionsSure: raw.conditionsSure === true,
     source: text(raw.source),
+    about: text(raw.about),
   };
 }
 
@@ -106,6 +108,6 @@ export function parseData(raw) {
     offers,
     offerById,
     foodById,
-    index: buildIndex(offers, foodById),
+    index: buildIndex(offers, foodById, kindWords),
   };
 }

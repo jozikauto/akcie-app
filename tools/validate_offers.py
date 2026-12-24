@@ -88,6 +88,7 @@ def offer_problems(o, foods):
     need(text(o.get("source")), "source")
     need(type(o.get("someStores")) is bool, "someStores")
     need(type(o.get("conditionsSure")) is bool, "conditionsSure")
+    need(o.get("about") is None or text(o["about"]), "about")
     need(picture_ok(o.get("picture")), "picture")  # files made before pictures existed do not have the key
     return bad
 

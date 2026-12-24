@@ -46,6 +46,14 @@ def _earlier_second(paths: Paths, day: str, foods) -> list:
         return []
 
 
+def _earlier_about(paths: Paths) -> dict:
+    """offer id -> what the source said about its kind, from the last good file."""
+    try:
+        return {o["id"]: o["about"] for o in json.loads(paths.app_json.read_text("utf-8"))["offers"] if o.get("about")}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
 def _second_offers(second, earlier: list, today, foods) -> list:
     """The second source is a bonus: whatever happens to it, the main prices are updated as usual."""
     if second is None:
@@ -60,17 +68,18 @@ def _second_offers(second, earlier: list, today, foods) -> list:
     return offers or earlier
 
 
-def _build(db, today, stamp: str, foods, second, paths: Paths) -> dict:
+def _build(db, today, stamp: str, foods, second, paths: Paths, good: list = ()) -> dict:
     """The data for the app. When offers of the second source break the format, the main offers go out without them."""
     earlier = _earlier_second(paths, today.isoformat(), foods)
     fresh = _second_offers(second, earlier, today, foods)
+    about = _earlier_about(paths) | {o.id: o.about for o in good}
     for extra in [fresh] if fresh is earlier else [fresh, earlier]:
         if extra:
             try:
-                return export.build(db, today, stamp, foods, extra)
+                return export.build(db, today, stamp, foods, extra, about)
             except Exception as error:
                 log.warning("%s: offers left out: %r", cenyslovensko.NAME, error)
-    return export.build(db, today, stamp, foods)
+    return export.build(db, today, stamp, foods, about=about)
 
 
 def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = None, post=ai._post, pages=None, second=None) -> int:
@@ -113,7 +122,7 @@ def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = 
 
         store.save_offers(db, good, today)
         store.save_run(db, day, stamp, "ok", None, counts)
-        data = _build(db, today, stamp, foods, second, paths)    # checked before anything is written
+        data = _build(db, today, stamp, foods, second, paths, good)    # checked before anything is written
         pictures.fill(data, paths.pictures, pages)
         everything = {"offers": data["offers"]}     # one-day offers that are over keep their picture, else it is made again
         look.apply(data, paths.app_json.parent.parent, db, keys.get("GEMINI_API_KEY"), day, post)

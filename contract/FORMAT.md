@@ -57,6 +57,7 @@ Group ids: `ovocie-zelenina`, `maso-udeniny`, `mliecne-vajcia`, `pecivo`, `trvan
 | `source` | string | name of the source this offer comes from, one of `sources` |
 | `someStores` | bool | true when the price holds only in a smaller part of the shops of the chain |
 | `conditionsSure` | bool | true when the text names a card or coupon, or the leaflet picture was checked for one. When false, the app asks the reader to check the leaflet |
+| `about` | string or null | words of the source about the kind (`plnotučné 3,5 %`), without prices and sizes. Never shown; the app uses it only for the filter `Aký druh` and the search. May be missing in older files |
 | `picture` | object or null | `{ "full": "data/pictures/<name>.webp", "thumb": "data/pictures/<name>-t.webp", "w": int, "h": int }`. Paths are relative to `app/`. `full` is the offer cut out of the leaflet page (longest side at most 720 px, `w` and `h` are its size). `thumb` is a square of 240 px that shows mainly the product itself, with as little leaflet text as possible. Null when there is no reliable cut-out. The app also works when a file is missing. |
 
 The export contains offers whose `validTo` is today or later, including future ones. The app checks dates again on the phone, because the phone may be offline for days.

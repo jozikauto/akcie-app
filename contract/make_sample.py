@@ -15,7 +15,7 @@ def o(shop,name,food,price,size,up=None,per=None,brand=None,old=None,frm="2026-1
       unitPrice={"price":up,"per":per} if up else None,unitPriceSource=("calculated" if calc else "source") if up else None,
       validFrom=frm,validTo=to,conditions=dict(card=card,coupon=coupon,minPieces=mn),history=hist,
       leafletUrl=f"https://kdejeakcia.sk/obchod/{shop}" if leaf else None,
-      picture=None,source="kdejeakcia.sk",someStores=False,conditionsSure=True))
+      picture=None,source="kdejeakcia.sk",someStores=False,conditionsSure=True,about=None))
 H=lambda d,p:{"direction":d,"previousPrice":p,"previousValidTo":"2026-12-06"}
 o("lidl","Maslo","maslo",1.05,"250 g",4.2,"kg","Ukážka",1.39,hist=H("lower",1.29))
 o("kaufland","Maslo 82 %","maslo",.89,"200 g",4.45,"kg",old=1.89,calc=True,to="2026-12-24")

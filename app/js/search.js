@@ -5,10 +5,11 @@ export function plain(text) {
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-export function buildIndex(offers, foodById) {
+/** `more` gives further words of an offer, such as its kind. */
+export function buildIndex(offers, foodById, more = () => '') {
   return offers.map((offer) => {
     const foods = offer.foods.map((id) => foodById.get(id)?.name ?? '').join(' ');
-    return { offer, text: ` ${plain(`${offer.name} ${offer.brand ?? ''} ${foods}`)}` };
+    return { offer, text: ` ${plain(`${offer.name} ${offer.brand ?? ''} ${foods} ${more(offer)}`)}` };
   });
 }
 

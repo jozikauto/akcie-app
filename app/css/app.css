@@ -255,6 +255,7 @@ section > .button, section > .stack { margin-top: 0.8rem; }
 
 /* Forms */
 .field { display: grid; gap: 0.6rem; }
+.kinds:empty { display: none; }
 label, legend { font-weight: 700; }
 legend { grid-column: 1 / -1; padding: 0; margin-bottom: 0.6rem; }
 input[type='text'], select {

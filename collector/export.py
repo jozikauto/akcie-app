@@ -30,8 +30,9 @@ def _without_repeats(offers: list, today: str) -> list:
     return sorted((o for _, o in best.values()), key=lambda o: o["id"])
 
 
-def build(db, today: date, last_update: str, foods: Foods, second: list = ()) -> dict:
-    """`second` holds ready offers of the second source. Only what the main source does not have is added."""
+def build(db, today: date, last_update: str, foods: Foods, second: list = (), about: dict | None = None) -> dict:
+    """`second` holds ready offers of the second source. Only what the main source does not have is added.
+    `about` holds the words of the source about the kind, by offer id. The database does not keep them."""
     day = today.isoformat()
     known = {f.id: f for f in foods}
     current = _without_repeats(store.rows(db, "current = 1 AND valid_to >= ?", (day,)), day)
@@ -52,8 +53,9 @@ def build(db, today: date, last_update: str, foods: Foods, second: list = ()) ->
             "validFrom": o["valid_from"], "validTo": o["valid_to"],
             "conditions": {"card": bool(o["card"]), "coupon": bool(o["coupon"]), "minPieces": o["min_pieces"]},
             "history": past[o["id"]], "leafletUrl": o["leaflet_url"], "picture": None,
-            "source": SOURCE["name"], "someStores": False, "conditionsSure": False})
-    added = [{k: o.get(k, False) if k == "conditionsSure" else o[k] for k in OFFER_KEYS} for o in cenyslovensko.only_new(list(second), offers) if o["validTo"] >= day]
+            "source": SOURCE["name"], "someStores": False, "conditionsSure": False, "about": (about or {}).get(o["id"])})
+    later = {"conditionsSure": False, "about": None}      # the second source does not have to give these
+    added = [{k: {**later, **o}[k] for k in OFFER_KEYS} for o in cenyslovensko.only_new(list(second), offers) if o["validTo"] >= day]
     offers = sorted(offers + added, key=lambda o: o["id"])
     data = {
         "schemaVersion": 1, "sample": False, "lastUpdate": last_update, "source": SOURCE,
@@ -86,7 +88,7 @@ def to_text(data: dict) -> str:
 
 OFFER_KEYS = ["id", "shop", "name", "brand", "size", "foods", "group", "price", "originalPrice", "discountPct",
               "unitPrice", "unitPriceSource", "validFrom", "validTo", "conditions", "history", "leafletUrl", "picture",
-              "source", "someStores", "conditionsSure"]
+              "source", "someStores", "conditionsSure", "about"]
 PICTURE_PATH = re.compile(r"data/pictures/([a-z0-9-]{1,80})\.webp")
 
 
@@ -127,8 +129,8 @@ def validate(data: dict) -> list:
             problem("shop")
         if not isinstance(o["name"], str) or not o["name"].strip():
             problem("name")
-        if any(o[k] is not None and (not isinstance(o[k], str) or not o[k].strip()) for k in ("brand", "size")):
-            problem("brand or size")
+        if any(o[k] is not None and (not isinstance(o[k], str) or not o[k].strip()) for k in ("brand", "size", "about")):
+            problem("brand, size or about")
         if not o["foods"] or any(f not in groups for f in o["foods"]) or groups.get(o["foods"][0]) != o["group"]:
             problem("foods or group")
         if not is_number(o["price"]) or o["price"] <= 0:
