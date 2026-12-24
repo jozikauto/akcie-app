@@ -1,0 +1,1222 @@
+{
+ "schemaVersion": 1,
+ "sample": true,
+ "lastUpdate": "2026-12-24T06:00:00Z",
+ "source": {
+  "name": "kdejeakcia.sk",
+  "url": "https://kdejeakcia.sk"
+ },
+ "shops": [
+  {
+   "id": "lidl",
+   "name": "Lidl",
+   "offerCount": 9
+  },
+  {
+   "id": "kaufland",
+   "name": "Kaufland",
+   "offerCount": 7
+  },
+  {
+   "id": "billa",
+   "name": "Billa",
+   "offerCount": 8
+  },
+  {
+   "id": "coop",
+   "name": "COOP Jednota",
+   "offerCount": 8
+  },
+  {
+   "id": "fresh",
+   "name": "Fresh",
+   "offerCount": 6
+  }
+ ],
+ "groups": [
+  {
+   "id": "ovocie-zelenina",
+   "name": "Ovocie a zelenina"
+  },
+  {
+   "id": "maso-udeniny",
+   "name": "Mäso a údeniny"
+  },
+  {
+   "id": "mliecne-vajcia",
+   "name": "Mliečne výrobky a vajcia"
+  },
+  {
+   "id": "pecivo",
+   "name": "Pečivo"
+  },
+  {
+   "id": "trvanlive",
+   "name": "Trvanlivé potraviny"
+  },
+  {
+   "id": "napoje",
+   "name": "Nápoje"
+  },
+  {
+   "id": "ostatne",
+   "name": "Ostatné"
+  }
+ ],
+ "foods": [
+  {
+   "id": "jablka",
+   "name": "Jablká",
+   "group": "ovocie-zelenina"
+  },
+  {
+   "id": "banany",
+   "name": "Banány",
+   "group": "ovocie-zelenina"
+  },
+  {
+   "id": "zemiaky",
+   "name": "Zemiaky",
+   "group": "ovocie-zelenina"
+  },
+  {
+   "id": "kuracie-prsia",
+   "name": "Kuracie prsia",
+   "group": "maso-udeniny"
+  },
+  {
+   "id": "sunka",
+   "name": "Šunka",
+   "group": "maso-udeniny"
+  },
+  {
+   "id": "maslo",
+   "name": "Maslo",
+   "group": "mliecne-vajcia"
+  },
+  {
+   "id": "vajcia",
+   "name": "Vajcia",
+   "group": "mliecne-vajcia"
+  },
+  {
+   "id": "mlieko",
+   "name": "Mlieko",
+   "group": "mliecne-vajcia"
+  },
+  {
+   "id": "chlieb",
+   "name": "Chlieb",
+   "group": "pecivo"
+  },
+  {
+   "id": "rozky",
+   "name": "Rožky",
+   "group": "pecivo"
+  },
+  {
+   "id": "muka",
+   "name": "Múka",
+   "group": "trvanlive"
+  },
+  {
+   "id": "cukor",
+   "name": "Cukor",
+   "group": "trvanlive"
+  },
+  {
+   "id": "mineralna-voda",
+   "name": "Minerálna voda",
+   "group": "napoje"
+  },
+  {
+   "id": "kava",
+   "name": "Káva",
+   "group": "napoje"
+  },
+  {
+   "id": "cokolada",
+   "name": "Čokoláda",
+   "group": "ostatne"
+  }
+ ],
+ "offers": [
+  {
+   "id": "s001",
+   "shop": "lidl",
+   "name": "Maslo",
+   "brand": "Ukážka",
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 1.05,
+   "originalPrice": 1.39,
+   "discountPct": 24,
+   "unitPrice": {
+    "price": 4.2,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": {
+    "direction": "lower",
+    "previousPrice": 1.29,
+    "previousValidTo": "2026-12-06"
+   },
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s002",
+   "shop": "kaufland",
+   "name": "Maslo 82 %",
+   "brand": null,
+   "size": "200 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 0.89,
+   "originalPrice": 1.89,
+   "discountPct": 53,
+   "unitPrice": {
+    "price": 4.45,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-24",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s003",
+   "shop": "billa",
+   "name": "Tradičné maslo 82 %",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 1.59,
+   "originalPrice": 2.49,
+   "discountPct": 36,
+   "unitPrice": {
+    "price": 6.36,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": 2
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s004",
+   "shop": "coop",
+   "name": "Maslo tradičné",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 1.35,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.4,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": {
+    "direction": "higher",
+    "previousPrice": 1.19,
+    "previousValidTo": "2026-12-06"
+   },
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s005",
+   "shop": "fresh",
+   "name": "Maslo čerstvé",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 0.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 3.96,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": true,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  },
+  {
+   "id": "s006",
+   "shop": "lidl",
+   "name": "Maslo výberové s veľmi dlhým názvom na skúšku zalomenia riadkov",
+   "brand": null,
+   "size": null,
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 2.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": null,
+   "unitPriceSource": null,
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": null
+  },
+  {
+   "id": "s007",
+   "shop": "billa",
+   "name": "Maslo na budúci týždeň",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.16,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-28",
+   "validTo": "2027-01-03",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s008",
+   "shop": "coop",
+   "name": "Maslo po platnosti",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "maslo"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 3.16,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-10",
+   "validTo": "2026-12-20",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s009",
+   "shop": "lidl",
+   "name": "Jablká červené",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "jablka"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 0.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.99,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s010",
+   "shop": "lidl",
+   "name": "Banány",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "banany"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s011",
+   "shop": "lidl",
+   "name": "Zemiaky konzumné neskoré",
+   "brand": null,
+   "size": "2 kg",
+   "foods": [
+    "zemiaky"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.99,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s012",
+   "shop": "kaufland",
+   "name": "Jablká červené",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "jablka"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.09,
+   "originalPrice": 1.69,
+   "discountPct": 36,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s013",
+   "shop": "kaufland",
+   "name": "Banány",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "banany"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.19,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s014",
+   "shop": "kaufland",
+   "name": "Zemiaky konzumné neskoré",
+   "brand": null,
+   "size": "2 kg",
+   "foods": [
+    "zemiaky"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 2.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.04,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s015",
+   "shop": "billa",
+   "name": "Jablká červené",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "jablka"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.19,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s016",
+   "shop": "billa",
+   "name": "Banány",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "banany"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.29,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s017",
+   "shop": "billa",
+   "name": "Zemiaky konzumné neskoré",
+   "brand": null,
+   "size": "2 kg",
+   "foods": [
+    "zemiaky"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 2.19,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.09,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s018",
+   "shop": "coop",
+   "name": "Jablká červené",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "jablka"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.29,
+   "originalPrice": 1.69,
+   "discountPct": 24,
+   "unitPrice": {
+    "price": 1.29,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s019",
+   "shop": "coop",
+   "name": "Banány",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "banany"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.39,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.39,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s020",
+   "shop": "coop",
+   "name": "Zemiaky konzumné neskoré",
+   "brand": null,
+   "size": "2 kg",
+   "foods": [
+    "zemiaky"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 2.29,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.15,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s021",
+   "shop": "fresh",
+   "name": "Jablká červené",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "jablka"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.15,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.15,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  },
+  {
+   "id": "s022",
+   "shop": "fresh",
+   "name": "Banány",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "banany"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 1.25,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.25,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  },
+  {
+   "id": "s023",
+   "shop": "fresh",
+   "name": "Zemiaky konzumné neskoré",
+   "brand": null,
+   "size": "2 kg",
+   "foods": [
+    "zemiaky"
+   ],
+   "group": "ovocie-zelenina",
+   "price": 2.15,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.07,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  },
+  {
+   "id": "s024",
+   "shop": "lidl",
+   "name": "Kuracie prsia",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "kuracie-prsia"
+   ],
+   "group": "maso-udeniny",
+   "price": 5.49,
+   "originalPrice": 7.29,
+   "discountPct": 25,
+   "unitPrice": {
+    "price": 5.49,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s025",
+   "shop": "kaufland",
+   "name": "Kuracie prsné rezne",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "kuracie-prsia"
+   ],
+   "group": "maso-udeniny",
+   "price": 5.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 5.99,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": true,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s026",
+   "shop": "coop",
+   "name": "Šunka výberová",
+   "brand": null,
+   "size": "100 g",
+   "foods": [
+    "sunka"
+   ],
+   "group": "maso-udeniny",
+   "price": 1.49,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 14.9,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": {
+    "direction": "same",
+    "previousPrice": 1.49,
+    "previousValidTo": "2026-12-06"
+   },
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s027",
+   "shop": "lidl",
+   "name": "Vajcia M, podstielkový chov",
+   "brand": null,
+   "size": "10 ks",
+   "foods": [
+    "vajcia"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 1.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.2,
+    "per": "ks"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s028",
+   "shop": "billa",
+   "name": "Vajcia L",
+   "brand": null,
+   "size": "30 ks",
+   "foods": [
+    "vajcia"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 4.49,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.15,
+    "per": "ks"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": true,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s029",
+   "shop": "lidl",
+   "name": "Mlieko polotučné 1,5 %",
+   "brand": null,
+   "size": "1 l",
+   "foods": [
+    "mlieko"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "l"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": 6
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s030",
+   "shop": "fresh",
+   "name": "Mlieko plnotučné 3,5 %",
+   "brand": null,
+   "size": "1 l",
+   "foods": [
+    "mlieko"
+   ],
+   "group": "mliecne-vajcia",
+   "price": 0.95,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.95,
+    "per": "l"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  },
+  {
+   "id": "s031",
+   "shop": "coop",
+   "name": "Chlieb pšenično-ražný",
+   "brand": null,
+   "size": "900 g",
+   "foods": [
+    "chlieb"
+   ],
+   "group": "pecivo",
+   "price": 1.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 1.99,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s032",
+   "shop": "kaufland",
+   "name": "Rožok štandard",
+   "brand": null,
+   "size": "40 g",
+   "foods": [
+    "rozky"
+   ],
+   "group": "pecivo",
+   "price": 0.09,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 2.25,
+    "per": "kg"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s033",
+   "shop": "billa",
+   "name": "Rožky, balenie",
+   "brand": null,
+   "size": "6 ks",
+   "foods": [
+    "rozky"
+   ],
+   "group": "pecivo",
+   "price": 0.79,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.13,
+    "per": "ks"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s034",
+   "shop": "kaufland",
+   "name": "Múka hladká T650",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "muka"
+   ],
+   "group": "trvanlive",
+   "price": 0.45,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.45,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/kaufland"
+  },
+  {
+   "id": "s035",
+   "shop": "lidl",
+   "name": "Cukor kryštálový",
+   "brand": null,
+   "size": "1 kg",
+   "foods": [
+    "cukor"
+   ],
+   "group": "trvanlive",
+   "price": 0.79,
+   "originalPrice": 1.09,
+   "discountPct": 28,
+   "unitPrice": {
+    "price": 0.79,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": {
+    "direction": "lower",
+    "previousPrice": 0.95,
+    "previousValidTo": "2026-12-06"
+   },
+   "leafletUrl": "https://kdejeakcia.sk/obchod/lidl"
+  },
+  {
+   "id": "s036",
+   "shop": "billa",
+   "name": "Minerálna voda jemne perlivá",
+   "brand": null,
+   "size": "6 × 1,5 l",
+   "foods": [
+    "mineralna-voda"
+   ],
+   "group": "napoje",
+   "price": 3.49,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 0.39,
+    "per": "l"
+   },
+   "unitPriceSource": "calculated",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/billa"
+  },
+  {
+   "id": "s037",
+   "shop": "coop",
+   "name": "Káva mletá",
+   "brand": null,
+   "size": "250 g",
+   "foods": [
+    "kava"
+   ],
+   "group": "napoje",
+   "price": 2.99,
+   "originalPrice": 4.49,
+   "discountPct": 33,
+   "unitPrice": {
+    "price": 11.96,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/coop"
+  },
+  {
+   "id": "s038",
+   "shop": "fresh",
+   "name": "Mliečna čokoláda",
+   "brand": null,
+   "size": "100 g",
+   "foods": [
+    "cokolada"
+   ],
+   "group": "ostatne",
+   "price": 0.99,
+   "originalPrice": null,
+   "discountPct": null,
+   "unitPrice": {
+    "price": 9.9,
+    "per": "kg"
+   },
+   "unitPriceSource": "source",
+   "validFrom": "2026-12-21",
+   "validTo": "2026-12-31",
+   "conditions": {
+    "card": false,
+    "coupon": false,
+    "minPieces": null
+   },
+   "history": null,
+   "leafletUrl": "https://kdejeakcia.sk/obchod/fresh"
+  }
+ ]
+}
