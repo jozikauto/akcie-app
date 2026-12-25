@@ -4,10 +4,10 @@ name: Daily offers
 on:
   schedule:
     # GitHub uses UTC. Slovakia is UTC+1 in winter and UTC+2 in summer.
-    # So 04:23, 10:23 and 16:23 UTC are 05:23, 11:23 and 17:23 in Slovakia in winter,
+    # So 04:37, 10:37 and 16:37 UTC are 05:37, 11:37 and 17:37 in Slovakia in winter,
     # and one hour later in summer.
-    # Minute 23, because GitHub is busiest at full hours. The run can still start late.
-    - cron: "23 4,10,16 * * *"
+    # Minute 37, because GitHub is busiest at full hours. The run can still start late.
+    - cron: "37 4,10,16 * * *"
   workflow_dispatch:
 
 permissions: {}

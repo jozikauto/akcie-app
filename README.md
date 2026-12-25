@@ -133,7 +133,7 @@ Never put a key in a chat, an email or a project file. The only exception is the
 
 ### What GitHub does
 
-- **Daily offers**: runs three times a day, at about 5:23, 11:23 and 17:23 in winter (one hour later in summer). It runs the tests, gets new offers, saves them and publishes the app. If there was a good update in the last 3 hours, it does not contact the sources again.
+- **Daily offers**: runs three times a day, at about 5:37, 11:37 and 17:37 in winter (one hour later in summer). It runs the tests, gets new offers, saves them and publishes the app. If there was a good update in the last 3 hours, it does not contact the sources again.
 - **App changes**: runs when you upload a change. It runs the tests and publishes the app. It never contacts the sources.
 
 Only the folder `app/` goes to the website.
