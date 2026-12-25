@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from . import ai, config, export, guard, look, pictures, rules, store
+from . import ai, config, export, guard, look, pictures, rules, shown, store
 from .sources import cenyslovensko
 from .util import atomic_write_text, bratislava_date, iso_utc
 
@@ -124,8 +124,9 @@ def run(source, moment: datetime, paths: Paths, foods=None, keys: dict | None = 
         store.save_run(db, day, stamp, "ok", None, counts)
         data = _build(db, today, stamp, foods, second, paths, good)    # checked before anything is written
         pictures.fill(data, paths.pictures, pages)
-        everything = {"offers": data["offers"]}     # one-day offers that are over keep their picture, else it is made again
+        everything = {"offers": [dict(o) for o in data["offers"]]}  # files of hidden pictures and ended one-day offers stay, else they are made again
         look.apply(data, paths.app_json.parent.parent, db, keys.get("GEMINI_API_KEY"), day, post)
+        shown.apply(data, paths.app_json.parent.parent, db, keys.get("GEMINI_API_KEY"), day, post)
         db.commit()
         atomic_write_text(paths.rejected, export.to_text(export.rejected(bad, stamp)))
         atomic_write_text(paths.app_json, export.to_text(data))
@@ -149,6 +150,7 @@ def export_only(moment: datetime, paths: Paths, foods=None) -> int:
         data = _build(db, today, last, foods, None, paths)
         pictures.fill(data, paths.pictures, None)
         look.apply(data, paths.app_json.parent.parent, db, None, today.isoformat())     # stored answers only
+        shown.apply(data, paths.app_json.parent.parent, db, None, today.isoformat())
         atomic_write_text(paths.app_json, export.to_text(data))
         log.info("exported %d offers", len(data["offers"]))
         return OK
@@ -169,8 +171,10 @@ def pictures_only(paths: Paths, pages, day: str) -> int:
     db = store.open_db(paths.db, paths.dump)
     try:
         pictures.fill(data, paths.pictures, pages)
-        everything = {"offers": data["offers"]}     # one-day offers that are over keep their picture, else it is made again
-        look.apply(data, paths.app_json.parent.parent, db, ai.read_keys(paths.env).get("GEMINI_API_KEY"), day)
+        everything = {"offers": [dict(o) for o in data["offers"]]}  # files of hidden pictures and ended one-day offers stay, else they are made again
+        key = ai.read_keys(paths.env).get("GEMINI_API_KEY")
+        look.apply(data, paths.app_json.parent.parent, db, key, day)
+        shown.apply(data, paths.app_json.parent.parent, db, key, day)
         db.commit()
         atomic_write_text(paths.app_json, export.to_text(data))
         store.write_dump(db, paths.dump)

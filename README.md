@@ -86,8 +86,9 @@ The keys help in two ways:
 
 - Gemini or Groq decides if an unclear product is really the food.
 - Gemini looks at the leaflet picture and says if the price needs a loyalty card or a coupon, for example Lidl Plus. The website does not always write this.
+- Gemini also looks at every small picture. If it shows another product or only text, the app shows its food icon instead.
 
-The AI can only add a note about a card or coupon. It can never change a price. Without the Gemini key the app still works, but new offers say "Overte v letáku, či netreba kartu".
+The AI can only add a note about a card or coupon, or hide a wrong picture. It can never change a price. Without the Gemini key the app still works, but new offers say "Overte v letáku, či netreba kartu".
 
 **Check the offers file**
 

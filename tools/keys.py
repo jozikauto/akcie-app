@@ -76,9 +76,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         size = self.headers.get("Content-Length", "")
-        if not host_allowed(self) or not (size.isascii() and size.isdigit() and len(size) < 6) or int(size) > 4000:
+        if not (size.isascii() and size.isdigit() and len(size) < 6) or int(size) > 4000:
             return self.answer(400, b"Bad request")
-        form = {k: v[0].strip() for k, v in parse_qs(self.rfile.read(int(size)).decode("utf-8", "replace")).items()}
+        body = self.rfile.read(int(size))       # read it before any refusal, else the connection may break before the answer
+        if not host_allowed(self):
+            return self.answer(400, b"Bad request")
+        form = {k: v[0].strip() for k, v in parse_qs(body.decode("utf-8", "replace")).items()}
         name, value = form.get("name"), form.get("value", "")
         if not secrets.compare_digest(form.get("token", "").encode(), TOKEN.encode()) or name not in KEYS:
             return self.answer(403, page("The page was old. Please try again."))
