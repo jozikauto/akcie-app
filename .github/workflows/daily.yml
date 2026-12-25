@@ -3,10 +3,10 @@ name: Daily offers
 
 on:
   schedule:
-    # GitHub sometimes starts scheduled work late or not at all. So this looks every half hour,
+    # GitHub sometimes starts scheduled work late or not at all. So this looks four times an hour,
     # and tools/due.py lets only three updates a day contact the sources: from 4, 10 and 16 UTC
     # (5, 11 and 17 o'clock in Slovakia in winter, one hour later in summer).
-    - cron: "7,37 * * * *"
+    - cron: "9,24,39,54 * * * *"
   workflow_dispatch:
 
 permissions: {}
