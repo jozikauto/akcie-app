@@ -1,0 +1,30 @@
+# Asks both AI services one tiny question, to see that the keys in the settings work.
+# Start it by hand after changing a key. The result is on the page of the run. The keys are never shown.
+name: Check AI keys
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/check_ai.py, collector/ai.py, .github/workflows/check-ai.yml]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python -m tools.check_ai

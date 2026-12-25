@@ -3,19 +3,53 @@ name: Daily offers
 
 on:
   schedule:
-    # GitHub uses UTC. Slovakia is UTC+1 in winter and UTC+2 in summer.
-    # So 04:37, 10:37 and 16:37 UTC are 05:37, 11:37 and 17:37 in Slovakia in winter,
-    # and one hour later in summer.
-    # Minute 37, because GitHub is busiest at full hours. The run can still start late.
-    - cron: "37 4,10,16 * * *"
+    # GitHub sometimes starts scheduled work late or not at all. So this looks every half hour,
+    # and tools/due.py lets only three updates a day contact the sources: from 4, 10 and 16 UTC
+    # (5, 11 and 17 o'clock in Slovakia in winter, one hour later in summer).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions: {}
 
+# One after another, so a new run sees what the one before has saved.
+concurrency:
+  group: daily-offers
+  cancel-in-progress: false
+
 jobs:
+  # A short look: is an update missing? A start by hand always goes on.
+  due:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            go=yes
+          else
+            failed=$(gh run list --workflow daily.yml --status failure --limit 10 --json createdAt || echo "[]")
+            go=$(python3 -m tools.due "$failed")
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "::notice::Is an update needed now? $go"
+
   # If a test fails, the data source is not contacted and the old site stays online.
   test:
-    if: github.ref == 'refs/heads/main'
+    needs: due
+    if: needs.due.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
