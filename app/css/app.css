@@ -101,7 +101,7 @@ section > .button, section > .stack { margin-top: 0.8rem; }
 .stack { display: grid; gap: 0.7rem; }
 .stack, .field, .choices, .food-groups, .facts, .item, .undo { grid-template-columns: minmax(0, 1fr); }
 .lead { font-size: 1.25rem; font-weight: 700; }
-.last-link { margin-top: 1rem; padding-top: 0.8rem; border-top: 2px solid var(--line); }
+.last-link { display: grid; justify-items: start; margin-top: 1rem; padding-top: 0.8rem; border-top: 2px solid var(--line); }
 .with-tabs { padding-bottom: calc(var(--bar) + 1.2rem); }
 .foot { padding: 1rem var(--side) 2rem; color: var(--ink-2); display: grid; gap: 0.35rem; }
 .foot a { display: inline-block; padding: 0.7rem 0; margin-right: 0.8rem; font-weight: 700; }
@@ -299,6 +299,13 @@ summary > .icon:last-child { transition: rotate 150ms var(--ease); }
 [open] > summary > .icon:last-child { rotate: 180deg; }
 details > .shops-filter { padding: 0.7rem 0 0.2rem; }
 details > .choices { padding: 0.7rem 0 0.5rem; }
+
+/* Questions and answers */
+.answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 0.8rem 0.2rem 0.9rem; }
+.answer .strong { font-weight: 700; }
+.answer .note { color: var(--ink-2); }
+.dish + .dish { margin-top: 0.6rem; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
 
 /* Shopping list */
 .items { display: grid; gap: 0.8rem; grid-template-columns: minmax(0, 1fr); }

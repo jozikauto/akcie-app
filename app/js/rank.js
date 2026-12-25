@@ -77,6 +77,25 @@ export function bestFavourites(offers, settings, today) {
   return { rows, without };
 }
 
+/**
+ * Where to shop for his favourite foods: the shops with their cheapest offers, and the one shop that has
+ * an offer for most of them.
+ */
+export function whereToGo(offers, settings, today) {
+  const { rows, without } = bestFavourites(offers, settings, today);
+  const groups = settings.shops.map((shop) => ({ shop, rows: rows.filter((offer) => offer.shop === shop) }))
+    .filter((group) => group.rows.length > 0)
+    .sort((a, b) => b.rows.length - a.rows.length);
+  const usable = offers.filter((offer) => isForHim(offer, settings, today));
+  let single = null;
+  // Shops with more of the cheapest offers are asked first, so they win when the numbers are equal.
+  for (const { shop } of groups) {
+    const count = settings.foods.filter((food) => usable.some((o) => o.shop === shop && o.foods.includes(food))).length;
+    if (count > (single?.count ?? 0)) single = { shop, count };
+  }
+  return { groups, single, without, foods: settings.foods.length };
+}
+
 /** Biggest discounts from the shop's own old price, one per food, unconditional ones first. */
 export function bestToday(offers, settings, today) {
   const sorted = offers

@@ -1,7 +1,7 @@
 // Shopping list.
 import { shopName } from './data.js';
 import { conditions, dayStatus, itemsCount, price, unitPrice, validity } from './format.js';
-import { OWN_LENGTH, addOwn, groupByShop, listSaving, removeItems, restoreItems, setDone } from './list.js';
+import { OWN_LENGTH, addOwn, groupByShop, listSaving, listTotal, removeItems, restoreItems, setDone } from './list.js';
 import { link } from './router.js';
 import { button, choice, fact, h, icon, linkButton, nameDetail, picture, shopLabel } from './ui.js';
 
@@ -69,11 +69,15 @@ export function shoppingList(ctx) {
     const left = ctx.list.length - done.length;
     status.textContent = ctx.list.length === 0 ? '' : left === 0 ? 'Všetko je kúpené.' : `Ešte kúpiť: ${itemsCount(left)}.`;
     const less = listSaving(ctx.list, ctx.today);
+    const total = listTotal(ctx.list, ctx.today);
     top.replaceChildren(...(ctx.list.length === 0 ? [] : [h('div', { class: left === 0 ? 'total all' : 'total' },
       icon(left === 0 ? 'check' : 'list'),
       h('div', null,
         h('p', { class: 'lead' }, left === 0 ? 'Výborne, všetko je kúpené' : `Ešte kúpiť: ${itemsCount(left)}`),
-        less >= 0.01 && h('p', null, `Ušetríte ${price(less)} oproti pôvodným cenám. Počítame jeden kus z každej položky.`)))]));
+        total.priced > 0 && h('p', null, h('strong', null, `Spolu asi ${price(total.sum)}`),
+          total.left > 0 ? `, bez položiek, pri ktorých nevieme platnú cenu (${total.left}).` : '.'),
+        less >= 0.01 && h('p', null, `Ušetríte ${price(less)} oproti pôvodným cenám.`),
+        (total.priced > 0 || less >= 0.01) && h('p', null, 'Každú položku počítame iba raz.')))]));
     bulk.replaceChildren(...(done.length > 0
       ? [button('Odstrániť všetko kúpené', 'trash', () => remove(done.map((item) => item.key)), { class: 'quiet wide' })]
       : []));

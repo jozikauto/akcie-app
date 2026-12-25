@@ -79,6 +79,13 @@ export function groupByShop(items) {
   return groups.filter((group) => group.items.length > 0);
 }
 
+/** What is left to buy, every valid offer once. `left` says how many items have no usable price. */
+export function listTotal(items, today) {
+  const open = items.filter((item) => !item.done);
+  const priced = open.filter(({ offer }) => offer && offer.validTo >= today);
+  return { sum: priced.reduce((sum, { offer }) => sum + offer.price, 0), priced: priced.length, left: open.length - priced.length };
+}
+
 /** Saving against the shops' own old prices, one piece of every item that is still valid. */
 export const listSaving = (items, today) => items.reduce((sum, { offer }) =>
   sum + (offer?.originalPrice && offer.validTo >= today ? offer.originalPrice - offer.price : 0), 0);

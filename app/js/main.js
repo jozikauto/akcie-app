@@ -6,6 +6,7 @@ import { loadList, saveList } from './list.js';
 import { link, parseRoute } from './router.js';
 import { best, category, favourites, home, notFound, offerPage, searching } from './screens-offers.js';
 import { shoppingList } from './screens-list.js';
+import { helpPage, whereToGoPage } from './screens-help.js';
 import { changePage, settingsPage, setup } from './screens-settings.js';
 import { changeSettings, loadSettings } from './settings.js';
 import { stopSpeaking } from './speech.js';
@@ -19,9 +20,9 @@ const ASK_AGAIN = 20 * 1000;
 const SCREENS = {
   domov: home, kategoria: category, ponuka: offerPage, hladat: searching, zoznam: shoppingList,
   nastavenia: settingsPage, zmena: changePage, uvod: setup, oblubene: favourites, najlepsie: best,
-  nenajdene: notFound,
+  otazky: helpPage, kam: whereToGoPage, nenajdene: notFound,
 };
-const WITHOUT_PRICES = new Set(['zoznam', 'nastavenia', 'zmena', 'uvod', 'nenajdene']);
+const WITHOUT_PRICES = new Set(['otazky', 'zoznam', 'nastavenia', 'zmena', 'uvod', 'nenajdene']);
 
 const test = testOptions(window.location);
 const storage = createStorage(() => window.localStorage);

@@ -28,6 +28,11 @@ Offline: a calm line at the top "Nie ste pripojený na internet. Zobrazujeme pos
 6. **Nastavenia** `#/nastavenia`: first a page that explains and a button `Zmeniť nastavenia`; changes only after that. Also `Vymazať všetky moje údaje` with an on-page second step.
 7. **Prvé nastavenie** `#/uvod`: name (optional), shops, cards, favourite foods, text size with live preview. One question per step.
 
+8. **Otázky a odpovede** `#/otazky`, `#/otazky/<skupina>`: 50 short questions in 6 groups; an answer opens under its question, with today's offers where the app knows them, a button to the right page and `Prečítať nahlas`. What the app does not know, it says. Rules of the shops carry the day they were checked (`app/js/questions.js`).
+9. **Kam na nákup** `#/kam`: the shop with offers for most of his favourite foods, then each food in the shop where it is cheapest.
+
+On a day when shops must be closed by law, and the day before, Domov and `Kam na nákup` say so. The days are a checked list in `app/js/shop-days.js` (now to the end of 2027), never computed.
+
 ## "Best for him"
 Category, search and best offers have a list "Ktoré ponuky": all, new this week (Monday to Sunday), valid until the end of the week. When `conditionsSure` is false, the offer says "Overte v letáku, či netreba kartu".
 

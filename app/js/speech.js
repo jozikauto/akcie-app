@@ -4,11 +4,15 @@ import { pickVoice } from './speech-text.js';
 
 const synth = globalThis.speechSynthesis ?? null;
 let run = 0;
+let onStop = null; // the button that is reading now
 let queue = []; // kept, because Chrome drops the events of forgotten utterances
 
 export function stopSpeaking() {
   run += 1;
   queue = [];
+  const tell = onStop;
+  onStop = null;
+  tell?.();
   synth?.cancel();
 }
 
@@ -26,6 +30,7 @@ export function speechButton(sentences) {
   function show(on) {
     if (speaking === on) return;
     speaking = on;
+    holder.toggleAttribute('data-reading', on);
     const hadFocus = holder.contains(document.activeElement);
     holder.replaceChildren(on ? stop : start);
     if (hadFocus) holder.firstChild.focus({ preventScroll: true });
@@ -40,6 +45,7 @@ export function speechButton(sentences) {
     queue = [];
     const finish = () => { if (mine === run) show(false); };
     show(true);
+    onStop = () => show(false);
     parts.forEach((text, index) => {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.voice = voice;

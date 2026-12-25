@@ -8,10 +8,11 @@ import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
 import { namedFood, search } from './search.js';
+import { closedText } from './shop-days.js';
 import { offerSentences } from './speech-text.js';
 import { speechButton } from './speech.js';
 import {
-  addButton, button, choice, fact, h, icon, linkButton, longRows, nameDetail, offerRows, picture, plate, section, shopLabel,
+  addButton, button, choice, fact, h, icon, linkButton, longRows, notice, nameDetail, offerRows, picture, plate, section, shopLabel,
 } from './ui.js';
 
 const HOME_ROWS = 4;
@@ -75,6 +76,12 @@ function favouriteBlock(ctx) {
   ];
 }
 
+/** Before he leaves for a shop that is closed. */
+export function closedNotice(today) {
+  const text = closedText(today);
+  return text && notice('calendar', 'calm', h('p', null, h('strong', null, text.title)), h('p', null, text.detail));
+}
+
 export function home(ctx) {
   const { data, settings, today } = ctx;
   const best = bestToday(data.offers, settings, today);
@@ -85,8 +92,10 @@ export function home(ctx) {
     greeting: best.length > 0
       ? `Vo vašich obchodoch dnes: ${offersCount(data.offers.filter((o) => isForHim(o, settings, today)).length)}.` : null,
     content: [
+      closedNotice(today),
       tip(ctx),
-      section('Moje obľúbené', favouriteBlock(ctx)),
+      section('Moje obľúbené', favouriteBlock(ctx),
+        settings.foods.length > 0 && linkButton('Kam na nákup', 'shop', link('kam'), { class: 'quiet wide' })),
       section('Druhy potravín', groupTiles(ctx)),
       section('Najlepšie akcie dnes',
         best.length > 0
@@ -94,7 +103,9 @@ export function home(ctx) {
           : h('p', null, 'Dnes sme vo vašich obchodoch nenašli žiadnu zľavu z pôvodnej ceny.'),
         best.length > HOME_ROWS
           && linkButton('Ďalšie najlepšie akcie', 'next', link('najlepsie'), { class: 'quiet wide' })),
-      h('div', { class: 'last-link' }, linkButton('Nastavenia', 'settings', link('nastavenia'), { class: 'plain' })),
+      h('div', { class: 'last-link' },
+        linkButton('Otázky a odpovede', 'question', link('otazky'), { class: 'plain' }),
+        linkButton('Nastavenia', 'settings', link('nastavenia'), { class: 'plain' })),
     ],
   };
 }

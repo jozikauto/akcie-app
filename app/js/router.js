@@ -1,6 +1,6 @@
 // Addresses after "#". They hold only public ids, never anything personal.
-const WITH_ID = new Set(['kategoria', 'ponuka']);
-const SIMPLE = new Set(['hladat', 'zoznam', 'nastavenia', 'uvod', 'oblubene', 'najlepsie']);
+const WITH_ID = new Set(['kategoria', 'ponuka', 'otazky']);
+const SIMPLE = new Set(['otazky', 'kam', 'hladat', 'zoznam', 'nastavenia', 'uvod', 'oblubene', 'najlepsie']);
 export const SETUP_STEPS = 5;
 
 export const link = (page, id) => (page === 'zmena' ? '#/nastavenia/zmena' : address(page, id));
