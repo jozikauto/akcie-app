@@ -1280,7 +1280,7 @@ INSERT INTO offers VALUES('tf9ebfb92d778c','tesco','Tesco Finest koláč z kysnu
 INSERT INTO offers VALUES('tfa7b9ac2c97aa','tesco','Tauris Zipser šunka originál XXL','Tauris','250 g','original sunka tauris xxl zipser|250g','sunka',3.99,4.99,20,15.96,'kg','source','2026-12-16','2026-12-24',0,0,NULL,'https://kdejeakcia.sk/letaky/tesco-letak-od-16-12-2026__1797239509795-3r4iyxh3s#strana-14~1.4,80.7,38.4,13.5','2026-12-24','2026-12-24',0);
 INSERT INTO offers VALUES('tfd4006ac1a0ed','tesco','Morka',NULL,'1 kg','morka|1kg','morcacie-maso',5.99,7.99,25,5.99,'kg','calculated','2026-12-16','2026-12-24',0,0,NULL,'https://kdejeakcia.sk/letaky/tesco-letak-od-16-12-2026__1797239509795-3r4iyxh3s#strana-8~1.6,33,43.3,22.4','2026-12-24','2026-12-24',0);
 INSERT INTO runs VALUES('2026-12-24','2026-12-24T19:38:04Z','ok',NULL,1007,131,212,292,258,114);
-INSERT INTO runs VALUES('2026-12-25','2026-12-25T11:19:18Z','ok',NULL,650,131,0,281,124,114);
+INSERT INTO runs VALUES('2026-12-25','2026-12-25T20:32:06Z','ok',NULL,650,131,0,281,124,114);
 INSERT INTO ai_answers VALUES('00016687e86982627b71d821','look','c0b522a9b496b3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('0006dd7b0d8af2a0224e369d','look','c25c0d2670bed3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('000d86fa7253f64c8634ed89','look','l41502f65f47bf','card||1','gemini-3.5-flash-lite','2026-12-24');
@@ -1659,6 +1659,7 @@ INSERT INTO ai_answers VALUES('3c72f73dde75346771ad2c39','shown','l91251a3b762e9
 INSERT INTO ai_answers VALUES('3c901c26fb23398b71b0b7bc','shown','l3b45ed14743f3','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('3cfbb9a6a4d828759fc85c41','shown','b973eeb713272d','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('3d4271a889dbeaa801743d6a','look','c976e915af5b09','none||1','gemini-3.5-flash-lite','2026-12-24');
+INSERT INTO ai_answers VALUES('3d5b47bd9bc26306910d2836','look','ba381915919c7c','none|18.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('3daba90f816cde79adb7c7b5','shown','bf7ff5df462c90','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('3db4de5ec622edab7b4a3b2b','look','bb9ac521299654','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('3db598ae10db676496280b0a','shown','l686e938766337','yes','gemini-3.5-flash-lite','2026-12-25');
@@ -2112,6 +2113,7 @@ INSERT INTO ai_answers VALUES('86ea32762efdaa80fb42b069','pasteta','Lino-Lada | 
 INSERT INTO ai_answers VALUES('8727e4883c35a2cda74f9d98','look','f74c2d99049703','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('879c456fac563de2682a3428','look','b7b6cb50a23653','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('87b156037f055df584535710','look','bd466b3f7ec4dd','none||1','gemini-3.5-flash-lite','2026-12-24');
+INSERT INTO ai_answers VALUES('87bce9ed23c583499f46147f','look','bfb3abb4967e6f','card|18.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('87dd9762d379bfe34d3f3926','shown','l86268eeff9716','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('87e083dab9861d77c92f7527','look','c5853b5730b5f2','coupon||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('880c4f40b5adfade3543b264','look','b2d113052e6671','none||1','gemini-3.5-flash-lite','2026-12-24');
@@ -2298,6 +2300,7 @@ INSERT INTO ai_answers VALUES('a3ae22b5d673a505bf1dc3a2','shown','l1ed2602313a4c
 INSERT INTO ai_answers VALUES('a3b3e7b2908c23d12e985af1','shown','b2a63ad88bb765','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('a3de3e40db8f2f9f2505e121','look','m221900819bfe9','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('a3dfa9973332b6e40048fd0d','shown','bd5f86e6948815','yes','gemini-3.5-flash-lite','2026-12-25');
+INSERT INTO ai_answers VALUES('a3e7a2c97c3d340d8128d06b','look','b616af02c5ec78','card|19.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('a42e2551f63eb69f2b18c232','shown','l5f1b31a402ae6','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('a451f66987880e24e95b8813','shown','bc49476d1bef65','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('a45ff0a3f0374ad3f0f13fa2','look','b318f4c32f6a17','none||2','gemini-3.5-flash-lite','2026-12-24');
@@ -2484,8 +2487,10 @@ INSERT INTO ai_answers VALUES('bc91907b9977975846111762','look','c7e117a4ba6c3b'
 INSERT INTO ai_answers VALUES('bcb984812b9860e60d33de19','shown','mba8c440c1b983','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('bcbefe8b399c09343079c2a1','look','b4431e55fdf174','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('bcc834916cc58e129c7d4210','shown','ma9bbe45ab9651','yes','gemini-3.5-flash-lite','2026-12-25');
+INSERT INTO ai_answers VALUES('bcd61188d0d3fc5d283966fd','look','b56fa6236110b7','card|20.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('bcde4071a9272b5804aad809','look','c3e9b5e5d10e69','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('bd1859b9455c2c253f092945','shown','b3cbe30aad8533','yes','gemini-3.5-flash-lite','2026-12-25');
+INSERT INTO ai_answers VALUES('bd60de99ac6c955ea564ee78','look','bb47945a6bd169','card|21.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('bd6173f80579eabe62b876f4','look','b63ee2c8947914','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('bd795d0c756edf9104fcf886','shown','c7b0be4a50918e','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('bd9b351d8ace397bc27cbcbd','look','bdfeaf126627e8','none||1','gemini-3.5-flash-lite','2026-12-24');
@@ -2879,6 +2884,7 @@ INSERT INTO ai_answers VALUES('f8ab24d7288a825c28506957','look','b7592b9e0f4f29'
 INSERT INTO ai_answers VALUES('f8f4a8d9e42cebff0fa732b2','look','cfa75fea537f8b','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('f9489bf13552093b7c471c7a','shown','b2e3b895a7d727','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('f95a6d60f6241da5b3ec8a83','look','f53d94a942d4f7','none||1','gemini-3.5-flash-lite','2026-12-24');
+INSERT INTO ai_answers VALUES('f98c957e07b4aeceef513b2c','look','bfe1c775576e99','card|23.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('f9b233ec9d5adc5474ce641e','shown','m990e877c8fbc1','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('fa0a751b94e123ae8764b877','look','ccea2df34970d8','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('fa194885ca64868c02c9ce87','look','b0f404204e073a','none||1','gemini-3.5-flash-lite','2026-12-24');
@@ -2913,6 +2919,7 @@ INSERT INTO ai_answers VALUES('ff159aac44e72aa822dfa59b','kura','Kuracie rezne C
 INSERT INTO ai_answers VALUES('ff1e4d1b5f9316465e509162','shown','fac1124f948d3d','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('ff54268690a4cfce9569a02d','dzem','Hrášok s mrkvou | Jamar | 470 g | 470 g','no','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('ffd743410d78229706290995','look','ce324e74a93292','none||1','gemini-3.5-flash-lite','2026-12-24');
+INSERT INTO ai_answers VALUES('ffe3eb906a93ec8fbca68078','look','befae171197fcf','card|22.12.|1','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('ffe9da692a2506566a76354c','shown','mf7ee4be5337a3','yes','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('fff174ec222a7db86942502d','shown','f2e8a289721010','no','gemini-3.5-flash-lite','2026-12-25');
 INSERT INTO ai_answers VALUES('fff2642275cddedb36177e96','look','b0b053dfb42d5c','none||1','gemini-3.5-flash-lite','2026-12-24');
