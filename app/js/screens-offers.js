@@ -4,10 +4,10 @@ import {
   CARD_MINIMUM, COOP_NOTE, conditions, dayStatus, foundText, history, offersCount, price, safeLink, unitPrice, validity,
 } from './format.js';
 import { kindChoices, kindsOf } from './kinds.js';
-import { addOffer, hasOffer } from './list.js';
+import { addOffer, endingSoon, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, shopsWithout, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
-import { foodsMeant, namedCategory, namedFood, search } from './search.js';
+import { foodsMeant, namedCategory, namedFood, search, similarNames } from './search.js';
 import { closedText } from './shop-days.js';
 import { offerSentences } from './speech-text.js';
 import { speechButton } from './speech.js';
@@ -91,6 +91,17 @@ function emptyShopsNotice({ data, settings, today }) {
     h('p', null, 'Ukážeme ich, keď budeme mať nový leták.'));
 }
 
+/** So that he does not come for a price that has just ended. */
+function endingNotice({ list, today }) {
+  const items = endingSoon(list, today);
+  if (items.length === 0) return null;
+  const names = items.slice(0, 3).map(({ offer }) => offer.name).join(', ');
+  const more = items.length > 3 ? ` a ďalšie (${items.length - 3})` : '';
+  return h('div', { class: 'stack' },
+    notice('calendar', 'calm', h('p', null, h('strong', null, 'Z vášho zoznamu končí dnes alebo zajtra:')), h('p', null, `${names}${more}.`)),
+    linkButton('Otvoriť nákupný zoznam', 'list', link('zoznam'), { class: 'quiet wide' }));
+}
+
 export function home(ctx) {
   const { data, settings, today } = ctx;
   const best = bestToday(data.offers, settings, today);
@@ -102,6 +113,7 @@ export function home(ctx) {
       ? `Vo vašich obchodoch dnes: ${offersCount(data.offers.filter((o) => isForHim(o, settings, today)).length)}.` : null,
     content: [
       closedNotice(today),
+      endingNotice(ctx),
       emptyShopsNotice(ctx),
       tip(ctx),
       section('Moje obľúbené', favouriteBlock(ctx),
@@ -322,7 +334,10 @@ export function searching(ctx) {
     status.textContent = total > 0
       ? `${foundText(total)}.`
       : (memory.period ?? 'vsetky') === 'vsetky' ? 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.' : NOTHING_IN_PERIOD;
-    results.replaceChildren(...(empty.length > 0 ? [h('p', null, emptyShopsText(empty))] : []), ...blocks, ...others.blocks);
+    const similar = total === 0 && found.length === 0 ? similarNames(data.foods, query) : [];
+    const guess = similar.length > 0 ? [h('p', null, h('strong', null, 'Mysleli ste toto?')),
+      h('div', { class: 'suggest' }, similar.map((name) => pick(name, 'search')))] : [];
+    results.replaceChildren(...guess, ...(empty.length > 0 ? [h('p', null, emptyShopsText(empty))] : []), ...blocks, ...others.blocks);
   }
   /** His favourite foods, or the most usual ones, so the page is never empty. */
   const pick = (name, iconName) => button(name, iconName, () => {

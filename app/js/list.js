@@ -1,10 +1,18 @@
 // Shopping list. Each item keeps its own copy of the offer, so new prices never change it.
 import { SHOP_IDS, cleanOffer, shopName } from './data.js';
-import { isDay } from './dates.js';
+import { addDays, isDay } from './dates.js';
 import { price } from './format.js';
 
 const KEY = 'zoznam';
 export const OWN_LENGTH = 80;
+export const MOST_PIECES = 20;
+
+/** How many pieces he wants. Only more than one is stored. */
+export const pieces = (item) => item.count ?? 1;
+const withCount = (item, count) => {
+  const { count: old, ...rest } = item;
+  return Number.isInteger(count) && count > 1 && count <= MOST_PIECES ? { ...rest, count } : rest;
+};
 
 const cleanText = (value) =>
   (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, OWN_LENGTH) : '');
@@ -14,10 +22,10 @@ function cleanItem(raw) {
   const done = raw.done === true;
   if (raw.offer) {
     const offer = cleanOffer(raw.offer);
-    return offer && { key: raw.key, done, offer };
+    return offer && withCount({ key: raw.key, done, offer }, raw.count);
   }
   const own = cleanText(raw.own);
-  return own ? { key: raw.key, done, own, added: isDay(raw.added) ? raw.added : null } : null;
+  return own ? withCount({ key: raw.key, done, own, added: isDay(raw.added) ? raw.added : null }, raw.count) : null;
 }
 
 export function normaliseList(raw) {
@@ -56,6 +64,13 @@ export function addOwn(items, value, today) {
 export const setDone = (items, key, done) =>
   items.map((item) => (item.key === key ? { ...item, done } : item));
 
+export const setPieces = (items, key, count) =>
+  items.map((item) => (item.key === key ? withCount(item, Math.min(MOST_PIECES, Math.max(1, count))) : item));
+
+/** What he still has to buy and what ends today or tomorrow. */
+export const endingSoon = (items, today) => items.filter(({ done, offer }) =>
+  !done && offer && offer.validFrom <= today && offer.validTo >= today && offer.validTo <= addDays(today, 1));
+
 /** Removes items and returns what is needed to put them back in the same places. */
 export function removeItems(items, keys) {
   const removed = [];
@@ -80,23 +95,25 @@ export function groupByShop(items) {
   return groups.filter((group) => group.items.length > 0);
 }
 
-/** What is left to buy, every valid offer once. `left` says how many items have no usable price. */
+/** What is left to buy, with the number of pieces. `left` says how many items have no usable price. */
 export function listTotal(items, today) {
   const open = items.filter((item) => !item.done);
   const priced = open.filter(({ offer }) => offer && offer.validTo >= today);
-  return { sum: priced.reduce((sum, { offer }) => sum + offer.price, 0), priced: priced.length, left: open.length - priced.length };
+  return { sum: priced.reduce((sum, item) => sum + item.offer.price * pieces(item), 0), priced: priced.length, left: open.length - priced.length };
 }
 
-/** Saving against the shops' own old prices, one piece of every item that is still valid. */
-export const listSaving = (items, today) => items.reduce((sum, { offer }) =>
-  sum + (offer?.originalPrice && offer.validTo >= today ? offer.originalPrice - offer.price : 0), 0);
+/** Saving against the shops' own old prices, for all pieces of every item that is still valid. */
+export const listSaving = (items, today) => items.reduce((sum, item) => {
+  const { offer } = item;
+  return sum + (offer?.originalPrice && offer.validTo >= today ? (offer.originalPrice - offer.price) * pieces(item) : 0);
+}, 0);
 
 /** What is left to buy as plain text for a message. A price is given only while the offer is valid. */
 export function listText(items, today) {
   const parts = groupByShop(items.filter((item) => !item.done)).map(({ shop, items: rows }) => [
     `${shop ? shopName(shop) : 'Ďalej kúpiť'}:`,
-    ...rows.map(({ own, offer }) => (own ? `- ${own}`
-      : `- ${[offer.name, offer.size].filter(Boolean).join(', ')}${offer.validTo >= today ? ` (${price(offer.price)})` : ''}`)),
+    ...rows.map((item) => ({ ...item, times: pieces(item) > 1 ? `${pieces(item)}× ` : '' })).map(({ own, offer, times }) => (own ? `- ${times}${own}`
+      : `- ${times}${[offer.name, offer.size].filter(Boolean).join(', ')}${offer.validTo >= today ? ` (${price(offer.price)})` : ''}`)),
   ].join('\n'));
   return parts.length > 0 ? ['Nákupný zoznam', ...parts].join('\n\n') : '';
 }

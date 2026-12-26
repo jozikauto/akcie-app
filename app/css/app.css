@@ -330,6 +330,9 @@ details > .choices { padding: 0.7rem 0 0.5rem; }
 .item-price .plate { margin-left: auto; }
 .item-facts { display: grid; gap: 0.2rem; justify-items: start; color: var(--ink-2); }
 .item > .button { justify-self: end; }
+.pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.pieces-number { min-width: 2.6rem; text-align: center; font-size: 1.25rem; font-weight: 700; }
+.pieces .button[aria-disabled="true"] { color: var(--ink-2); border-color: var(--line); }
 .undo { border: 2px solid var(--green); }
 
 .step { color: var(--ink-2); font-weight: 700; }

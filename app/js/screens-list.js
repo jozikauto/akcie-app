@@ -1,7 +1,7 @@
 // Shopping list.
 import { shopName } from './data.js';
 import { conditions, dayStatus, itemsCount, price, unitPrice, validity } from './format.js';
-import { OWN_LENGTH, addOwn, groupByShop, listSaving, listText, listTotal, removeItems, restoreItems, setDone } from './list.js';
+import { MOST_PIECES, OWN_LENGTH, addOwn, groupByShop, listSaving, listText, listTotal, pieces, removeItems, restoreItems, setDone, setPieces } from './list.js';
 import { bestForFood } from './rank.js';
 import { link } from './router.js';
 import { namedFood } from './search.js';
@@ -43,6 +43,27 @@ export function shoppingList(ctx) {
     return offer && linkButton(`V akcii: ${shopName(offer.shop)}, ${price(offer.price)}`, 'tag', link('ponuka', offer.id), { class: 'quiet wide' });
   }
 
+  /** Fewer, the number, more. The row stays where it is, so he can press again. */
+  function counter(item) {
+    let count = pieces(item);
+    const number = h('span', { class: 'pieces-number', role: 'status' });
+    const change = (by) => () => {
+      count = Math.min(MOST_PIECES, Math.max(1, count + by));
+      ctx.changeList((items) => setPieces(items, item.key, count));
+      tell();
+      summary();
+    };
+    const less = button('Menej', 'minus', change(-1), { 'aria-label': `Menej kusov: ${itemName(item)}` });
+    const more = button('Viac', 'plus', change(1), { 'aria-label': `Viac kusov: ${itemName(item)}` });
+    function tell() {
+      number.textContent = `${count}×`;
+      less.setAttribute('aria-disabled', String(count === 1));
+      more.setAttribute('aria-disabled', String(count === MOST_PIECES));
+    }
+    tell();
+    return h('div', { class: 'pieces' }, less, number, more);
+  }
+
   const sent = h('p', { role: 'status' });
   async function send() {
     const text = listText(ctx.list, ctx.today);
@@ -81,6 +102,7 @@ export function shoppingList(ctx) {
         old ? fact('warning', validity(offer, ctx.today), true) : h('span', null, validity(offer, ctx.today)),
         conditions(offer, ctx.settings.cards, shopName(offer.shop)).map((c) => fact(c.icon, c.text, c.missing))),
       tipFor(item),
+      counter(item),
       button('Odstrániť', 'trash', () => remove([item.key]), {
         class: 'quiet', 'aria-label': `Odstrániť: ${itemName(item)}`,
       }));
@@ -103,7 +125,7 @@ export function shoppingList(ctx) {
         total.priced > 0 && h('p', null, h('strong', null, `Spolu asi ${price(total.sum)}`),
           total.left > 0 ? `, bez položiek, pri ktorých nevieme platnú cenu (${total.left}).` : '.'),
         less >= 0.01 && h('p', null, `Ušetríte ${price(less)} oproti pôvodným cenám.`),
-        (total.priced > 0 || less >= 0.01) && h('p', null, 'Každú položku počítame iba raz.')))]));
+        (total.priced > 0 || less >= 0.01) && h('p', null, 'Počítame toľko kusov, koľko ste nastavili.')))]));
     sent.textContent = '';
     sending.replaceChildren(...(left > 0 && (navigator.share || navigator.clipboard)
       ? [button('Poslať zoznam rodine', 'send', send, { class: 'quiet wide' }), sent] : []));

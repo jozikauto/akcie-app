@@ -112,7 +112,7 @@ export const QUESTIONS = [
       'Ak je rozdiel v cene malý, stačí jeden obchod. Cesta tiež niečo stojí.'], { go: WHERE }),
   q('cely-nakup', 'obchod', 'Koľko ma vyjde celý nákup?',
     ['Pridajte ponuky do zoznamu. Navrchu zoznamu uvidíte, koľko to bude asi spolu.',
-      'Každú položku počítame iba raz. Ak kupujete viac kusov, zaplatíte viac.'], { go: LIST }),
+      'Ak kupujete viac kusov, stlačte pri položke „Viac“. Cena spolu sa hneď prepočíta.'], { go: LIST }),
   q('uctovali-viac', 'obchod', 'Čo mám robiť, keď mi pri pokladni naúčtujú viac?',
     ['Najprv skontrolujte, či cena neplatí iba s kartou, kupónom alebo pri viacerých kusoch.',
       'Potom ukážte cenovku a pokojne povedzte: „Na regáli bola iná cena, prosím, opravte to.“ Ak to nepomôže, zavolajte vedúceho.',

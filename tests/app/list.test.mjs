@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addOffer, addOwn, groupByShop, hasOffer, listSaving, listText, loadList, normaliseList, removeItems, restoreItems, saveList, setDone }
+import { addOffer, addOwn, endingSoon, groupByShop, hasOffer, listSaving, listText, listTotal, MOST_PIECES, loadList, normaliseList, removeItems, restoreItems, saveList, setDone, setPieces }
   from '../../app/js/list.js';
 import { createStorage } from '../../app/js/storage.js';
 import { TODAY, fakeStorage, offer, sample } from './helpers.mjs';
@@ -79,4 +79,25 @@ test('list as a message: only what is left, by shop, no price of an ended offer'
   assert.equal(listText(items, TODAY).replaceAll('\u00a0', ' '),
     'Nákupný zoznam\n\nLidl:\n- Maslo, 250 g (1,05 €)\n\nBilla:\n- Syr\n\nĎalej kúpiť:\n- noviny');
   assert.equal(listText([], TODAY), '');
+});
+
+test('number of pieces: total, saving, message, saved and read again', () => {
+  let items = addOffer([], offer({ id: 'a', name: 'Maslo', price: 1.05, originalPrice: 1.55 }));
+  items = addOwn(items, 'noviny', TODAY);
+  const once = items;
+  items = setPieces(setPieces(items, 'p:a', 3), 'v:1', 2);
+  assert.equal(listTotal(items, TODAY).sum.toFixed(2), '3.15');
+  assert.equal(listSaving(items, TODAY).toFixed(2), '1.50');
+  assert.match(listText(items, TODAY), /- 3× Maslo[\s\S]*- 2× noviny/);
+  assert.deepEqual(normaliseList(JSON.parse(JSON.stringify(items))), items);
+  assert.deepEqual(setPieces(setPieces(items, 'p:a', 1), 'v:1', 0), once);
+  assert.equal(setPieces(items, 'p:a', 99)[0].count, MOST_PIECES);
+  for (const count of [-1, 0, 1, 1.5, '3', 21]) assert.ok(!('count' in normaliseList([{ ...once[0], count }])[0]), String(count));
+});
+
+test('what ends today or tomorrow: not bought, not expired, not future', () => {
+  let items = [['a', TODAY], ['b', '2026-12-25'], ['c', '2026-12-26'], ['d', '2026-12-23'], ['e', TODAY]]
+    .reduce((list, [id, validTo]) => addOffer(list, offer({ id, validTo })), addOwn([], 'soľ', TODAY));
+  items = setDone(items, 'p:e', true);
+  assert.deepEqual(keys(endingSoon(items, TODAY)), ['p:a', 'p:b']);
 });

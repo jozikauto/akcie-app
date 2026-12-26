@@ -7,7 +7,7 @@
 // and the next opening shows the new version, even if another tab with the app was never closed.
 const FILES = {
   // <files>
-  'css/app.css': 'sha256-ngGRVPsbcBcp+BYYpEnv860m3FfAvx5DFTIKxBX/Y60=',
+  'css/app.css': 'sha256-Pl/fSEv/aKke7stpRvtMJI2g0VKiafA9XbCkmLsg4JQ=',
   'fonts/CHANGES.txt': 'sha256-uEc0tyNkp7hW9+tlRbIiJYtgFKBhf7c0vC1DKbwD+SE=',
   'fonts/atkinson-next-latin-ext.woff2': 'sha256-fa4MbGavGuyC4JYYausfDm+jargGHtZUIvK32vTdk/M=',
   'fonts/atkinson-next-latin.woff2': 'sha256-mHIdlyPuBJi4iZOrdZVYwpMXEDftZe49/lzY00P+zEc=',
@@ -21,22 +21,22 @@ const FILES = {
   'js/dishes.js': 'sha256-zNX8vm7StdKGBST1++GhV42KSHC73Mjs9BgIFqfRpss=',
   'js/format.js': 'sha256-fX09Fj0ZaWXbivTzA34I91F+iS1pSMecF2MteFjHGl8=',
   'js/kinds.js': 'sha256-BeucbWRK7FWn2VezlpK5zmcZgnfhjeqEDk1SRViDOek=',
-  'js/list.js': 'sha256-X5H+Uo1fDusIrLvGnnyoS5cVA6l6Gpw0r2N01L2c2S4=',
+  'js/list.js': 'sha256-tqvUpLdHEZ3KVmGrE0QiLsDAyHGHiSECsHjBS9T+Uqs=',
   'js/main.js': 'sha256-irX8h2KcNRLe1iKi7uh4cFMD+3rr4OWPi0s2qk4PVnw=',
-  'js/questions.js': 'sha256-tuUKIwmw3p08jLmS1sYG9vXWgqTeOsxUlrCYG5fDGII=',
+  'js/questions.js': 'sha256-4OS1XCiAiapOIb76mhUHDh3AHigZMT0qcSRmNNpEWSo=',
   'js/rank.js': 'sha256-oAYZdFySLUYMfRW9ZqvSCAI58ajNn+bDUe3vwRSXkjQ=',
   'js/router.js': 'sha256-ipsja7Fmf5YBaQvw/FvyTHiAfLEaMRoqExj9rKtVAmY=',
   'js/screens-help.js': 'sha256-n3D/iac6pXV8c6HFLCa9j9l//JiUr83nmOeQsAM5v9c=',
-  'js/screens-list.js': 'sha256-FSpwE3z0PwyE0nxaUI6dsv0uDmBP61VR/oAhVVMRhiw=',
-  'js/screens-offers.js': 'sha256-hTDlp8lUULP/U0C2SAz3YAxi4s5OGJpNSkhOm+JRHYE=',
+  'js/screens-list.js': 'sha256-DsjzLtrjj0ldlV6+X0AQ8AwhFj71scgxE+lEmxy7OlQ=',
+  'js/screens-offers.js': 'sha256-NoVXTFZxyCSIwSTd5SPPevlDdLv8zL6/ZF7fgwjZVBA=',
   'js/screens-settings.js': 'sha256-5Pcq9Y4Qvb9gy3hgscRoF1qhDXQqay2vEDEUn8g+AAE=',
-  'js/search.js': 'sha256-2iU3ArDEc4Jbzx1/N5tpdVcJ0jsPdA1ygQ8EEVqzkkg=',
+  'js/search.js': 'sha256-sPf02+wxuYu2ufYfK9lomMsMNEFKaSyk77uCmsCOn4Q=',
   'js/settings.js': 'sha256-nloHZ+OdFyByHe5N+/vZQ3A8cukOFBnMKI/d0zlyZXk=',
   'js/shop-days.js': 'sha256-5HsmLHRp4EinM4FMUsMMty/U64sGooCzHWkkx8XPLAQ=',
   'js/speech-text.js': 'sha256-VAhAuHrTbPqAjrj+wiEf2yAxOA4M+P6+S0lUFrLL6To=',
   'js/speech.js': 'sha256-tlOZLiFCA/sReFV7l7pXfdAAqhrhtdxRk9qeHg2kivM=',
   'js/storage.js': 'sha256-kuJC3NbORbG/UPhps6umqMw09UgXbYIoxpY7HJ686D4=',
-  'js/ui.js': 'sha256-LNKMBc07BZOXQY07XOL4sqkrNDLRVhRnL/EYqaswh2U=',
+  'js/ui.js': 'sha256-+EPqbXOISRIs1RQDHpMojL00y2cXpdB091Lb4X89gXk=',
   'manifest.webmanifest': 'sha256-8mbtQ0ln56GkfM8glwHTpzfHX/ne2szTCRkxcj1O+LU=',
   // </files>
 };

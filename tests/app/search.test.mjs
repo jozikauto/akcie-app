@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CATEGORIES, buildIndex, foodsMeant, namedCategory, namedFood, plain, search } from '../../app/js/search.js';
+import { CATEGORIES, buildIndex, foodsMeant, namedCategory, namedFood, plain, search, similarNames } from '../../app/js/search.js';
 import { offer, sample } from './helpers.mjs';
 
 const ids = (query, index = sample().index) => search(index, query).map((o) => o.id);
@@ -68,4 +68,12 @@ test('general words: fruit means all fruit, and no fruit or vegetable is forgott
 test('cheese means every cheese, another food only itself', () => {
   for (const id of ['syr', 'bryndza', 'parenica', 'eidam']) assert.ok(foodsMeant({ id: 'syr' }).includes(id), id);
   assert.deepEqual(foodsMeant({ id: 'maslo' }), ['maslo']);
+});
+
+test('a mistyped word gets a suggestion, nonsense gets none', () => {
+  const { foods } = JSON.parse(readFileSync(new URL('../../app/data/offers.json', import.meta.url), 'utf8'));
+  for (const [typed, meant] of [['mliko', 'Mlieko'], ['jogurd', 'Jogurt'], ['zelenia', 'Zelenina'], ['ovoice', 'Ovocie'], ['chleib', 'Chlieb'],
+    ['šmpiňóny', 'Šampiňóny'], ['parayajky', 'Paradajky']]) assert.ok(similarNames(foods, typed).includes(meant), typed);
+  for (const typed of ['', 'xy', 'xyzxyz', 'televizor']) assert.deepEqual(similarNames(foods, typed), [], typed);
+  assert.ok(similarNames(foods, 'mek').length <= 3);
 });

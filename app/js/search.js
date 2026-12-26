@@ -83,3 +83,29 @@ export function search(index, query) {
   }
   return hits.map((entry) => entry.offer);
 }
+
+/** How many letters must be changed, added, left out or swapped with the next one. */
+function mistakes(a, b) {
+  let before = [];
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+    }
+    before = row;
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** Food names and general words closest to a mistyped one, at most three. Only offered, never searched by themselves. */
+export function similarNames(foods, query) {
+  const typed = plain(query);
+  if (typed.length < 3) return [];
+  const allowed = typed.length >= 7 ? 2 : 1;
+  const names = [...foods.map((food) => food.name), ...CATEGORIES.map(({ words }) => words[0][0].toUpperCase() + words[0].slice(1))];
+  return names.map((name) => ({ name, far: mistakes(typed, plain(name)) })).filter(({ far }) => far > 0 && far <= allowed)
+    .sort((a, b) => a.far - b.far).slice(0, 3).map(({ name }) => name);
+}
