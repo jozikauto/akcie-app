@@ -134,7 +134,7 @@ Never put a key in a chat, an email or a project file. The only exception is the
 
 ### What GitHub does
 
-- **Daily offers**: looks four times an hour whether an update is missing. It gets new offers three times a day, soon after 5:00, 11:00 and 17:00 in winter (one hour later in summer). When GitHub misses a start, the next look makes up for it. It runs the tests, gets new offers, saves them and publishes the app. It never contacts the sources again within 3 hours after a good update, and it stops after 2 failed runs until the next start time.
+- **Daily offers**: looks four times an hour whether an update is missing. It gets new offers three times a day, soon after 5:00, 11:00 and 17:00 in winter (one hour later in summer). When GitHub misses a start, the next look makes up for it. Every uploaded change also looks. It runs the tests, gets new offers, saves them and publishes the app. It never contacts the sources again within 3 hours after a good update, and it stops after 2 failed runs until the next start time.
 - **Check AI keys**: asks both AI services one tiny question. Start it by hand after you change a key.
 - **App changes**: runs when you upload a change. It runs the tests and publishes the app. It never contacts the sources.
 
