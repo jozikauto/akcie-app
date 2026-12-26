@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CATEGORIES, buildIndex, namedCategory, namedFood, plain, search } from '../../app/js/search.js';
+import { CATEGORIES, buildIndex, foodsMeant, namedCategory, namedFood, plain, search } from '../../app/js/search.js';
 import { offer, sample } from './helpers.mjs';
 
 const ids = (query, index = sample().index) => search(index, query).map((o) => o.id);
@@ -63,4 +63,9 @@ test('general words: fruit means all fruit, and no fruit or vegetable is forgott
   assert.deepEqual([...namedCategory('ovocie a zelenina')].sort(), group('ovocie-zelenina'));
   assert.deepEqual([...namedCategory('pečivo')].sort(), group('pecivo'));
   assert.deepEqual([...namedCategory('nápoje')].sort(), group('napoje'));
+});
+
+test('cheese means every cheese, another food only itself', () => {
+  for (const id of ['syr', 'bryndza', 'parenica', 'eidam']) assert.ok(foodsMeant({ id: 'syr' }).includes(id), id);
+  assert.deepEqual(foodsMeant({ id: 'maslo' }), ['maslo']);
 });

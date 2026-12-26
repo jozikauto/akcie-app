@@ -160,7 +160,7 @@ export const QUESTIONS = [
     ['Áno, ak ste aplikáciu predtým aspoň raz otvorili s internetom. Uvidíte posledné uložené ceny a svoj zoznam.',
       'Na nové ceny a na otvorenie letáka je internet potrebný.']),
   q('podvod', 'mobil', 'Nie je to podvod? Nezneužije mi niekto údaje?',
-    ['Vaše meno, karty, obľúbené potraviny aj zoznam zostávajú iba v tomto telefóne. Aplikácia ich nikam neposiela.',
+    ['Vaše meno, karty, obľúbené potraviny aj zoznam zostávajú iba v tomto telefóne. Aplikácia ich sama nikam neposiela. Zoznam pošlete iba vy, keď stlačíte „Poslať zoznam rodine“.',
       'Nikdy sa vás nepýta na číslo bankovej karty, PIN ani heslo. Ak to od vás niekto chce, nič mu nehovorte.']),
   q('dnesne-ceny', 'mobil', 'Sú tie ceny dnešné?',
     'Na konci každej stránky je napísané, kedy boli ceny obnovené. Ak sú staršie ako dva dni, hore uvidíte upozornenie.', { live: 'updated' }),

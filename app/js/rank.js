@@ -1,6 +1,6 @@
 // Which offers are best. Kilograms, litres and pieces never meet in one ranking.
 import { dayStatus } from './format.js';
-import { weekOf } from './dates.js';
+import { addDays, weekOf } from './dates.js';
 
 export const UNITS = ['kg', 'l', 'ks'];
 const collator = new Intl.Collator('sk');
@@ -130,11 +130,13 @@ export const PERIODS = [
   { id: 'vsetky', name: 'Všetky ponuky' },
   { id: 'nove', name: 'Nové tento týždeň' },
   { id: 'nedela', name: 'Platia do konca týždňa' },
+  { id: 'konci', name: 'Končia dnes alebo zajtra' },
 ];
 
 export function inPeriod(offer, period, today) {
   const { monday, sunday } = weekOf(today);
   if (period === 'nove') return offer.validFrom >= monday && offer.validFrom <= sunday && offer.validTo >= today;
   if (period === 'nedela') return offer.validFrom <= today && offer.validTo >= sunday;
+  if (period === 'konci') return offer.validFrom <= today && offer.validTo >= today && offer.validTo <= addDays(today, 1);
   return true;
 }

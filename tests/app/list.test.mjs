@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addOffer, addOwn, groupByShop, hasOffer, listSaving, loadList, normaliseList, removeItems, restoreItems, saveList, setDone }
+import { addOffer, addOwn, groupByShop, hasOffer, listSaving, listText, loadList, normaliseList, removeItems, restoreItems, saveList, setDone }
   from '../../app/js/list.js';
 import { createStorage } from '../../app/js/storage.js';
 import { TODAY, fakeStorage, offer, sample } from './helpers.mjs';
@@ -69,4 +69,14 @@ test('saving counts only valid offers with an old price', () => {
     ...addOwn([], 'soľ', TODAY),
   ];
   assert.equal(listSaving(items, TODAY), 0.5);
+});
+
+test('list as a message: only what is left, by shop, no price of an ended offer', () => {
+  let items = addOffer([], offer({ id: 'a', name: 'Maslo', price: 1.05 }));
+  items = addOffer(items, offer({ id: 'b', name: 'Syr', size: null, shop: 'billa', validTo: '2026-12-23' }));
+  items = addOffer(items, offer({ id: 'c', name: 'Chlieb' }));
+  items = setDone(addOwn(items, 'noviny', TODAY), 'p:c', true);
+  assert.equal(listText(items, TODAY).replaceAll('\u00a0', ' '),
+    'Nákupný zoznam\n\nLidl:\n- Maslo, 250 g (1,05 €)\n\nBilla:\n- Syr\n\nĎalej kúpiť:\n- noviny');
+  assert.equal(listText([], TODAY), '');
 });

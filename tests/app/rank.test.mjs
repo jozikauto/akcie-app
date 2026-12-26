@@ -93,3 +93,9 @@ test('shops without offers: expired ones do not count, future ones do', () => {
   assert.deepEqual(shopsWithout(offers, ['lidl', 'kaufland', 'billa', 'coop', 'tesco'], TODAY), ['kaufland', 'tesco']);
   assert.deepEqual(shopsWithout(offers, [], TODAY), []);
 });
+
+test('ending today or tomorrow, but not expired, later or future', () => {
+  const ends = (validTo, validFrom = '2026-12-20') => inPeriod(offer({ validFrom, validTo }), 'konci', TODAY);
+  assert.deepEqual([ends('2026-12-23'), ends(TODAY), ends('2026-12-25'), ends('2026-12-26'), ends('2026-12-25', '2026-12-25')],
+    [false, true, true, false, false]);
+});

@@ -7,7 +7,7 @@ import { kindChoices, kindsOf } from './kinds.js';
 import { addOffer, hasOffer } from './list.js';
 import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, shopsWithout, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
-import { namedCategory, namedFood, search } from './search.js';
+import { foodsMeant, namedCategory, namedFood, search } from './search.js';
 import { closedText } from './shop-days.js';
 import { offerSentences } from './speech-text.js';
 import { speechButton } from './speech.js';
@@ -262,6 +262,10 @@ export function category(ctx) {
   };
 }
 
+/** General words offered as buttons; search.js knows which foods they mean. */
+const SEARCH_GROUPS = [['Ovocie', 'ovocie-zelenina'], ['Zelenina', 'ovocie-zelenina'], ['Mäso', 'maso-udeniny'], ['Ryby', 'maso-udeniny'],
+  ['Údeniny', 'maso-udeniny'], ['Mliečne výrobky', 'mliecne-vajcia'], ['Pečivo', 'pecivo'], ['Nápoje', 'napoje'], ['Sladkosti', 'ostatne']];
+
 export function searching(ctx) {
   const { data, memory, settings } = ctx;
   memory.shops ??= [...settings.shops];
@@ -297,8 +301,8 @@ export function searching(ctx) {
     const usable = (offer) => offer.validTo >= ctx.today && memory.shops.includes(offer.shop);
     const found = search(data.index, query).filter(usable);
     const category = food ? null : namedCategory(query);
-    const all = food ? found.filter((offer) => offer.foods.includes(food.id))
-      : category ? data.offers.filter((offer) => usable(offer) && offer.foods.some((id) => category.includes(id))) : [];
+    const meant = food ? foodsMeant(food) : category ?? [];
+    const all = data.offers.filter((offer) => usable(offer) && offer.foods.some((id) => meant.includes(id)));
     // The open list of kinds stays as it is while he only changes the kind or the week.
     const key = `${query} ${memory.shops}`;
     if (kinds.dataset.key !== key) {
@@ -321,16 +325,19 @@ export function searching(ctx) {
     results.replaceChildren(...(empty.length > 0 ? [h('p', null, emptyShopsText(empty))] : []), ...blocks, ...others.blocks);
   }
   /** His favourite foods, or the most usual ones, so the page is never empty. */
+  const pick = (name, iconName) => button(name, iconName, () => {
+    input.value = name;
+    memory.query = name;
+    restart();
+    window.scrollTo(0, 0);
+    status.focus({ preventScroll: true });
+  });
   function suggestions() {
     const ids = settings.foods.length > 0 ? settings.foods : ['maslo', 'chlieb', 'mlieko', 'vajcia', 'kava', 'jablka'];
-    return h('div', { class: 'suggest' }, ids.map((id) => data.foodById.get(id)).filter(Boolean).slice(0, 8).map((food) =>
-      button(food.name, food.group, () => {
-        input.value = food.name;
-        memory.query = food.name;
-        restart();
-        window.scrollTo(0, 0);
-        status.focus({ preventScroll: true });
-      })));
+    return h('div', { class: 'stack' },
+      h('div', { class: 'suggest' }, ids.map((id) => data.foodById.get(id)).filter(Boolean).slice(0, 8)
+        .map((food) => pick(food.name, food.group))),
+      section('Celé skupiny', h('div', { class: 'suggest' }, SEARCH_GROUPS.map(([name, iconName]) => pick(name, iconName)))));
   }
   function restart() {
     forgetRows(memory);

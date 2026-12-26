@@ -60,6 +60,11 @@ export const CATEGORIES = [
   { words: ['sladkosti'], foods: ['cokolada', 'oblatky', 'piskoty', 'kolace', 'zmrzlina'] },
 ];
 
+const CHEESE = ['syr', 'eidam', 'gouda', 'mozzarella', 'bryndza', 'parenica'];
+
+/** The foods meant by one food name. The source does not call every bryndza a cheese. */
+export const foodsMeant = (food) => (food.id === 'syr' ? CHEESE : [food.id]);
+
 const wordsKey = (text) => plain(text).split(' ').map(stem).join(' ');
 
 /** The food ids of a general word such as "ovocie", or null. */

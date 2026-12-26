@@ -1,8 +1,10 @@
 // Shopping list.
 import { shopName } from './data.js';
 import { conditions, dayStatus, itemsCount, price, unitPrice, validity } from './format.js';
-import { OWN_LENGTH, addOwn, groupByShop, listSaving, listTotal, removeItems, restoreItems, setDone } from './list.js';
+import { OWN_LENGTH, addOwn, groupByShop, listSaving, listText, listTotal, removeItems, restoreItems, setDone } from './list.js';
+import { bestForFood } from './rank.js';
 import { link } from './router.js';
+import { namedFood } from './search.js';
 import { button, choice, fact, h, icon, linkButton, nameDetail, picture, shopLabel } from './ui.js';
 
 const itemName = (item) => item.own ?? item.offer.name;
@@ -34,6 +36,28 @@ export function shoppingList(ctx) {
       }, { class: 'main wide' }));
   }
 
+  /** "maslo" written by hand: where it is cheapest today. */
+  function tipFor(item) {
+    const food = item.own && ctx.data && namedFood(ctx.data.foods, item.own);
+    const offer = food && bestForFood(food.id, ctx.data.offers, ctx.settings, ctx.today);
+    return offer && linkButton(`V akcii: ${shopName(offer.shop)}, ${price(offer.price)}`, 'tag', link('ponuka', offer.id), { class: 'quiet wide' });
+  }
+
+  const sent = h('p', { role: 'status' });
+  async function send() {
+    const text = listText(ctx.list, ctx.today);
+    sent.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        sent.textContent = 'Zoznam je skopírovaný. Teraz ho môžete vložiť do správy.';
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') sent.textContent = 'Zoznam sa nepodarilo poslať. Skúste to znova.';
+    }
+  }
+
   function row(item) {
     const { offer } = item;
     const old = offer && dayStatus(offer, ctx.today) !== 'current';
@@ -56,6 +80,7 @@ export function shoppingList(ctx) {
       offer && h('div', { class: 'item-facts' },
         old ? fact('warning', validity(offer, ctx.today), true) : h('span', null, validity(offer, ctx.today)),
         conditions(offer, ctx.settings.cards, shopName(offer.shop)).map((c) => fact(c.icon, c.text, c.missing))),
+      tipFor(item),
       button('Odstrániť', 'trash', () => remove([item.key]), {
         class: 'quiet', 'aria-label': `Odstrániť: ${itemName(item)}`,
       }));
@@ -64,6 +89,7 @@ export function shoppingList(ctx) {
 
   const top = h('div', null);
   const bulk = h('div', null);
+  const sending = h('div', { class: 'stack' });
   function summary() {
     const done = ctx.list.filter((item) => item.done);
     const left = ctx.list.length - done.length;
@@ -78,6 +104,9 @@ export function shoppingList(ctx) {
           total.left > 0 ? `, bez položiek, pri ktorých nevieme platnú cenu (${total.left}).` : '.'),
         less >= 0.01 && h('p', null, `Ušetríte ${price(less)} oproti pôvodným cenám.`),
         (total.priced > 0 || less >= 0.01) && h('p', null, 'Každú položku počítame iba raz.')))]));
+    sent.textContent = '';
+    sending.replaceChildren(...(left > 0 && (navigator.share || navigator.clipboard)
+      ? [button('Poslať zoznam rodine', 'send', send, { class: 'quiet wide' }), sent] : []));
     bulk.replaceChildren(...(done.length > 0
       ? [button('Odstrániť všetko kúpené', 'trash', () => remove(done.map((item) => item.key)), { class: 'quiet wide' })]
       : []));
@@ -129,7 +158,7 @@ export function shoppingList(ctx) {
   return {
     title: 'Môj nákupný zoznam',
     content: [
-      status, top, box, bulk, form,
+      status, top, box, bulk, form, sending,
       ctx.data && linkButton('Hľadať potraviny', 'search', link('hladat'), { class: 'quiet wide' }),
     ],
   };

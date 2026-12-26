@@ -1,6 +1,7 @@
 // Shopping list. Each item keeps its own copy of the offer, so new prices never change it.
-import { SHOP_IDS, cleanOffer } from './data.js';
+import { SHOP_IDS, cleanOffer, shopName } from './data.js';
 import { isDay } from './dates.js';
+import { price } from './format.js';
 
 const KEY = 'zoznam';
 export const OWN_LENGTH = 80;
@@ -89,3 +90,13 @@ export function listTotal(items, today) {
 /** Saving against the shops' own old prices, one piece of every item that is still valid. */
 export const listSaving = (items, today) => items.reduce((sum, { offer }) =>
   sum + (offer?.originalPrice && offer.validTo >= today ? offer.originalPrice - offer.price : 0), 0);
+
+/** What is left to buy as plain text for a message. A price is given only while the offer is valid. */
+export function listText(items, today) {
+  const parts = groupByShop(items.filter((item) => !item.done)).map(({ shop, items: rows }) => [
+    `${shop ? shopName(shop) : 'Ďalej kúpiť'}:`,
+    ...rows.map(({ own, offer }) => (own ? `- ${own}`
+      : `- ${[offer.name, offer.size].filter(Boolean).join(', ')}${offer.validTo >= today ? ` (${price(offer.price)})` : ''}`)),
+  ].join('\n'));
+  return parts.length > 0 ? ['Nákupný zoznam', ...parts].join('\n\n') : '';
+}

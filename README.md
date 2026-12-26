@@ -197,7 +197,7 @@ The button `Prečítať nahlas` needs a Slovak voice on the phone. Menu names ca
 
 ## Privacy
 
-- The name, shops, cards, favourite foods and shopping list stay only on the phone. The app does not send them anywhere.
+- The name, shops, cards, favourite foods and shopping list stay only on the phone. The app does not send them anywhere by itself. Only the button `Poslať zoznam rodine` gives the shopping list to the app that you choose, for example Messages.
 - If somebody deletes the browser data of Chrome, these settings are gone. There is no copy.
 - GitHub hosts the website. Like every web host, it sees ordinary visit data, such as the IP address.
 - Links to the leaflet and to the sources open other websites. They have their own rules.
