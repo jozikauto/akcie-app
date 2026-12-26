@@ -30,9 +30,42 @@ function stem(typed) {
 
 /** The food whose whole name was typed: "maslo" means butter, not every buttery cake. */
 export function namedFood(foods, query) {
-  const key = (text) => plain(text).split(' ').map(stem).join(' ');
-  const wanted = key(query);
-  return wanted ? foods.find((food) => key(food.name) === wanted) ?? null : null;
+  const wanted = wordsKey(query);
+  return wanted ? foods.find((food) => wordsKey(food.name) === wanted) ?? null : null;
+}
+
+const FRUIT = ['jablka', 'banany', 'pomarance', 'mandarinky', 'citrony', 'hrozno', 'hrusky', 'slivky', 'jahody', 'broskyne', 'melon', 'kiwi'];
+const VEGETABLES = ['zemiaky', 'mrkva', 'cibula', 'cesnak', 'paprika', 'paradajky', 'uhorka', 'kysla-kapusta', 'kapusta', 'karfiol',
+  'brokolica', 'salat', 'sampinony', 'zeler', 'mrazena-zelenina'];
+const POULTRY = ['kuracie-prsia', 'kuracie-stehna', 'kuracie-kridla', 'kura', 'morcacie-maso'];
+const PORK = ['bravcove-plece', 'bravcove-stehno', 'bravcove-kare', 'krkovicka', 'bravcovy-bocik'];
+const SMOKED = ['udene-maso', 'sunka', 'salama', 'klobasa', 'parky', 'slanina', 'pasteta'];
+const FISH = ['kapor', 'losos', 'treska', 'tuniak', 'sardinky', 'rybie-prsty', 'treska-v-majoneze'];
+
+/** General words and the foods they mean: "ovocie" finds apples although no offer says so. */
+export const CATEGORIES = [
+  { words: ['ovocie', 'fruit'], foods: FRUIT },
+  { words: ['zelenina', 'vegetables'], foods: VEGETABLES },
+  { words: ['ovocie a zelenina', 'ovocie zelenina'], foods: [...FRUIT, ...VEGETABLES] },
+  { words: ['citrusy', 'citrusové ovocie'], foods: ['pomarance', 'mandarinky', 'citrony'] },
+  { words: ['mäso', 'meat'], foods: [...POULTRY, ...PORK, 'hovadzie-maso', 'mlete-maso', 'udene-maso'] },
+  { words: ['hydina', 'hydinové mäso'], foods: POULTRY },
+  { words: ['bravčové mäso'], foods: PORK },
+  { words: ['údeniny', 'údenina'], foods: SMOKED },
+  { words: ['ryby', 'ryba', 'rýb', 'fish'], foods: FISH },
+  { words: ['mliečne výrobky'], foods: ['trvanlive-mlieko', 'mlieko', 'maslo', 'eidam', 'gouda', 'mozzarella', 'bryndza', 'parenica',
+    'syr', 'tvaroh', 'zakysane-mlieko', 'kefir', 'jogurt', 'kysla-smotana', 'smotana-na-slahanie', 'smotana-na-varenie'] },
+  { words: ['pečivo'], foods: ['toastovy-chlieb', 'chlieb', 'rozky', 'zemla', 'bageta', 'vianocka', 'kolace'] },
+  { words: ['nápoje', 'nápoj', 'pitie'], foods: ['mineralna-voda', 'dzus', 'sirup', 'caj', 'zrnkova-kava', 'instantna-kava', 'kava', 'kakao'] },
+  { words: ['sladkosti'], foods: ['cokolada', 'oblatky', 'piskoty', 'kolace', 'zmrzlina'] },
+];
+
+const wordsKey = (text) => plain(text).split(' ').map(stem).join(' ');
+
+/** The food ids of a general word such as "ovocie", or null. */
+export function namedCategory(query) {
+  const wanted = wordsKey(query);
+  return wanted ? CATEGORIES.find(({ words }) => words.some((word) => wordsKey(word) === wanted))?.foods ?? null : null;
 }
 
 export function search(index, query) {

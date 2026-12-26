@@ -14,6 +14,10 @@ export const isForHim = (offer, settings, today) =>
   && settings.shops.includes(offer.shop)
   && !lacksCard(offer, settings);
 
+/** Shops from which there is no offer now or later, for example between two leaflets. */
+export const shopsWithout = (offers, shops, today) =>
+  shops.filter((shop) => !offers.some((offer) => offer.shop === shop && offer.validTo >= today));
+
 const hasConditions = ({ conditions: c }) => c.card || c.coupon || c.minPieces !== null;
 
 const byName = (a, b) => collator.compare(a.name, b.name) || (a.id < b.id ? -1 : 1);

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildIndex, namedFood, plain, search } from '../../app/js/search.js';
+import { readFileSync } from 'node:fs';
+import { CATEGORIES, buildIndex, namedCategory, namedFood, plain, search } from '../../app/js/search.js';
 import { offer, sample } from './helpers.mjs';
 
 const ids = (query, index = sample().index) => search(index, query).map((o) => o.id);
@@ -48,4 +49,18 @@ test('ordinary word forms find the same offers', () => {
   for (const [typed, found] of [['syry', 'Syr'], ['kávy', 'Káva'], ['kávu', 'Káva'], ['čaje', 'Čaj'], ['ryže', 'Ryža'], ['kure', 'Kura'],
     ['vajíčka', 'Vajcia'], ['chleba', 'Chlieb'], ['rohlík', 'Rožky'], ['minerálka', 'Minerálna voda'], ['paradajok', 'Paradajky'],
     ['banánov', 'Banány'], ['mäso', 'Mäso'], ['maslo', 'Maslo']]) assert.deepEqual(ids(typed, index), [found], typed);
+});
+
+test('general words: fruit means all fruit, and no fruit or vegetable is forgotten', () => {
+  const real = JSON.parse(readFileSync(new URL('../../app/data/offers.json', import.meta.url), 'utf8'));
+  const known = new Set(real.foods.map((food) => food.id));
+  for (const { words, foods } of CATEGORIES) for (const id of foods) assert.ok(known.has(id), `${words[0]}: ${id}`);
+  for (const query of ['ovocie', 'OVOCIE ', 'ovocia', 'ovoc', 'fruit']) assert.ok(namedCategory(query)?.includes('jablka'), query);
+  assert.ok(!namedCategory('ovocie').includes('zemiaky'));
+  assert.ok(namedCategory('zelenina').includes('mrkva') && namedCategory('ryby').includes('losos') && namedCategory('ryba'));
+  for (const query of ['', 'jablko', 'maslo', 'ovocný jogurt']) assert.equal(namedCategory(query), null, query);
+  const group = (id) => real.foods.filter((food) => food.group === id).map((food) => food.id).sort();
+  assert.deepEqual([...namedCategory('ovocie a zelenina')].sort(), group('ovocie-zelenina'));
+  assert.deepEqual([...namedCategory('pečivo')].sort(), group('pecivo'));
+  assert.deepEqual([...namedCategory('nápoje')].sort(), group('napoje'));
 });

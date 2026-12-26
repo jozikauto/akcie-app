@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inPeriod, bestFavourites, bestForFood, bestToday, rankByUnit } from '../../app/js/rank.js';
+import { inPeriod, bestFavourites, bestForFood, bestToday, rankByUnit, shopsWithout } from '../../app/js/rank.js';
 import { TODAY, offer, sample, settings } from './helpers.mjs';
 
 const ids = (offers) => offers.map((o) => o.id);
@@ -81,4 +81,15 @@ test('this week: Monday to Sunday', () => {
   assert.deepEqual(see(at('2026-12-17', '2026-12-27')), [true, true, false, true]);
   assert.deepEqual(see(at('2026-12-28', '2027-01-03')), [true, true, false, false]);
   assert.ok(inPeriod(at('2026-12-21', '2026-12-27'), 'nove', '2026-12-27') && inPeriod(at('2026-12-21', '2026-12-27'), 'nedela', '2026-12-21'));
+});
+
+test('shops without offers: expired ones do not count, future ones do', () => {
+  const offers = [
+    offer({ shop: 'lidl' }),
+    offer({ shop: 'kaufland', validTo: '2026-12-23' }),
+    offer({ shop: 'billa', validFrom: '2026-12-28' }),
+    offer({ shop: 'coop', validTo: TODAY }),
+  ];
+  assert.deepEqual(shopsWithout(offers, ['lidl', 'kaufland', 'billa', 'coop', 'tesco'], TODAY), ['kaufland', 'tesco']);
+  assert.deepEqual(shopsWithout(offers, [], TODAY), []);
 });

@@ -5,9 +5,9 @@ import {
 } from './format.js';
 import { kindChoices, kindsOf } from './kinds.js';
 import { addOffer, hasOffer } from './list.js';
-import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, tipOfDay, PERIODS, inPeriod } from './rank.js';
+import { bestFavourites, bestToday, discount, isForHim, rankByUnit, saving, shopsWithout, tipOfDay, PERIODS, inPeriod } from './rank.js';
 import { link } from './router.js';
-import { namedFood, search } from './search.js';
+import { namedCategory, namedFood, search } from './search.js';
 import { closedText } from './shop-days.js';
 import { offerSentences } from './speech-text.js';
 import { speechButton } from './speech.js';
@@ -82,6 +82,15 @@ export function closedNotice(today) {
   return text && notice('calendar', 'calm', h('p', null, h('strong', null, text.title)), h('p', null, text.detail));
 }
 
+/** An empty shop is said aloud, so that he does not think he did something wrong. */
+const emptyShopsText = (shops) => `Teraz nemáme ponuky pre: ${shops.map(shopName).join(', ')}.`;
+
+function emptyShopsNotice({ data, settings, today }) {
+  const empty = shopsWithout(data.offers, settings.shops, today);
+  return empty.length > 0 && notice('info', 'calm', h('p', null, h('strong', null, emptyShopsText(empty))),
+    h('p', null, 'Ukážeme ich, keď budeme mať nový leták.'));
+}
+
 export function home(ctx) {
   const { data, settings, today } = ctx;
   const best = bestToday(data.offers, settings, today);
@@ -93,6 +102,7 @@ export function home(ctx) {
       ? `Vo vašich obchodoch dnes: ${offersCount(data.offers.filter((o) => isForHim(o, settings, today)).length)}.` : null,
     content: [
       closedNotice(today),
+      emptyShopsNotice(ctx),
       tip(ctx),
       section('Moje obľúbené', favouriteBlock(ctx),
         settings.foods.length > 0 && linkButton('Kam na nákup', 'shop', link('kam'), { class: 'quiet wide' })),
@@ -276,8 +286,19 @@ export function searching(ctx) {
       results.replaceChildren();
       return;
     }
-    const found = search(data.index, query).filter((offer) => offer.validTo >= ctx.today && memory.shops.includes(offer.shop));
-    const all = food ? found.filter((offer) => offer.foods.includes(food.id)) : [];
+    const empty = shopsWithout(data.offers, memory.shops, ctx.today);
+    if (empty.length === memory.shops.length) {
+      delete kinds.dataset.key;
+      fill(kinds, null);
+      status.textContent = `${emptyShopsText(empty)} Vyberte aj iný obchod.`;
+      results.replaceChildren();
+      return;
+    }
+    const usable = (offer) => offer.validTo >= ctx.today && memory.shops.includes(offer.shop);
+    const found = search(data.index, query).filter(usable);
+    const category = food ? null : namedCategory(query);
+    const all = food ? found.filter((offer) => offer.foods.includes(food.id))
+      : category ? data.offers.filter((offer) => usable(offer) && offer.foods.some((id) => category.includes(id))) : [];
     // The open list of kinds stays as it is while he only changes the kind or the week.
     const key = `${query} ${memory.shops}`;
     if (kinds.dataset.key !== key) {
@@ -290,13 +311,14 @@ export function searching(ctx) {
     const hits = now(found);
     const { blocks, count } = wanted.length > 0 || chosen ? rankings(wanted, ctx) : rankings(hits, ctx);
     // After choosing a kind he wants only that kind, so nothing else is added below.
-    const others = wanted.length > 0 && !chosen
+    // The same for a general word: "ovocie" shows fruit, not fruit tea.
+    const others = wanted.length > 0 && !chosen && !category
       ? rankings(hits.filter((offer) => !wanted.includes(offer)), ctx, true) : { blocks: [], count: 0 };
     const total = count + others.count;
     status.textContent = total > 0
       ? `${foundText(total)}.`
       : (memory.period ?? 'vsetky') === 'vsetky' ? 'Nenašla sa žiadna ponuka. Skúste iné alebo kratšie slovo.' : NOTHING_IN_PERIOD;
-    results.replaceChildren(...blocks, ...others.blocks);
+    results.replaceChildren(...(empty.length > 0 ? [h('p', null, emptyShopsText(empty))] : []), ...blocks, ...others.blocks);
   }
   /** His favourite foods, or the most usual ones, so the page is never empty. */
   function suggestions() {
