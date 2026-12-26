@@ -48,3 +48,10 @@ test('addresses', () => {
     assert.deepEqual(parseRoute(bad), { page: 'nenajdene' });
   }
 });
+
+test('a new version does not wait until every tab is closed, and takes over only when it is stored whole', () => {
+  const worker = readFileSync(new URL('../../app/sw.js', import.meta.url), 'utf8');
+  const install = worker.slice(worker.indexOf("addEventListener('install'"), worker.indexOf("addEventListener('activate'"));
+  assert.ok(install.indexOf('self.skipWaiting()') > install.indexOf('cache.put('));
+  assert.ok(install.indexOf('cache.put(') > 0);
+});

@@ -3,7 +3,8 @@
 // FILES lists every file of the app with its fingerprint. After any change in app/ run
 //   node tests/app/update-sw.mjs
 // which rewrites the block below. A new version is stored only as a whole and only when every
-// fingerprint fits, and it takes over after the app was closed, never while it is being used.
+// fingerprint fits. It then takes over at once: an open page has all its files already and stays as it is,
+// and the next opening shows the new version, even if another tab with the app was never closed.
 const FILES = {
   // <files>
   'css/app.css': 'sha256-ngGRVPsbcBcp+BYYpEnv860m3FfAvx5DFTIKxBX/Y60=',
@@ -70,6 +71,7 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(SHELL);
     await Promise.all(responses.map(([url, response]) => cache.put(url, response)));
     await freshPrices().catch(() => {});
+    await self.skipWaiting();
   })());
 });
 
