@@ -1281,7 +1281,7 @@ INSERT INTO offers VALUES('tfa7b9ac2c97aa','tesco','Tauris Zipser ≈°unka origin√
 INSERT INTO offers VALUES('tfd4006ac1a0ed','tesco','Morka',NULL,'1 kg','morka|1kg','morcacie-maso',5.99,7.99,25,5.99,'kg','calculated','2026-12-16','2026-12-24',0,0,NULL,'https://kdejeakcia.sk/letaky/tesco-letak-od-16-12-2026__1797239509795-3r4iyxh3s#strana-8~1.6,33,43.3,22.4','2026-12-24','2026-12-24',0);
 INSERT INTO runs VALUES('2026-12-24','2026-12-24T19:38:04Z','ok',NULL,1007,131,212,292,258,114);
 INSERT INTO runs VALUES('2026-12-25','2026-12-25T20:32:06Z','ok',NULL,650,131,0,281,124,114);
-INSERT INTO runs VALUES('2026-12-26','2026-12-26T12:00:54Z','ok',NULL,650,131,0,281,124,114);
+INSERT INTO runs VALUES('2026-12-26','2026-12-26T18:30:20Z','ok',NULL,650,131,0,281,124,114);
 INSERT INTO ai_answers VALUES('00016687e86982627b71d821','look','c0b522a9b496b3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('0006dd7b0d8af2a0224e369d','look','c25c0d2670bed3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('000d86fa7253f64c8634ed89','look','l41502f65f47bf','card||1','gemini-3.5-flash-lite','2026-12-24');
