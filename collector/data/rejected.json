@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T20:28:48Z",
+ "generatedAt": "2026-12-30T08:38:47Z",
  "rejected": [
   {"shop":"billa","name":"Malá obložená misa","brand":null,"size":null,"price":17.99,"foods":["klobasa","uhorka"],"reason":"gift-set","leafletUrl":"https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-25~51.1,79.3,44.3,14.9"},
   {"shop":"billa","name":"Misa Exclusiv","brand":null,"size":null,"price":30.99,"foods":["mozzarella"],"reason":"gift-set","leafletUrl":"https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-25~2.4,24.5,48.5,19.6"},
@@ -20,6 +20,8 @@
   {"shop":"milk-agro","name":"Anticol Med & Citrón","brand":null,"size":"50 g","price":1.09,"foods":["citrony"],"reason":"price-outlier","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-10~68.5,83.8,28,12.2"},
   {"shop":"milk-agro","name":"Kura na paprike","brand":"Vitana","size":"72 g","price":1.39,"foods":["kura"],"reason":"price-outlier","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-12~75.1,74.3,21.4,11.8"},
   {"shop":"milk-agro","name":"Protein drink Čokoláda, Vanilka","brand":"ZOTT","size":"250 ml","price":1.09,"foods":["cokolada"],"reason":"price-outlier","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-6~2.5,54.5,27.5,14.1"},
+  {"shop":"tesco","name":"Liptov syry","brand":null,"size":"75 – 100 g","price":1.49,"foods":["syr"],"reason":"unclear-condition","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-12~51,11.9,49,14.4"},
+  {"shop":"tesco","name":"Syrokrém","brand":null,"size":"200 g","price":1.59,"foods":["syr"],"reason":"unclear-condition","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-6~1.5,10.8,41.4,23.3"},
   {"shop":"billa","name":"Active & Fit proteínový sendvič","brand":null,"size":null,"price":1.95,"foods":["kura","toastovy-chlieb"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/billa-letak-od-28-12-2026__1797622957661-l83320jfa#strana-6~33.9,71.4,32.1,23.6"},
   {"shop":"billa","name":"Bag Tixy","brand":"Bag","size":null,"price":1.89,"foods":["paprika"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-23~65.3,28.1,30.1,22.2"},
   {"shop":"billa","name":"Beef jerky originál","brand":null,"size":null,"price":2.59,"foods":["hovadzie-maso"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/billa-20261209-20261231__1796818720362-c5gkm5kpz#strana-33~67,73.6,28.6,21.5"},
@@ -177,6 +179,15 @@
   {"shop":"milk-agro","name":"Sušienka Milka Cake & Choc","brand":null,"size":null,"price":2.09,"foods":["cokolada"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-11~2.5,18.8,28.6,14.9"},
   {"shop":"milk-agro","name":"Tuc originál, syr, slanina","brand":null,"size":null,"price":1.09,"foods":["syr"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-11~31.1,71.2,32.4,12.6"},
   {"shop":"milk-agro","name":"Tuk sladený na šľahanie 33%","brand":null,"size":null,"price":3.25,"foods":["smotana-na-slahanie"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-9~68,33.6,25.3,12.6"},
-  {"shop":"milk-agro","name":"Zmes mrkva s hráškom","brand":"VINICA","size":null,"price":0.89,"foods":["mrkva"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-7~43.8,19.9,25.3,14.5"}
+  {"shop":"milk-agro","name":"Zmes mrkva s hráškom","brand":"VINICA","size":null,"price":0.89,"foods":["mrkva"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/milk-agro-letak-od-16-12-2026__1797346418666-ddji5srfa#strana-7~43.8,19.9,25.3,14.5"},
+  {"shop":"tesco","name":"Dr. Oetker ovsená kaša","brand":null,"size":null,"price":0.49,"foods":["ovsene-vlocky"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-22~65,0.8,33.5,18.7"},
+  {"shop":"tesco","name":"Dr. Oetker Ristorante pizza","brand":null,"size":null,"price":1.85,"foods":["mrazena-zelenina"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-7~39.9,72.3,58.2,22.1"},
+  {"shop":"tesco","name":"Franz Josef Kaiser Exclusive pesto","brand":null,"size":null,"price":2.39,"foods":["rozky"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-22~33.2,0.8,32.5,18.7"},
+  {"shop":"tesco","name":"Gastro hrianková nátierka","brand":null,"size":null,"price":0.69,"foods":["pasteta"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-12~59.2,28.2,38.9,14.9"},
+  {"shop":"tesco","name":"Il Buon Pane americký sendvič biely","brand":null,"size":null,"price":2.99,"foods":["toastovy-chlieb"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-20~1.5,0.7,32.2,46.1"},
+  {"shop":"tesco","name":"Lunter MAXI škvarková nátierka","brand":null,"size":null,"price":0.79,"foods":["pasteta"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-18~2.6,48.2,32,20.1"},
+  {"shop":"tesco","name":"Ryba Žilina Preto à la krab lahôdkový šalát","brand":null,"size":null,"price":0.85,"foods":["salat"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-20~34.1,48.5,33.1,22.4"},
+  {"shop":"tesco","name":"Tesco smotanová nátierka","brand":null,"size":null,"price":0.99,"foods":["pasteta"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-9~68,23.1,28.1,22.7"},
+  {"shop":"tesco","name":"Zemiaky na pečenie","brand":null,"size":null,"price":1.39,"foods":["zemiaky"],"reason":"wrong-category","leafletUrl":"https://kdejeakcia.sk/letaky/tesco-letak-od-30-12-2026__1798372877141-c1c22p8jb#strana-4~59,13.1,27.4,15.6"}
  ]
 }
