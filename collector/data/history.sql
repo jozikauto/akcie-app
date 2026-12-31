@@ -1739,6 +1739,7 @@ INSERT INTO runs VALUES('2026-12-28','2026-12-28T21:37:15Z','ok',NULL,762,124,14
 INSERT INTO runs VALUES('2026-12-29','2026-12-29T20:28:48Z','ok',NULL,762,124,145,255,124,114);
 INSERT INTO runs VALUES('2026-12-30','2026-12-30T08:38:47Z','ok',NULL,762,124,145,255,124,114);
 INSERT INTO runs VALUES('2026-12-31','2026-12-31T18:18:49Z','refused-fetch','fetch stopped: kura: HTTP 429',100,21,18,30,18,13);
+INSERT INTO runs VALUES('2027-01-01','2026-12-31T23:46:54Z','refused-fetch','fetch stopped: bravcove-plece: HTTP 429',76,23,0,24,21,8);
 INSERT INTO ai_answers VALUES('00016687e86982627b71d821','look','c0b522a9b496b3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('0006dd7b0d8af2a0224e369d','look','c25c0d2670bed3','none||1','gemini-3.5-flash-lite','2026-12-24');
 INSERT INTO ai_answers VALUES('001e1f66a395699c812b3e27','look','k6012402899dbc','none||1','gemini-3.5-flash-lite','2026-12-27');
